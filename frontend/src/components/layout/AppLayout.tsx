@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, ScrollRestoration } from "react-router-dom";
 import { modulos } from "@/modules";
 import { cn } from "@/lib/utils";
 import { CuentaProvider, useCuenta } from "@/components/cuenta/CuentaContext";
@@ -21,6 +21,8 @@ export function AppLayout() {
           <Outlet />
         </main>
         <Footer />
+        {/* Al cambiar de página se parte arriba; al volver atrás, donde se estaba. */}
+        <ScrollRestoration />
       </div>
     </CuentaProvider>
   );

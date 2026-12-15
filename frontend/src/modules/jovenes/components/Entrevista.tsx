@@ -1,18 +1,18 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, Bot, Loader2, Pencil } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Bot, Check, CornerDownLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { generarPerfil, siguientePregunta, type Perfil, type Pregunta, type Respuesta } from "../api";
 
 /** Una pregunta ya mostrada y lo que se respondió (o el borrador, si se volvió atrás antes de responder). */
 type Paso = { pregunta: Pregunta; respuesta: string };
 
 /**
- * Entrevista adaptativa: 2 preguntas fijas y el resto las genera la IA según lo respondido.
- * Se puede volver a cualquier respuesta y cambiarla. Si la respuesta queda igual, se recuperan las
- * preguntas y respuestas siguientes; si cambia, las siguientes se vuelven a generar.
+ * Entrevista adaptativa, una pregunta por pantalla: 2 preguntas fijas y el resto las genera la IA según lo
+ * respondido. La pantalla no crece con las respuestas: arriba hay una barra de pasos y cada paso respondido
+ * se puede tocar para volver a él. Si la respuesta queda igual, se recuperan las preguntas y respuestas
+ * siguientes; si cambia, las siguientes se vuelven a generar.
  */
 export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respuestas: Respuesta[]) => void }) {
   const [pasos, setPasos] = useState<Paso[]>([]);
@@ -22,6 +22,10 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
   const [cargando, setCargando] = useState(true);
   const [analizando, setAnalizando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Hacia dónde entra la pregunta nueva, para que la animación acompañe el movimiento. */
+  const [direccion, setDireccion] = useState<"adelante" | "atras">("adelante");
+  const raiz = useRef<HTMLDivElement>(null);
+  const campo = useRef<HTMLTextAreaElement>(null);
 
   async function avanzar(lista: Respuesta[]) {
     setCargando(true);
@@ -49,9 +53,26 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
   }, []);
 
   const respuestas: Respuesta[] = pasos.map((p) => ({ pregunta: p.pregunta.pregunta ?? "", respuesta: p.respuesta }));
+  const total = pregunta?.total ?? 6;
+  const numero = pasos.length + 1;
+
+  // Cada pregunta nueva: la pantalla sube a la pregunta (si el usuario quedó más abajo) y el cursor queda listo.
+  useEffect(() => {
+    if (cargando || !pregunta) return;
+    const arriba = raiz.current?.getBoundingClientRect().top ?? 0;
+    if (arriba < 64 || arriba > window.innerHeight / 2) {
+      raiz.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const t = campo.current;
+    if (t) {
+      t.focus({ preventScroll: true });
+      t.setSelectionRange(t.value.length, t.value.length);
+    }
+  }, [pregunta, cargando]);
 
   function responder(valor: string) {
     if (!pregunta?.pregunta || !valor.trim() || cargando) return;
+    setDireccion("adelante");
     const nuevos = [...pasos, { pregunta, respuesta: valor.trim() }];
     setPasos(nuevos);
     const [actual, proximo, ...resto] = siguientes;
@@ -68,7 +89,8 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
 
   /** Vuelve a la respuesta i para cambiarla. Lo posterior queda guardado por si no se cambia. */
   function editar(i: number) {
-    if (cargando || !pregunta) return;
+    if (cargando || !pregunta || i >= pasos.length) return;
+    setDireccion("atras");
     const despues = [...pasos.slice(i), { pregunta, respuesta: texto }, ...siguientes.slice(1)];
     setSiguientes(despues);
     setPasos(pasos.slice(0, i));
@@ -77,99 +99,179 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
     setError(null);
   }
 
+  /** Avanza a una pregunta ya vista (después de haber vuelto atrás), sin cambiar nada. */
+  function irA(i: number) {
+    if (i < pasos.length) return editar(i);
+    // i > pasos.length: pasos ya respondidos que quedaron adelante. Se avanza de a uno con la misma respuesta.
+    if (texto.trim() && siguientes[0]?.respuesta === texto.trim()) responder(texto);
+  }
+
+  // Atajos: 1-9 eligen una opción; Alt+← vuelve a la pregunta anterior.
+  useEffect(() => {
+    function tecla(e: KeyboardEvent) {
+      if (cargando || !pregunta) return;
+      if (e.altKey && e.key === "ArrowLeft" && pasos.length) {
+        e.preventDefault();
+        editar(pasos.length - 1);
+        return;
+      }
+      if (pregunta.tipo === "opcion" && pregunta.opciones?.length && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        const n = Number(e.key);
+        if (n >= 1 && n <= pregunta.opciones.length) responder(pregunta.opciones[n - 1]);
+      }
+    }
+    window.addEventListener("keydown", tecla);
+    return () => window.removeEventListener("keydown", tecla);
+  });
+
   if (analizando) {
     return (
-      <div className="flex flex-col items-center gap-3 py-24 text-muted-foreground">
-        <Loader2 className="size-8 animate-spin text-primary" />
-        <p>Analizando tus respuestas para encontrar tus habilidades...</p>
+      <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 py-24 text-center text-muted-foreground animate-in fade-in duration-500">
+        <div className="rounded-full bg-secondary p-4"><Loader2 className="size-8 animate-spin text-primary" /></div>
+        <p className="text-lg font-medium text-foreground">Listo, ya respondiste todo</p>
+        <p>Estamos armando tu perfil con las habilidades que mostraste...</p>
       </div>
     );
   }
 
-  const total = pregunta?.total ?? 6;
-  const numero = pregunta?.numero ?? respuestas.length + 1;
+  const esOpcion = pregunta?.tipo === "opcion" && !!pregunta.opciones?.length;
+  const recuperable = siguientes.length > 1;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <div className="space-y-2">
-        <div className="flex justify-between text-sm text-muted-foreground">
-          <span>Pregunta {numero} de {total}</span>
-          {pregunta?.fuente === "ia" && <span className="flex items-center gap-1 text-primary"><Bot className="size-4" /> Generada por IA según tus respuestas</span>}
-        </div>
-        <Progress value={((numero - 1) / total) * 100} />
-      </div>
+    <div ref={raiz} className="mx-auto max-w-2xl scroll-mt-20">
+      <Pasos total={total} actual={numero} respondidos={pasos.length} adelante={Math.max(0, siguientes.length - 1)} onIr={irA} bloqueado={cargando} />
 
-      {pasos.length > 0 && (
-        <ol className="space-y-2 text-sm">
-          {pasos.map((p, i) => (
-            <li key={i} className="group flex items-start justify-between gap-3 rounded-lg border bg-card p-3">
-              <div>
-                <p className="font-medium">{p.pregunta.pregunta}</p>
-                <p className="mt-1 text-muted-foreground">{p.respuesta}</p>
-              </div>
-              <Button variant="ghost" size="sm" disabled={cargando} onClick={() => editar(i)} aria-label={`Cambiar respuesta ${i + 1}`}>
-                <Pencil /> Cambiar
-              </Button>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {siguientes.length > 1 && (
-        <p className="text-xs text-muted-foreground">
-          Si cambias esta respuesta, las preguntas que venían después se vuelven a generar. Si la dejas igual, recuperas lo que ya habías respondido.
-        </p>
-      )}
-
-      <Card>
+      <section
+        key={`${numero}-${pregunta?.pregunta ?? "cargando"}`}
+        aria-live="polite"
+        className={cn(
+          "mt-6 min-h-[22rem] rounded-2xl border bg-card p-6 shadow-sm sm:p-8 animate-in fade-in duration-300",
+          direccion === "adelante" ? "slide-in-from-right-6" : "slide-in-from-left-6",
+        )}
+      >
         {cargando || !pregunta ? (
-          <CardContent className="flex items-center gap-2 text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" /> Pensando la siguiente pregunta...
-          </CardContent>
+          <div className="space-y-4">
+            <p className="text-sm font-medium text-primary">Pregunta {numero} de {total}</p>
+            <div className="h-7 w-4/5 animate-pulse rounded-md bg-muted" />
+            <div className="h-7 w-3/5 animate-pulse rounded-md bg-muted" />
+            <p className="flex items-center gap-2 pt-4 text-sm text-muted-foreground">
+              <Loader2 className="size-4 animate-spin" /> {numero > 2 ? "La IA está pensando tu siguiente pregunta..." : "Preparando la pregunta..."}
+            </p>
+          </div>
         ) : (
           <>
-            <CardHeader><CardTitle className="text-lg leading-snug">{pregunta.pregunta}</CardTitle></CardHeader>
-            {pregunta.tipo === "opcion" && pregunta.opciones?.length ? (
-              <CardContent className="grid gap-2 sm:grid-cols-2">
-                {pregunta.opciones.map((o) => (
-                  <Button key={o} variant={o === texto ? "secondary" : "outline"} className="h-auto justify-start py-3 text-left whitespace-normal" onClick={() => responder(o)}>{o}</Button>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <span className="font-medium text-primary">Pregunta {numero} de {total}</span>
+              {pregunta.fuente === "ia" && <span className="flex items-center gap-1 text-muted-foreground"><Bot className="size-4" /> Hecha por la IA según lo que contaste</span>}
+            </div>
+            <h2 className="text-xl font-semibold leading-snug text-balance sm:text-2xl">{pregunta.pregunta}</h2>
+
+            {esOpcion ? (
+              <div className="mt-6 grid gap-2 sm:grid-cols-2">
+                {pregunta.opciones!.map((o, i) => (
+                  <button
+                    key={o}
+                    type="button"
+                    onClick={() => responder(o)}
+                    className={cn(
+                      "group flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors hover:border-primary hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                      o === texto && "border-primary bg-secondary",
+                    )}
+                  >
+                    <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-md border text-xs font-medium text-muted-foreground group-hover:border-primary group-hover:text-primary", o === texto && "border-primary bg-primary text-primary-foreground group-hover:text-primary-foreground")}>
+                      {o === texto ? <Check className="size-3.5" /> : i + 1}
+                    </span>
+                    {o}
+                  </button>
                 ))}
-                {pasos.length > 0 && (
-                  <Button variant="ghost" className="w-fit sm:col-span-2" onClick={() => editar(pasos.length - 1)}><ArrowLeft /> Anterior</Button>
-                )}
-              </CardContent>
+              </div>
             ) : (
-              <form onSubmit={(e) => { e.preventDefault(); responder(texto); }}>
-                <CardContent>
-                  <Textarea
-                    autoFocus
-                    value={texto}
-                    onChange={(e) => setTexto(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        responder(texto);
-                      }
-                    }}
-                    rows={4}
-                    maxLength={1500}
-                    placeholder="Escribe con tus palabras, sin miedo a lo informal"
-                  />
-                </CardContent>
-                <CardFooter className="justify-between pt-4">
-                  {pasos.length > 0 ? <Button type="button" variant="ghost" onClick={() => editar(pasos.length - 1)}><ArrowLeft /> Anterior</Button> : <span />}
-                  <Button disabled={!texto.trim()}>Siguiente</Button>
-                </CardFooter>
+              <form className="mt-6" onSubmit={(e) => { e.preventDefault(); responder(texto); }}>
+                <Textarea
+                  ref={campo}
+                  value={texto}
+                  onChange={(e) => setTexto(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      responder(texto);
+                    }
+                  }}
+                  rows={4}
+                  maxLength={1500}
+                  className="text-base"
+                  placeholder="Escribe con tus palabras, sin miedo a lo informal"
+                />
+                <p className="mt-2 hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
+                  <CornerDownLeft className="size-3" /> Enter para seguir · Shift + Enter para otra línea
+                </p>
               </form>
+            )}
+
+            {recuperable && (
+              <p className="mt-4 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
+                Si dejas esta respuesta igual, recuperas lo que ya habías respondido después. Si la cambias, las preguntas siguientes se vuelven a generar.
+              </p>
             )}
           </>
         )}
+
         {error && (
-          <CardContent className="text-sm text-destructive">
+          <p className="mt-4 text-sm text-destructive">
             {error}. <button className="underline" onClick={() => avanzar(respuestas)}>Reintentar</button>
-          </CardContent>
+          </p>
         )}
-      </Card>
+      </section>
+
+      {/* Navegación siempre en el mismo lugar, debajo de la tarjeta. */}
+      <div className="mt-4 flex items-center justify-between">
+        <Button variant="ghost" disabled={!pasos.length || cargando} onClick={() => editar(pasos.length - 1)}>
+          <ArrowLeft /> Anterior
+        </Button>
+        {!esOpcion && (
+          <Button size="lg" disabled={!texto.trim() || cargando || !pregunta} onClick={() => responder(texto)}>
+            {numero >= total ? "Terminar" : "Siguiente"} <ArrowRight />
+          </Button>
+        )}
+        {esOpcion && <span className="text-xs text-muted-foreground">Elige una opción para seguir</span>}
+      </div>
     </div>
+  );
+}
+
+/** Barra de pasos: lo respondido se puede tocar para volver; lo que quedó adelante (tras volver) también. */
+function Pasos({ total, actual, respondidos, adelante, onIr, bloqueado }: {
+  total: number;
+  actual: number;
+  respondidos: number;
+  adelante: number;
+  onIr: (i: number) => void;
+  bloqueado: boolean;
+}) {
+  return (
+    <ol className="flex items-center gap-1.5" aria-label="Progreso de la entrevista">
+      {Array.from({ length: total }, (_, i) => {
+        const hecho = i < respondidos;
+        const esActual = i === actual - 1;
+        const visto = !hecho && !esActual && i < actual + adelante; // respondido antes de volver atrás
+        const tocable = !bloqueado && (hecho || (i === actual && adelante > 0));
+        return (
+          <li key={i} className="flex-1">
+            <button
+              type="button"
+              disabled={!tocable}
+              onClick={() => onIr(i)}
+              aria-current={esActual ? "step" : undefined}
+              aria-label={hecho ? `Volver a la pregunta ${i + 1}` : `Pregunta ${i + 1}`}
+              className={cn(
+                "block h-2 w-full rounded-full transition-all duration-300",
+                hecho ? "bg-primary hover:opacity-70" : esActual ? "bg-primary/50" : visto ? "bg-primary/25" : "bg-primary/10",
+                tocable && "cursor-pointer",
+              )}
+            />
+          </li>
+        );
+      })}
+    </ol>
   );
 }
