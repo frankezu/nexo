@@ -19,14 +19,8 @@ const COLORES: Record<Variante, { ne: string; xo: string; contorno?: string; fil
   negativo: { ne: "#EDEBDD", xo: "#EDEBDD", contorno: "#EDEBDD" },
 };
 
-/** Color del anillo que queda atenuado cuando el isotipo destaca a un solo lado (portada). */
-const ATENUADO = "#D9D5C2";
-
-/**
- * Isotipo: dos anillos enlazados. Cada uno pasa por delante del otro en un cruce.
- * Con `destaca`, ese anillo va a color y el otro atenuado: el lado que entra, enlazado con el otro.
- */
-export function Isotipo({ size = 36, variante = "color", destaca, className }: { size?: number; variante?: Variante; destaca?: "joven" | "pyme"; className?: string }) {
+/** Isotipo: dos anillos enlazados. Cada uno pasa por delante del otro en un cruce. */
+export function Isotipo({ size = 36, variante = "color", className }: { size?: number; variante?: Variante; className?: string }) {
   const id = useId().replace(/:/g, "");
   const c = COLORES[variante];
   const borde = c.contorno ? 3 : 0;
@@ -56,8 +50,8 @@ export function Isotipo({ size = 36, variante = "color", destaca, className }: {
         <rect width="100" height="100" fill="white" />
         <circle cx={38} cy={50} r={22} stroke="black" strokeWidth={corte} fill="none" mask={`url(#ar-${id})`} />
       </mask>
-      <g mask={`url(#mj-${id})`}>{anillo(38, destaca === "pyme" ? ATENUADO : COLOR_JOVEN)}</g>
-      <g mask={`url(#mp-${id})`}>{anillo(62, destaca === "joven" ? ATENUADO : COLOR_PYME)}</g>
+      <g mask={`url(#mj-${id})`}>{anillo(38, COLOR_JOVEN)}</g>
+      <g mask={`url(#mp-${id})`}>{anillo(62, COLOR_PYME)}</g>
     </svg>
   );
 }

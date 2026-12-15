@@ -67,7 +67,7 @@ export function Inicio() {
                 <span className="text-xs font-bold tracking-[0.06em] uppercase">Entrar como</span>
                 <h2 className="font-display text-[32px] leading-9 font-extrabold sm:text-4xl">{l.titulo}</h2>
               </div>
-              <Isotipo destaca={l.rol} className="size-20 sm:size-24" />
+              <Anillo color={l.rol === "joven" ? COLOR_JOVEN : COLOR_PYME} />
             </div>
             <p className="text-[17px] leading-[26px]">{l.texto}</p>
             <ul className="flex flex-col gap-1.5 text-[15px] font-semibold">
@@ -99,5 +99,15 @@ export function Inicio() {
         ))}
       </section>
     </div>
+  );
+}
+
+/** Un anillo del logo: gris para el joven, rojo para la pyme, con el mismo borde que el isotipo. */
+function Anillo({ color }: { color: string }) {
+  return (
+    <svg viewBox="0 0 60 60" aria-hidden className="size-16 shrink-0 sm:size-20">
+      <circle cx={30} cy={30} r={22} stroke="#2B2426" strokeWidth={16} fill="none" />
+      <circle cx={30} cy={30} r={22} stroke={color} strokeWidth={10} fill="none" />
+    </svg>
   );
 }
