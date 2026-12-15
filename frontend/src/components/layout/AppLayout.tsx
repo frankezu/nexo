@@ -16,10 +16,13 @@ export function AppLayout() {
         {/* El header toma el tono del rol: barra de 6px + fondo suave. El resto de la página no cambia. */}
         <header className="sticky top-0 z-20 border-b-2 border-ink bg-rol-soft">
           <div className="h-1.5 bg-rol" />
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2.5 px-4 py-2.5 sm:flex-nowrap sm:px-6 sm:py-3.5">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2.5 px-4 xl:gap-x-6 py-2.5 sm:flex-nowrap sm:px-6 sm:py-3.5">
             <Logo />
             <NavRol />
-            <MenuCuenta />
+            <div className="ml-auto flex items-center gap-2.5 sm:ml-0">
+              <BotonAsistente />
+              <MenuCuenta />
+            </div>
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 sm:px-6 sm:pt-10 sm:pb-32">
@@ -33,14 +36,40 @@ export function AppLayout() {
   );
 }
 
-/** Menú con solo las opciones del rol activo (pyme o joven). En móvil pasa a una fila con scroll bajo el logo. */
+/**
+ * Asistente IA del rol activo: va aparte del menú, a la derecha y junto a la cuenta, para que siempre
+ * se vea (también en el celular, en la primera fila junto al logo).
+ */
+function BotonAsistente() {
+  const { rol } = useCuenta();
+  const m = modulos.find((x) => x.nav?.lado === rol && x.nav.destacado);
+  if (!m) return null;
+  return (
+    <NavLink
+      to={m.nav!.to}
+      end
+      aria-label={m.nav!.label}
+      className={({ isActive }) =>
+        cn(
+          "flex min-h-11 items-center gap-1.5 whitespace-nowrap border-2 border-ink bg-rol px-3 text-[15px] font-bold text-rol-foreground shadow-boton transition-[transform,box-shadow] hover:brightness-110 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:px-3.5",
+          isActive && "underline decoration-2 underline-offset-4",
+        )
+      }
+    >
+      <Sparkles className="size-4" aria-hidden />
+      <span className="hidden min-[360px]:inline">{m.nav!.label}</span>
+    </NavLink>
+  );
+}
+
+/** Menú con las demás opciones del rol activo (pyme o joven), en el orden del camino. En móvil pasa a una fila con scroll bajo el logo. */
 function NavRol() {
   const { rol } = useCuenta();
   return (
-    <nav className="order-3 -mx-1 flex min-w-0 basis-full items-center gap-1.5 overflow-x-auto px-1 pb-1 text-[15px] font-semibold [scrollbar-width:none] sm:order-none sm:mx-0 sm:basis-auto sm:flex-1 sm:pb-0">
+    <nav className="order-3 -mx-1 flex min-w-0 basis-full items-center gap-1 overflow-x-auto px-1 pb-1 text-[14px] font-semibold xl:gap-1.5 xl:text-[15px] [scrollbar-width:none] sm:order-none sm:mx-0 sm:basis-auto sm:flex-1 sm:pb-0">
       {rol &&
         modulos
-          .filter((m) => m.nav?.lado === rol)
+          .filter((m) => m.nav?.lado === rol && !m.nav.destacado)
           .map((m) => (
             <NavLink
               key={m.id}
@@ -48,16 +77,11 @@ function NavRol() {
               end
               className={({ isActive }) =>
                 cn(
-                  "flex min-h-11 items-center gap-1.5 whitespace-nowrap border-2 px-3.5",
-                  m.nav!.destacado
-                    ? cn("border-ink bg-rol font-bold text-rol-foreground shadow-boton hover:brightness-110", isActive && "underline decoration-2 underline-offset-4")
-                    : isActive
-                      ? "border-ink bg-leche shadow-boton"
-                      : "border-transparent hover:border-ink hover:bg-leche",
+                  "flex min-h-11 items-center whitespace-nowrap border-2 px-2.5 xl:px-3.5",
+                  isActive ? "border-ink bg-leche shadow-boton" : "border-transparent hover:border-ink hover:bg-leche",
                 )
               }
             >
-              {m.nav!.destacado && <Sparkles className="size-4" aria-hidden />}
               {m.nav!.label}
             </NavLink>
           ))}
