@@ -6,7 +6,10 @@ export async function api<T>(ruta: string, init?: RequestInit): Promise<T> {
     headers: { "Content-Type": "application/json" },
     ...init,
   });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  if (!res.ok) {
+    const detalle = await res.json().catch(() => ({}));
+    throw new Error(detalle.detail ?? `Error ${res.status}`);
+  }
   return res.json() as Promise<T>;
 }
 

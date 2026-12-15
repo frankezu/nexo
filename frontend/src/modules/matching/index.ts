@@ -6,3 +6,4 @@ export const matching: Modulo = {
   id: "matching",
   rutas: [{ path: "/pyme/vacantes/:vacanteId/candidatos", element: createElement(Candidatos) }],
 };
+export { ListaPymes } from "./components/ListaPymes";

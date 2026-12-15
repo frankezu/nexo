@@ -1,0 +1,18 @@
+{
+  "resumen": "Tienes buena mano con la gente y experiencia real atendiendo clientes en el negocio de tu familia. Aprendes rápido por tu cuenta y te manejas con redes sociales, algo que muchas pymes necesitan.",
+  "habilidades": [
+    {"nombre": "Atención de clientes", "tipo": "blanda", "nivel": 4, "evidencia": "Atendía el almacén familiar los fines de semana"},
+    {"nombre": "Manejo de caja y dinero", "tipo": "tecnica", "nivel": 3, "evidencia": "Cuadraba la caja al cierre"},
+    {"nombre": "Redes sociales y contenido", "tipo": "tecnica", "nivel": 3, "evidencia": "Vende ropa usada por Instagram"},
+    {"nombre": "Resolución de problemas", "tipo": "blanda", "nivel": 3, "evidencia": "Propuso calmar al cliente y ofrecer una solución concreta"},
+    {"nombre": "Autoaprendizaje", "tipo": "blanda", "nivel": 4, "evidencia": "Aprendió edición de video con tutoriales"}
+  ],
+  "rubros": [
+    {"rubro": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACION DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS", "afinidad": 0.9, "por_que": "Experiencia en venta y caja"},
+    {"rubro": "ACTIVIDADES DE ALOJAMIENTO Y DE SERVICIO DE COMIDAS", "afinidad": 0.7, "por_que": "Trato con clientes y ritmo de atención"},
+    {"rubro": "INFORMACION Y COMUNICACIONES", "afinidad": 0.5, "por_que": "Manejo de redes y edición de video"}
+  ],
+  "palabras_clave": ["VENTA AL POR MENOR", "PRENDAS", "RESTAURANTES", "PUBLICIDAD", "ALMACENES"],
+  "roles": ["Vendedor/a de tienda", "Cajero/a", "Apoyo en redes sociales de una pyme"],
+  "a_mejorar": ["Curso corto de Excel básico (Sence o online)", "Armar un portafolio con 3 publicaciones que hayas hecho"]
+}
