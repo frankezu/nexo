@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
-import { comunas as pedirComunas } from "@/modules/pymes/api";
+import { SelectorComuna } from "@/components/territorio/SelectorComuna";
 import { jovenesParaVacante, type ResultadoCandidatos } from "../api";
 import { FilaMatch } from "../components/FilaMatch";
 import { perfilesGuardados } from "../registro";
@@ -29,16 +29,11 @@ export function Candidatos() {
   );
   const [nueva, setNueva] = useState("");
   const [comuna, setComuna] = useState("");
-  const [comunas, setComunas] = useState<string[]>([]);
   const [resultado, setResultado] = useState<ResultadoCandidatos | null>(null);
   const [error, setError] = useState<string | null>(null);
   const perfiles = useMemo(perfilesGuardados, []);
   const vacante = useMemo(() => vacantePublicada(vacanteId), [vacanteId]);
   const postularon = useMemo(() => new Set(postulaciones(vacanteId).map((p) => p.perfilId)), [vacanteId]);
-
-  useEffect(() => {
-    pedirComunas().then((r) => setComunas(r.comunas)).catch(() => setComunas([]));
-  }, []);
 
   useEffect(() => {
     sessionStorage.setItem(clave(vacanteId), JSON.stringify(competencias));
@@ -148,18 +143,7 @@ export function Candidatos() {
                   </Button>
                 ))}
               </div>
-              <div className="space-y-1">
-                <Label htmlFor="comuna-vacante">Comuna del local (opcional)</Label>
-                <select
-                  id="comuna-vacante"
-                  value={comuna}
-                  onChange={(e) => setComuna(e.target.value)}
-                  className="h-11 w-full border-2 border-ink bg-leche px-3 text-base outline-none focus-visible:shadow-boton"
-                >
-                  <option value="">Sin comuna</option>
-                  {comunas.map((c) => <option key={c} value={c}>{c}</option>)}
-                </select>
-              </div>
+              <SelectorComuna comuna={comuna} onCambiar={setComuna} etiqueta="¿Dónde queda el local?" id="comuna-vacante" apilado />
             </CardContent>
           </Card>
 
