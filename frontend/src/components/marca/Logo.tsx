@@ -12,7 +12,7 @@ type Variante = "color" | "negativo";
  * enlace. La palabra va en minúsculas con Sora 600: geométrica, de trazo parejo como los anillos (Franco eligió la 7 de 8).
  */
 const COLORES: Record<Variante, { texto: string; contorno?: string }> = {
-  color: { texto: "#7D2B33" },
+  color: { texto: COLOR_PYME },
   // Sobre el footer de color: contorno cotton para que los anillos se lean.
   negativo: { texto: "#EDEBDD", contorno: "#EDEBDD" },
 };
