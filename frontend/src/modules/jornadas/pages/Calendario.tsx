@@ -44,7 +44,7 @@ export function Calendario() {
 
   return (
     <>
-      <PageHeader titulo="Mi calendario" descripcion="Los días que trabajaste, dónde, cuántas horas y cuánto ganaste." />
+      <PageHeader antetitulo="Tu camino · paso 4 de 5" titulo="Tus jornadas de trabajo" descripcion="Los días que trabajaste, en qué pyme, cuántas horas y cuánto ganaste." />
       {error && <p className="text-destructive">{error}</p>}
       {!datos && !error && <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" /> Cargando...</p>}
 

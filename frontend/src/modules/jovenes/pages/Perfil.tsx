@@ -28,7 +28,8 @@ export function PerfilJoven() {
   return (
     <div className="space-y-10">
       <PageHeader
-        titulo="Tu perfil"
+        antetitulo="Resultado de tu entrevista"
+        titulo="Tu perfil de habilidades"
         descripcion={perfil.resumen}
         accion={<Button variant="outline" asChild><Link to="/joven/descubrir">Hacer otra entrevista</Link></Button>}
       />

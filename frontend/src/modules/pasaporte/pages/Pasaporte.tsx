@@ -25,9 +25,9 @@ export function Pasaporte() {
   return (
     <>
       <PageHeader
-        antetitulo="Pasaporte NEXO"
-        titulo="Tu pasaporte"
-        descripcion="Lo que ya demostraste saber hacer, y lo que dicen las pymes de ti."
+        antetitulo="Tu camino · paso 5 de 5"
+        titulo="Tu pasaporte de experiencia"
+        descripcion="Tus habilidades, las medallas que te dieron las pymes y sus comentarios: lo que muestras en vez de un CV."
         accion={
           <div className="flex flex-wrap gap-3">
             <Button variant="outline" asChild><Link to="/joven/calendario"><CalendarDays /> Mi calendario</Link></Button>

@@ -32,7 +32,8 @@ export function Ofertas() {
   return (
     <>
       <PageHeader
-        titulo="Ofertas para ti"
+        antetitulo="Tu camino · paso 2 de 5"
+        titulo="Trabajos de pymes cerca de ti"
         descripcion="Empleos que crearon pymes de tu barrio. Todos revisados contra la ley laboral. Postulas con tu pasaporte de habilidades, sin CV."
         accion={<Button variant="outline" asChild><Link to="/joven/derechos"><Scale /> ¿Dudas? Conoce tus derechos</Link></Button>}
       />

@@ -70,7 +70,8 @@ export function Demanda() {
   return (
     <>
       <PageHeader
-        titulo="Demanda de tu pyme"
+        antetitulo="Calendario de demanda"
+        titulo="¿Qué días necesitas más manos?"
         descripcion="Sube tus ventas diarias y te mostramos qué días se llena tu local y cuándo te conviene sumar a una persona joven."
       />
 
