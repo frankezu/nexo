@@ -48,7 +48,7 @@ export function Inicio() {
         </div>
         {/* El logo es la X del fondo con dos curvas entrelazadas: joven y pyme. */}
         <figure className="m-0 flex items-center gap-4 md:flex-col md:gap-3">
-          <Isotipo className="size-24 sm:size-32 md:size-56" />
+          <Isotipo className="size-24 sm:size-32 md:size-56 motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:spin-in-90 motion-safe:fade-in motion-safe:duration-700 motion-safe:fill-mode-both" />
           <div className="flex flex-col gap-2 md:items-center">
             <Palabra className="text-4xl md:text-5xl" />
             <figcaption className="flex gap-3 text-xs font-bold tracking-[0.06em] uppercase">
@@ -60,8 +60,15 @@ export function Inicio() {
       </section>
 
       <section className="grid gap-6 md:grid-cols-2">
-        {LADOS.map((l) => (
-          <div key={l.rol} className={cn("flex flex-col items-start gap-3 border-2 border-ink p-6 shadow-dura sm:p-8", l.fondo)}>
+        {LADOS.map((l, i) => (
+          <div
+            key={l.rol}
+            style={{ animationDelay: `${200 + i * 150}ms` }}
+            className={cn(
+              "group flex flex-col items-start gap-3 border-2 border-ink p-6 shadow-dura sm:p-8 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-500 motion-safe:fill-mode-both",
+              l.fondo,
+            )}
+          >
             <div className="flex w-full items-start justify-between gap-4">
               <div className="flex flex-col gap-3">
                 <span className="text-xs font-bold tracking-[0.06em] uppercase">Entrar como</span>
@@ -105,7 +112,7 @@ export function Inicio() {
 /** Un anillo del logo: gris para el joven, rojo para la pyme, con el mismo borde que el isotipo. */
 function Anillo({ color }: { color: string }) {
   return (
-    <svg viewBox="0 0 60 60" aria-hidden className="size-16 shrink-0 sm:size-20">
+    <svg viewBox="0 0 60 60" aria-hidden className="size-16 shrink-0 transition-transform duration-500 group-hover:scale-110 sm:size-20">
       <circle cx={30} cy={30} r={22} stroke="#2B2426" strokeWidth={16} fill="none" />
       <circle cx={30} cy={30} r={22} stroke={color} strokeWidth={10} fill="none" />
     </svg>
