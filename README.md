@@ -1,7 +1,15 @@
 # NEXO: la primera experiencia laboral, verificada por una pyme
 
-**Hackatón Samsung Innovation Campus 2026 · Tecnología al servicio de la empleabilidad juvenil**
-**Línea 2: Pymes que generan empleo** (Hub Metropolitano)
+> Proyecto desarrollado para la **Hackathon 2026 de Samsung Innovation Campus Chile** (15 de diciembre de 2026, Hub Metropolitano, Santiago).
+> Desafío: *Tecnología al servicio de la empleabilidad juvenil* · **Línea 2: Pymes que generan empleo**
+
+**Integrantes del equipo**
+
+- Franco Bernal
+- Hugo Palomino
+- Paula Enríquez
+- Felipe Romero
+- Ariel Leiva
 
 NEXO conecta a pymes que necesitan una mano con jóvenes de 18 a 24 años que no tienen CV ni experiencia. La pyme describe su problema en palabras simples y la IA le arma un empleo juvenil que cumple la ley. El joven responde una entrevista conversada y la IA descubre sus habilidades. Un match explicable los junta. Cada trabajo terminado deja una medalla que da la pyme, y esa medalla es la experiencia que hoy le falta al joven para conseguir el siguiente trabajo.
 
@@ -149,14 +157,6 @@ vercel.json   Despliegue de front y back en una sola URL
 ```
 
 **Por qué este stack:** React y FastAPI son lo que el equipo ya conoce, y separados permiten que front y back avancen en paralelo con el contrato de [`docs/api.md`](docs/api.md). FastAPI genera `/docs` solo, lo que sirve para probar y mostrar la API. Python es el mismo lenguaje de la limpieza de datos. Vercel despliega los dos gratis en una URL. No hay base de datos ni login porque en un día no suman a la demo y cuestan horas. Más detalle en [`docs/stack.md`](docs/stack.md).
-
-## Equipo
-
-- Franco Bernal
-- Hugo Palomino
-- Paula Enríquez
-- Felipe Romero
-- Ariel Leiva
 
 ## Forma de trabajo
 
