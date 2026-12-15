@@ -1,4 +1,4 @@
-import { NavLink, Outlet, ScrollRestoration } from "react-router-dom";
+import { NavLink, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { Sparkles } from "lucide-react";
 import { modulos } from "@/modules";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ export function AppLayout() {
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 sm:px-6 sm:pt-10 sm:pb-32">
-          <Outlet />
+          <TransicionPagina />
         </main>
         <Footer />
         {/* Al cambiar de página se parte arriba; al volver atrás, donde se estaba. */}
@@ -34,6 +34,16 @@ export function AppLayout() {
         <ScrollRestoration getKey={(l) => (l.key === "default" ? l.pathname : l.key)} />
       </div>
     </CuentaProvider>
+  );
+}
+
+/** Al cambiar de pestaña, la página nueva entra con un fundido y un leve deslizamiento hacia arriba. */
+function TransicionPagina() {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300">
+      <Outlet />
+    </div>
   );
 }
 
