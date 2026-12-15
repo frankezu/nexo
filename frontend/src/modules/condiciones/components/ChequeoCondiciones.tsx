@@ -1,6 +1,6 @@
 import { CircleCheck, CircleDashed, CircleX } from "lucide-react";
 
-export type Regla = { id: string; texto: string; fuente: string; estado: "pendiente" | "ok" | "falla" };
+export type Regla = { id: string; texto: string; fuente: string; estado: "pendiente" | "ok" | "falla"; detalle?: string };
 
 // Reglas según el Código del Trabajo y la Dirección del Trabajo. Valores a verificar en fuentes oficiales.
 const reglasBase: Regla[] = [
@@ -20,10 +20,11 @@ export function ChequeoCondiciones({ reglas = reglasBase }: { reglas?: Regla[] }
   return (
     <ul className="space-y-3 text-sm">
       {reglas.map((r) => (
-        <li key={r.id} className="flex gap-2">
+        <li key={r.id} className="flex gap-2 [&>svg]:mt-0.5 [&>svg]:shrink-0">
           {iconos[r.estado]}
           <div>
-            <p>{r.texto}</p>
+            <p className={r.estado === "falla" ? "font-semibold text-destructive" : undefined}>{r.texto}</p>
+            {r.detalle && <p className="text-[13px]">{r.detalle}</p>}
             <p className="text-xs text-muted-foreground">{r.fuente}</p>
           </div>
         </li>
