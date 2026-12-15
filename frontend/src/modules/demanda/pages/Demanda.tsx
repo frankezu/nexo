@@ -9,7 +9,7 @@ import { NativeSelect } from "@/components/ui/select";
 import { pesos, pesosCorto } from "@/lib/formato";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CalendarioMes } from "@/components/calendario/CalendarioMes";
-import { comunas as pedirComunas } from "@/modules/pymes/api";
+import { SelectorComuna } from "@/components/territorio/SelectorComuna";
 import { analizar, csvEjemplo, ejemplos as pedirEjemplos, urlEjemplo, type AnalisisDemanda, type Ejemplo, type Nivel } from "../api";
 
 
@@ -23,7 +23,6 @@ const BARRA_NIVEL: Record<Nivel, string> = { alta: "var(--primary)", media: "#A3
 /** Pyme: sube su CSV de ventas y ve qué días tiene más demanda y cuándo le conviene contratar. */
 export function Demanda() {
   const [ejemplos, setEjemplos] = useState<Ejemplo[]>([]);
-  const [comunas, setComunas] = useState<string[]>([]);
   const [comuna, setComuna] = useState("Puente Alto");
   const [horas, setHoras] = useState(6);
   const [fuente, setFuente] = useState<{ nombre: string; csv: string; ejemplo: string | null } | null>(null);
@@ -35,7 +34,6 @@ export function Demanda() {
 
   useEffect(() => {
     pedirEjemplos().then((r) => setEjemplos(r.ejemplos)).catch(() => setEjemplos([]));
-    pedirComunas().then((r) => setComunas(r.comunas)).catch(() => setComunas([]));
   }, []);
 
   useEffect(() => {
@@ -102,13 +100,7 @@ export function Demanda() {
               {[4, 5, 6, 8].map((h) => <option key={h} value={h}>{h} horas</option>)}
             </NativeSelect>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="comuna">Comuna</Label>
-            <NativeSelect id="comuna" value={comuna} onChange={(e) => setComuna(e.target.value)}>
-              <option value="">Sin comuna</option>
-              {comunas.map((c) => <option key={c}>{c}</option>)}
-            </NativeSelect>
-          </div>
+          <SelectorComuna comuna={comuna} onCambiar={setComuna} etiqueta="¿Dónde está tu pyme?" />
         </CardContent>
       </Card>
 
