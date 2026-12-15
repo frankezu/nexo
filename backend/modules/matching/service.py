@@ -64,3 +64,64 @@ def buscar(perfil: dict, comuna: str | None = None, limite: int = 20) -> list[di
         for puntaje, p, motivos, t in elegidos
     ]
 
+
+
+# ---------- Pyme: jóvenes con match para una vacante ----------
+# Puntaje de 0 a 100: habilidades que pide la vacante (70), misma comuna (20), habilidades fuertes (10).
+PESO_HABILIDADES = 70
+PESO_COMUNA_JOVEN = 20
+PESO_FUERTES = 10
+
+
+def _raices(texto: str) -> set[str]:
+    """Raíces de 5 letras de las palabras largas: «Atención de clientes» -> {ATENC, CLIEN}."""
+    palabras = "".join(c if c.isalpha() else " " for c in normalizar(texto)).split()
+    return {p[:5] for p in palabras if len(p) >= 4}
+
+
+def _mejor_habilidad(competencia: str, habilidades: list[dict]) -> dict | None:
+    raices = _raices(competencia)
+    candidatas = [h for h in habilidades if raices & _raices(h["nombre"])]
+    return max(candidatas, key=lambda h: h.get("nivel", 0), default=None)
+
+
+def candidatos(competencias: list[str], perfiles: list[dict], comuna: str | None = None) -> list[dict]:
+    """Ordena perfiles por compatibilidad con la vacante. Nadie se descarta: la pyme decide."""
+    competencias = [c.strip() for c in competencias if c.strip()]
+    comuna_n = normalizar(comuna) if comuna else None
+    resultados = []
+    for p in perfiles:
+        habilidades = p.get("habilidades", [])
+        cumple, faltan, suma = [], [], 0.0
+        for c in competencias:
+            h = _mejor_habilidad(c, habilidades)
+            if h:
+                suma += h.get("nivel", 0) / 5
+                cumple.append(f"{h['nombre']} ({h.get('nivel', 0)}/5)")
+            else:
+                faltan.append(c)
+        puntaje = PESO_HABILIDADES * suma / len(competencias) if competencias else 0
+        motivos = []
+        if cumple:
+            motivos.append("Demuestra " + ", ".join(cumple[:3]))
+        if comuna_n and normalizar(p.get("comuna")) == comuna_n:
+            puntaje += PESO_COMUNA_JOVEN
+            motivos.append(f"Vive en {p['comuna']}")
+        fuertes = [h["nombre"] for h in habilidades if h.get("nivel", 0) >= 4]
+        if fuertes:
+            puntaje += PESO_FUERTES * min(len(fuertes), 2) / 2
+            motivos.append("Destaca en " + " y ".join(fuertes[:2]).lower())
+        if faltan:
+            motivos.append("Aún no demuestra " + ", ".join(faltan[:2]).lower())
+        resultados.append({
+            "id": p["id"],
+            "nombre": p["nombre"],
+            "comuna": p.get("comuna"),
+            "rol": (p.get("roles") or [None])[0],
+            "puntaje": round(min(puntaje, 100)),
+            "cumple": len(cumple),
+            "total": len(competencias),
+            "motivos": motivos,
+        })
+    resultados.sort(key=lambda r: -r["puntaje"])
+    return resultados

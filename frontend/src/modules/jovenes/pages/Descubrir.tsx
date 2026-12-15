@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { guardarSesion } from "@/lib/sesion";
 import { comunas as pedirComunas } from "@/modules/pymes/api";
+import { guardarPerfil } from "@/modules/matching/registro";
 import { Entrevista } from "../components/Entrevista";
 import type { Perfil } from "../api";
 
@@ -24,6 +25,7 @@ export function Descubrir() {
 
   function terminar(perfil: Perfil) {
     guardarSesion({ perfil, comuna: comuna || null });
+    guardarPerfil(perfil, comuna || null); // la pyme lo verá en Jóvenes con match
     navegar("/joven/perfil");
   }
 

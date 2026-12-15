@@ -14,6 +14,7 @@ Acordar esto primero para que front y back trabajen en paralelo.
 | POST | /api/jovenes/entrevista/pregunta | `{ respuestas: [{pregunta, respuesta}] }` | `{ numero, total, fin, pregunta, tipo: "abierta"\|"opcion", opciones[], objetivo, fuente: "fija"\|"ia"\|"respaldo" }` | Con 6 respuestas devuelve `fin: true` |
 | POST | /api/jovenes/entrevista/perfil | `{ respuestas: [...] }` | `{ resumen, habilidades: [{nombre, tipo, nivel 1-5, evidencia}], rubros: [{rubro, afinidad, por_que}], palabras_clave[], roles[], a_mejorar[], fuente }` | `rubro` es texto exacto del SII |
 | POST | /api/matching/pymes | `{ perfil: {rubros, palabras_clave}, comuna?, limite? }` | `{ total_pymes, pymes: [{rut, razon_social, rubro, actividad, comuna, tamano, trabajadores, puntaje, motivos[]}], nota }` | Puntaje explicado en `backend/README.md` |
+| POST | /api/matching/jovenes | `{ competencias: string[], comuna?, perfiles: [{id, nombre, comuna?, habilidades: [{nombre, nivel}], roles[]}] }` | `{ total_perfiles, jovenes: [{id, nombre, comuna, rol, puntaje, cumple, total, motivos[]}], nota }` | Pyme: habilidades pedidas 70, comuna 20, habilidades fuertes 10. No descarta a nadie |
 | GET | /api/desafios | - | estado del módulo | Esqueleto |
 | GET | /api/pasaporte | - | estado del módulo | Esqueleto |
 | GET | /api/medallas | - | estado del módulo | Esqueleto |
