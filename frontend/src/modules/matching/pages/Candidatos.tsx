@@ -84,7 +84,7 @@ export function Candidatos() {
           <Card className="gap-2">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg"><Users className="size-4" /> Jóvenes con perfil en NEXO</CardTitle>
-              {resultado && <CardDescription>{resultado.jovenes.length} perfiles revisados.</CardDescription>}
+              {resultado && <CardDescription>{resultado.jovenes.length} {resultado.jovenes.length === 1 ? "perfil revisado" : "perfiles revisados"}.</CardDescription>}
             </CardHeader>
             <CardContent className="space-y-3">
               {!perfiles.length ? (
