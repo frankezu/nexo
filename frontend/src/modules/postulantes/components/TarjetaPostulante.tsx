@@ -62,7 +62,7 @@ export function TarjetaPostulante({ p, n, elegida, otraElegida, onElegir, onDesh
     >
       <div className={cn("flex gap-3 p-4", elegida && "bg-pyme-soft")}>
         <span
-          className={cn("grid size-12 shrink-0 place-items-center border-2 border-ink font-display text-lg font-extrabold", FONDOS[n % FONDOS.length])}
+          className={cn("hidden size-12 shrink-0 place-items-center border-2 border-ink font-display text-lg font-extrabold sm:grid", FONDOS[n % FONDOS.length])}
           aria-hidden
         >
           {iniciales(p.nombre)}
