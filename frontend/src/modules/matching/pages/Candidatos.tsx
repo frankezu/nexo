@@ -30,7 +30,8 @@ export function Candidatos() {
     () => JSON.parse(sessionStorage.getItem(clave(vacanteId)) ?? "null") ?? vacantePublicada(vacanteId)?.competencias ?? [],
   );
   const [nueva, setNueva] = useState("");
-  const [comuna, setComuna] = useState(comunaLocal);
+  // Parte en la comuna de la vacante (se elige al publicarla); si no la trae, la última que usó la pyme.
+  const [comuna, setComuna] = useState(() => vacantePublicada(vacanteId)?.comuna || comunaLocal());
   const [resultado, setResultado] = useState<ResultadoCandidatos | null>(null);
   const [error, setError] = useState<string | null>(null);
   const perfiles = useMemo(perfilesGuardados, []);

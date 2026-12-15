@@ -58,7 +58,9 @@ export function Derechos() {
     setBurbujas(lista);
     setPensando(true);
     try {
-      const r = await post<Respuesta>("/api/condiciones/asistente", { mensajes: lista.map(({ rol, texto }) => ({ rol, texto })) });
+      // El backend acepta hasta 40 mensajes de hasta 2000 caracteres: en charlas largas se mandan los últimos 30.
+      const mensajes = lista.slice(-30).map(({ rol, texto }) => ({ rol, texto: texto.slice(0, 2000) }));
+      const r = await post<Respuesta>("/api/condiciones/asistente", { mensajes });
       setSinIA(r.fuente === "respaldo");
       setBurbujas([...lista, { rol: "ia", texto: r.respuesta, sugerencias: r.sugerencias }]);
     } catch (e) {

@@ -58,6 +58,8 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
   const respuestas: Respuesta[] = pasos.map((p) => ({ pregunta: p.pregunta.pregunta ?? "", respuesta: p.respuesta }));
   const total = pregunta?.total ?? 6;
   const numero = pasos.length + 1;
+  /** Ya respondió todo: si falló el análisis, se muestra solo el reintento (no "Pregunta 7 de 6"). */
+  const respondioTodo = pasos.length >= total;
 
   // Cada pregunta nueva: la pantalla sube a la pregunta (si el usuario quedó más abajo) y el cursor queda listo.
   useEffect(() => {
@@ -74,7 +76,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
   }, [pregunta, cargando]);
 
   function responder(valor: string) {
-    if (!pregunta?.pregunta || !valor.trim() || cargando) return;
+    if (!pregunta?.pregunta || !valor.trim() || cargando || respondioTodo) return;
     voz.detener();
     setDireccion("adelante");
     const nuevos = [...pasos, { pregunta, respuesta: valor.trim() }];
@@ -119,6 +121,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
         editar(pasos.length - 1);
         return;
       }
+      if (respondioTodo) return;
       if (pregunta.tipo === "opcion" && pregunta.opciones?.length && !e.altKey && !e.ctrlKey && !e.metaKey) {
         const n = Number(e.key);
         if (n >= 1 && n <= pregunta.opciones.length) responder(pregunta.opciones[n - 1]);
@@ -138,7 +141,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
     );
   }
 
-  const esOpcion = pregunta?.tipo === "opcion" && !!pregunta.opciones?.length;
+  const esOpcion = !respondioTodo && pregunta?.tipo === "opcion" && !!pregunta.opciones?.length;
   const recuperable = siguientes.length > 1;
 
   return (
@@ -153,7 +156,14 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
           direccion === "adelante" ? "slide-in-from-right-6" : "slide-in-from-left-6",
         )}
       >
-        {cargando || !pregunta ? (
+        {respondioTodo ? (
+          <div className="space-y-3">
+            <p className="text-sm font-medium text-primary">Respondiste las {total} preguntas</p>
+            <h2 className="text-xl font-semibold leading-snug text-balance sm:text-2xl">No pudimos armar tu perfil todavía</h2>
+            <p className="text-muted-foreground">Tus respuestas siguen aquí. Toca Reintentar en unos segundos, o vuelve atrás si quieres cambiar algo.</p>
+            {cargando && <p className="flex items-center gap-2 pt-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" /> Intentando de nuevo...</p>}
+          </div>
+        ) : cargando || !pregunta ? (
           <div className="space-y-4">
             <p className="text-sm font-medium text-primary">Pregunta {numero} de {total}</p>
             <div className="h-7 w-4/5 animate-pulse rounded-md bg-muted" />
@@ -239,12 +249,13 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
         <Button variant="ghost" disabled={!pasos.length || cargando} onClick={() => editar(pasos.length - 1)}>
           <ArrowLeft /> Anterior
         </Button>
-        {!esOpcion && (
+        {!esOpcion && !respondioTodo && (
           <Button size="lg" disabled={!texto.trim() || cargando || !pregunta} onClick={() => responder(texto)}>
             {numero >= total ? "Terminar" : "Siguiente"} <ArrowRight />
           </Button>
         )}
         {esOpcion && <span className="text-xs text-muted-foreground">Elige una opción para seguir</span>}
+        {respondioTodo && !cargando && <Button size="lg" onClick={() => avanzar(respuestas)}>Reintentar <ArrowRight /></Button>}
       </div>
     </div>
   );

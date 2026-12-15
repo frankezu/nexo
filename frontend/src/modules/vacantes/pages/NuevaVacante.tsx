@@ -93,7 +93,8 @@ export function NuevaVacante() {
     setBurbujas(lista);
     setPensando(true);
     try {
-      const historial: Mensaje[] = lista.map(({ rol, texto }) => ({ rol, texto }));
+      // El backend acepta hasta 40 mensajes de hasta 2000 caracteres: en charlas largas se mandan los últimos 30.
+      const historial: Mensaje[] = lista.slice(-30).map(({ rol, texto }) => ({ rol, texto: texto.slice(0, 2000) }));
       const r = await conversar(historial, borrador);
       setSinIA(r.fuente === "respaldo");
       const nueva: Burbuja = { rol: "ia", texto: r.respuesta, sugerencias: r.sugerencias, pregunta: r.accion === "conversar" || !r.condiciones?.cumple };
@@ -209,7 +210,14 @@ export function NuevaVacante() {
                   />
                 )}
                 {/* Apenas se publica, llegan postulantes con habilidades distintas para que la pyme elija. */}
-                {b.publicada && <Postulantes vacante={b.publicada} recienPublicada={Date.now() - Date.parse(b.publicada.publicada) < 15_000} />}
+                {b.publicada && (
+                  <Postulantes
+                    vacante={b.publicada}
+                    // La comuna ya se eligió en la tarjeta: no se vuelve a preguntar (las vacantes antiguas no la traen).
+                    comuna={b.publicada.comuna || undefined}
+                    recienPublicada={Date.now() - Date.parse(b.publicada.publicada) < 15_000}
+                  />
+                )}
               </div>
             </li>
           ))}
