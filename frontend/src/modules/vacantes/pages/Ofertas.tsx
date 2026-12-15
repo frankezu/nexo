@@ -8,7 +8,7 @@ import { perfilesGuardados } from "@/modules/matching/registro";
 import { idDesafioDeOferta } from "@/modules/desafios/api";
 import { desafioResuelto } from "@/modules/desafios/registro";
 import { ImagenInsignia, InsigniasDeOferta, estadoInsignias, ganadas, insignia, insigniasDeVacante } from "@/modules/medallas";
-import { postulaciones, postular, vacantesPublicadas, type VacantePublicada } from "../api";
+import { ofertasParaJoven, postulaciones, postular, type VacantePublicada } from "../api";
 import { SelloLegal, TarjetaVacante } from "../components/TarjetaVacante";
 
 const normal = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -22,7 +22,7 @@ function yaTienes(v: VacantePublicada, propias: string[]) {
 
 /** Portal del joven: vacantes publicadas por las pymes, todas con el sello legal, y postulación sin CV. */
 export function Ofertas() {
-  const vacantes = vacantesPublicadas();
+  const vacantes = ofertasParaJoven();
   const yo = perfilesGuardados().at(-1) ?? null;
   const propias = yo ? [...yo.perfil.habilidades.map((h) => h.nombre), ...yo.perfil.palabras_clave, ...yo.perfil.roles] : [];
   const [hechas, setHechas] = useState(() => new Set(postulaciones().filter((p) => p.perfilId === (yo?.id ?? null)).map((p) => p.vacanteId)));

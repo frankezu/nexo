@@ -1,0 +1,232 @@
+[
+  {
+    "titulo": "Atención en mesón de panadería",
+    "rol": "Vendedor/a de mesón",
+    "resumen": "Atender a los clientes en el mesón, cobrar en caja y mantener la vitrina ordenada en las horas de más venta.",
+    "motivo": "En la tarde se juntan muchos clientes y la dueña no alcanza a atender y cobrar sola.",
+    "tareas": [
+      "Atender y aconsejar a los clientes en el mesón",
+      "Cobrar en caja con efectivo y tarjeta",
+      "Reponer y ordenar la vitrina de pan y pasteles"
+    ],
+    "competencias": [
+      "Atención de clientes",
+      "Manejo de caja y dinero",
+      "Orden"
+    ],
+    "horas_semana": 20,
+    "dias": [
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes"
+    ],
+    "horario": "16:00 a 20:00",
+    "pago": 300000,
+    "pago_unidad": "mes",
+    "tipo_contrato": "Contrato a plazo fijo",
+    "desafio": "Una clienta reclama porque le faltó una torta en su pedido. Escribe cómo le responderías.",
+    "region": "Metropolitana",
+    "comuna": "Pudahuel",
+    "modalidad": "presencial",
+    "id": "ejemplo-1",
+    "pyme": "Panadería Doña Rosa",
+    "publicada": "2026-12-14T12:00:00+00:00",
+    "sello": "Cumple con la normativa laboral",
+    "condiciones": {
+      "costo": {
+        "pago": 300000,
+        "tasa": 0.0893,
+        "cotizaciones": 26790,
+        "total": 326790
+      },
+      "cumple": true,
+      "sello": "Cumple con la normativa laboral",
+      "minimo_legal": 263597,
+      "reglas": [
+        {
+          "id": "sueldo",
+          "texto": "Pago igual o mayor al ingreso mínimo, proporcional a las horas",
+          "fuente": "Ley 21.830 (ingreso mínimo $553.553) y art. 44 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "$300.000 al mes por 20 h semanales. El mínimo proporcional es $263.597."
+        },
+        {
+          "id": "jornada",
+          "texto": "Jornada dentro del máximo legal de 42 horas semanales",
+          "fuente": "Ley 21.561 (40 horas), arts. 22 y 28 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "20 h a la semana en 5 días. Es jornada parcial (hasta 28 h)."
+        },
+        {
+          "id": "contrato",
+          "texto": "Contrato escrito y tipo de contrato declarado",
+          "fuente": "Arts. 9 y 10 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "Contrato contrato a plazo fijo. Se firma dentro de 15 días (5 si dura menos de 30 días)."
+        },
+        {
+          "id": "horario",
+          "texto": "Días y horario declarados",
+          "fuente": "Art. 10 del Código del Trabajo (el contrato fija la jornada)",
+          "estado": "ok",
+          "detalle": "lunes, martes, miércoles, jueves, viernes · 16:00 a 20:00"
+        }
+      ],
+      "nota": "Chequeo automático de prototipo. No reemplaza la asesoría de la Dirección del Trabajo."
+    }
+  },
+  {
+    "titulo": "Apoyo en bodega e inventario",
+    "rol": "Ayudante de bodega",
+    "resumen": "Recibir la mercadería, ordenar la bodega y llevar el inventario en una planilla simple.",
+    "motivo": "El almacén creció y se pierden productos por no llevar el stock al día.",
+    "tareas": [
+      "Recibir y revisar la mercadería de los proveedores",
+      "Ordenar la bodega por fecha de vencimiento",
+      "Actualizar el inventario en una planilla Excel"
+    ],
+    "competencias": [
+      "Control de inventario",
+      "Manejo de Excel",
+      "Organización"
+    ],
+    "horas_semana": 24,
+    "dias": [
+      "lunes",
+      "miércoles",
+      "viernes"
+    ],
+    "horario": "09:00 a 17:00",
+    "pago": 360000,
+    "pago_unidad": "mes",
+    "tipo_contrato": "Contrato a plazo fijo",
+    "desafio": "Llegó un pedido con 3 cajas menos de lo que dice la factura. Cuenta qué harías.",
+    "region": "Metropolitana",
+    "comuna": "Maipú",
+    "modalidad": "presencial",
+    "id": "ejemplo-2",
+    "pyme": "Almacén El Vecino",
+    "publicada": "2026-12-14T12:00:00+00:00",
+    "sello": "Cumple con la normativa laboral",
+    "condiciones": {
+      "costo": {
+        "pago": 360000,
+        "tasa": 0.0893,
+        "cotizaciones": 32148,
+        "total": 392148
+      },
+      "cumple": true,
+      "sello": "Cumple con la normativa laboral",
+      "minimo_legal": 316316,
+      "reglas": [
+        {
+          "id": "sueldo",
+          "texto": "Pago igual o mayor al ingreso mínimo, proporcional a las horas",
+          "fuente": "Ley 21.830 (ingreso mínimo $553.553) y art. 44 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "$360.000 al mes por 24 h semanales. El mínimo proporcional es $316.316."
+        },
+        {
+          "id": "jornada",
+          "texto": "Jornada dentro del máximo legal de 42 horas semanales",
+          "fuente": "Ley 21.561 (40 horas), arts. 22 y 28 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "24 h a la semana en 3 días. Es jornada parcial (hasta 28 h)."
+        },
+        {
+          "id": "contrato",
+          "texto": "Contrato escrito y tipo de contrato declarado",
+          "fuente": "Arts. 9 y 10 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "Contrato contrato a plazo fijo. Se firma dentro de 15 días (5 si dura menos de 30 días)."
+        },
+        {
+          "id": "horario",
+          "texto": "Días y horario declarados",
+          "fuente": "Art. 10 del Código del Trabajo (el contrato fija la jornada)",
+          "estado": "ok",
+          "detalle": "lunes, miércoles, viernes · 09:00 a 17:00"
+        }
+      ],
+      "nota": "Chequeo automático de prototipo. No reemplaza la asesoría de la Dirección del Trabajo."
+    }
+  },
+  {
+    "titulo": "Redes sociales y ventas online",
+    "rol": "Apoyo en redes sociales",
+    "resumen": "Publicar productos en Instagram y WhatsApp, responder mensajes y tomar pedidos para retiro en tienda.",
+    "motivo": "Los clientes preguntan cada vez más por redes y nadie alcanza a responder.",
+    "tareas": [
+      "Sacar fotos y publicar productos 3 veces por semana",
+      "Responder mensajes y consultas de clientes",
+      "Anotar los pedidos para retiro en tienda"
+    ],
+    "competencias": [
+      "Redes sociales y contenido",
+      "Comunicación efectiva",
+      "Atención de clientes"
+    ],
+    "horas_semana": 15,
+    "dias": [
+      "martes",
+      "jueves",
+      "sábado"
+    ],
+    "horario": "10:00 a 15:00",
+    "pago": 250000,
+    "pago_unidad": "mes",
+    "tipo_contrato": "Contrato a plazo fijo",
+    "desafio": "Un cliente pregunta por Instagram si tienen un taladro y cuánto cuesta. Escribe la respuesta.",
+    "region": "Metropolitana",
+    "comuna": "La Florida",
+    "modalidad": "hibrido",
+    "id": "ejemplo-3",
+    "pyme": "Ferretería Los Aromos",
+    "publicada": "2026-12-14T12:00:00+00:00",
+    "sello": "Cumple con la normativa laboral",
+    "condiciones": {
+      "costo": {
+        "pago": 250000,
+        "tasa": 0.0893,
+        "cotizaciones": 22325,
+        "total": 272325
+      },
+      "cumple": true,
+      "sello": "Cumple con la normativa laboral",
+      "minimo_legal": 197698,
+      "reglas": [
+        {
+          "id": "sueldo",
+          "texto": "Pago igual o mayor al ingreso mínimo, proporcional a las horas",
+          "fuente": "Ley 21.830 (ingreso mínimo $553.553) y art. 44 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "$250.000 al mes por 15 h semanales. El mínimo proporcional es $197.698."
+        },
+        {
+          "id": "jornada",
+          "texto": "Jornada dentro del máximo legal de 42 horas semanales",
+          "fuente": "Ley 21.561 (40 horas), arts. 22 y 28 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "15 h a la semana en 3 días. Es jornada parcial (hasta 28 h)."
+        },
+        {
+          "id": "contrato",
+          "texto": "Contrato escrito y tipo de contrato declarado",
+          "fuente": "Arts. 9 y 10 del Código del Trabajo",
+          "estado": "ok",
+          "detalle": "Contrato contrato a plazo fijo. Se firma dentro de 15 días (5 si dura menos de 30 días)."
+        },
+        {
+          "id": "horario",
+          "texto": "Días y horario declarados",
+          "fuente": "Art. 10 del Código del Trabajo (el contrato fija la jornada)",
+          "estado": "ok",
+          "detalle": "martes, jueves, sábado · 10:00 a 15:00"
+        }
+      ],
+      "nota": "Chequeo automático de prototipo. No reemplaza la asesoría de la Dirección del Trabajo."
+    }
+  }
+]

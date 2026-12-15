@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Building2, GraduationCap, Sparkles, UserRound } from "lucide-react";
+import { ArrowRight, Briefcase, Building2, GraduationCap, IdCard, Sparkles, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,6 +34,12 @@ export function PerfilJoven() {
         descripcion={perfil.resumen}
         accion={<Button variant="outline" asChild><Link to="/joven/descubrir">Hacer otra entrevista</Link></Button>}
       />
+      {/* Siguiente paso claro apenas termina la entrevista: postular a ofertas o ver el pasaporte. */}
+      <div className="-mt-4 flex flex-wrap items-center gap-3 border-2 border-ink bg-joven-soft p-4">
+        <p className="mr-auto text-[15px] font-semibold">Tu perfil quedó guardado. ¿Qué sigue?</p>
+        <Button asChild><Link to="/joven/ofertas"><Briefcase /> Ver ofertas de empleo <ArrowRight /></Link></Button>
+        <Button variant="outline" asChild><Link to="/joven/pasaporte"><IdCard /> Ir a mi pasaporte</Link></Button>
+      </div>
       {perfil.fuente === "demo" && <Badge variant="outline" className="-mt-4">Modo demo: perfil de ejemplo, sin llamar a la IA</Badge>}
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -48,7 +54,7 @@ export function PerfilJoven() {
                 <div className="flex items-center justify-between text-sm">
                   <span className="flex items-center gap-2 font-medium">
                     {h.nombre}
-                    <Badge variant={h.tipo === "tecnica" ? "secondary" : "accent"}>{h.tipo === "tecnica" ? "técnica" : "blanda"}</Badge>
+                    <Badge variant={h.tipo === "tecnica" ? "secondary" : "accent"}>{h.tipo === "tecnica" ? "técnica" : "transversal"}</Badge>
                   </span>
                   <span className="text-muted-foreground">{h.nivel}/5</span>
                 </div>
@@ -98,7 +104,10 @@ export function PerfilJoven() {
           <CardTitle className="text-xl">Pymes que calzan contigo</CardTitle>
           <CardDescription>Ordenadas por match, con el porqué de cada una y las insignias que podrías ganar ahí.</CardDescription>
         </CardHeader>
-        <CardContent><ListaPymes perfil={perfil} comuna={comuna} /></CardContent>
+        <CardContent className="space-y-4">
+          <ListaPymes perfil={perfil} comuna={comuna} />
+          <Button asChild><Link to="/joven/ofertas"><Briefcase /> Ver ofertas de empleo y postular <ArrowRight /></Link></Button>
+        </CardContent>
       </Card>
     </div>
   );

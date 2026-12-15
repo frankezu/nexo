@@ -3,6 +3,7 @@
 // así la pyme publica y el joven la ve en el mismo equipo de la demo.
 import { api, post } from "@/lib/api";
 import type { Regla } from "@/modules/condiciones";
+import ejemplos from "./ofertas-ejemplo.json";
 
 export type Vacante = {
   titulo: string;
@@ -77,8 +78,19 @@ export function vacantesPublicadas(): VacantePublicada[] {
   }
 }
 
+/**
+ * Ofertas de ejemplo de pymes ficticias (revisadas con la ley igual que las reales). Así el joven siempre
+ * tiene ofertas para ver y postular, aunque ninguna pyme haya publicado todavía en este navegador.
+ */
+export const OFERTAS_EJEMPLO = ejemplos as VacantePublicada[];
+
+/** Lo que ve el joven en Ofertas: primero lo que publicaron las pymes en este navegador y después los ejemplos. */
+export function ofertasParaJoven(): VacantePublicada[] {
+  return [...vacantesPublicadas(), ...OFERTAS_EJEMPLO];
+}
+
 export function vacantePublicada(id: string | undefined) {
-  return vacantesPublicadas().find((v) => v.id === id) ?? null;
+  return ofertasParaJoven().find((v) => v.id === id) ?? null;
 }
 
 export function postulaciones(vacanteId?: string): Postulacion[] {

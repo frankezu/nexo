@@ -5,7 +5,7 @@ import { leerSesion } from "@/lib/sesion";
 import { desafiosResueltos, type DesafioResuelto } from "@/modules/desafios/registro";
 import type { Perfil } from "@/modules/jovenes/api";
 import { perfilesGuardados } from "@/modules/matching/registro";
-import { postulaciones, vacantesPublicadas, type Vacante } from "@/modules/vacantes/api";
+import { ofertasParaJoven, postulaciones, type Vacante } from "@/modules/vacantes/api";
 
 export type CategoriaInsignia = "trayectoria" | "match" | "tecnica" | "blanda";
 
@@ -23,7 +23,7 @@ export const CATEGORIAS: { id: CategoriaInsignia; titulo: string; texto: string 
   { id: "trayectoria", titulo: "Trayectoria", texto: "Tu camino en el trabajo, paso a paso." },
   { id: "match", titulo: "Match", texto: "Cómo te conectas con las pymes." },
   { id: "tecnica", titulo: "Habilidades técnicas", texto: "Las verifica la pyme al terminar un trabajo." },
-  { id: "blanda", titulo: "Habilidades blandas", texto: "Las verifica la pyme al terminar un trabajo." },
+  { id: "blanda", titulo: "Habilidades transversales", texto: "Las verifica la pyme al terminar un trabajo." },
 ];
 
 export const INSIGNIAS: Insignia[] = [
@@ -64,7 +64,7 @@ export const INSIGNIAS: Insignia[] = [
     id: "programacion", nombre: "Programación", categoria: "tecnica", meta: "Crea o mantiene páginas, apps o sistemas.",
     claves: ["program", "codigo", "software", "pagina web", "sitio web", "informatic", "desarrollador"],
   },
-  // Habilidades blandas
+  // Habilidades transversales (en el código siguen con la clave "blanda")
   {
     id: "comunicacion-efectiva", nombre: "Comunicación efectiva", categoria: "blanda", meta: "Explica y responde con claridad.",
     claves: ["comunic", "escrit", "redact", "explic", "mensaje", "respond", "oral"],
@@ -166,7 +166,7 @@ export function datosDelJoven() {
   const yo = perfilesGuardados().at(-1) ?? null;
   const perfil = leerSesion()?.perfil ?? yo?.perfil ?? null;
   const ids = new Set(postulaciones().filter((p) => p.perfilId === (yo?.id ?? null)).map((p) => p.vacanteId));
-  const postuladas = vacantesPublicadas().filter((v) => ids.has(v.id));
+  const postuladas = ofertasParaJoven().filter((v) => ids.has(v.id));
   return { perfil, postuladas, desafios: desafiosResueltos() };
 }
 
