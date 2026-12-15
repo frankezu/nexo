@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { cn } from "@/lib/utils";
+import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
+import { useDictado } from "@/components/voz/dictado";
 import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
 import { TarjetaVacante } from "../components/TarjetaVacante";
 
@@ -39,6 +41,7 @@ export function NuevaVacante() {
   const [sinIA, setSinIA] = useState(false);
   const fin = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLTextAreaElement>(null);
+  const voz = useDictado(setTexto);
 
   // El borrador vigente es la última vacante propuesta que todavía no se publica.
   const ultimaConVacante = [...burbujas].reverse().find((b) => b.vacante || b.publicada);
@@ -66,6 +69,7 @@ export function NuevaVacante() {
   async function enviar(valor: string) {
     const t = valor.trim();
     if (!t || pensando) return;
+    voz.detener();
     setError(null);
     setTexto("");
     const lista: Burbuja[] = [...burbujas, { rol: "pyme", texto: t }];
@@ -203,11 +207,20 @@ export function NuevaVacante() {
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             onKeyDown={alTeclear}
-            placeholder={borrador ? "Ej.: mejor de 10 a 18, o le pago $25.000 el día" : "Ej.: estoy vendiendo poco y no sé qué hacer"}
+            placeholder={voz.escuchando ? "Te escucho..." : borrador ? "Escribe o habla. Ej.: mejor de 10 a 18" : "Escribe o toca el micrófono. Ej.: estoy vendiendo poco"}
             className="min-h-12 resize-none border-0 focus-visible:shadow-none"
+          />
+          <BotonMicrofono
+            soportado={voz.soportado}
+            escuchando={voz.escuchando}
+            onIniciar={() => voz.iniciar(texto)}
+            onDetener={voz.detener}
+            disabled={pensando}
           />
           <Button type="submit" size="icon" disabled={!texto.trim() || pensando} aria-label="Enviar"><Send /></Button>
         </form>
+        {voz.escuchando && <p className="-mt-2 text-sm font-semibold text-pyme" role="status">Te escucho... habla y luego toca el cuadrado o envía.</p>}
+        {voz.error && <p className="-mt-2 text-sm text-destructive">{voz.error}</p>}
         <div ref={fin} />
         {sinIA && <p className="text-center text-xs text-muted-foreground">Respondiendo sin IA (modo de respaldo).</p>}
       </div>

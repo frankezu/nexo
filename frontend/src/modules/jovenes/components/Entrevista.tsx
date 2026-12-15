@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Bot, Check, CornerDownLeft, Loader2 } from "luci
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
+import { useDictado } from "@/components/voz/dictado";
 import { generarPerfil, siguientePregunta, type Perfil, type Pregunta, type Respuesta } from "../api";
 
 /** Una pregunta ya mostrada y lo que se respondió (o el borrador, si se volvió atrás antes de responder). */
@@ -26,6 +28,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
   const [direccion, setDireccion] = useState<"adelante" | "atras">("adelante");
   const raiz = useRef<HTMLDivElement>(null);
   const campo = useRef<HTMLTextAreaElement>(null);
+  const voz = useDictado(setTexto);
 
   async function avanzar(lista: Respuesta[]) {
     setCargando(true);
@@ -72,6 +75,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
 
   function responder(valor: string) {
     if (!pregunta?.pregunta || !valor.trim() || cargando) return;
+    voz.detener();
     setDireccion("adelante");
     const nuevos = [...pasos, { pregunta, respuesta: valor.trim() }];
     setPasos(nuevos);
@@ -200,11 +204,18 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
                   rows={4}
                   maxLength={1500}
                   className="text-base"
-                  placeholder="Escribe con tus palabras, sin miedo a lo informal"
+                  placeholder={voz.escuchando ? "Te escucho..." : "Escribe o habla con tus palabras, sin miedo a lo informal"}
                 />
-                <p className="mt-2 hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
-                  <CornerDownLeft className="size-3" /> Enter para seguir · Shift + Enter para otra línea
-                </p>
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <p className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
+                    <CornerDownLeft className="size-3" /> Enter para seguir · Shift + Enter para otra línea
+                  </p>
+                  <div className="ml-auto flex items-center gap-2">
+                    <span className="text-sm text-muted-foreground" role="status">{voz.escuchando ? "Te escucho..." : voz.soportado ? "¿Prefieres hablar?" : ""}</span>
+                    <BotonMicrofono soportado={voz.soportado} escuchando={voz.escuchando} onIniciar={() => voz.iniciar(texto)} onDetener={voz.detener} />
+                  </div>
+                </div>
+                {voz.error && <p className="mt-2 text-sm text-destructive">{voz.error}</p>}
               </form>
             )}
 
