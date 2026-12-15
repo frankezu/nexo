@@ -65,7 +65,7 @@ export function Pasaporte() {
                   icono={RadarIcon}
                   titulo="Sin habilidades todavía"
                   texto="Haz la entrevista en Descubrir y la IA te dirá en qué destacas."
-                  accion={<Button asChild><Link to="/joven">Descubrir mis habilidades</Link></Button>}
+                  accion={<Button asChild><Link to="/joven/descubrir">Descubrir mis habilidades</Link></Button>}
                 />
               )}
             </CardContent>
