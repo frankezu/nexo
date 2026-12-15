@@ -25,8 +25,9 @@ function Dato({ icono, children }: { icono: ReactNode; children: ReactNode }) {
 /**
  * Vacante en lenguaje simple. A la vista solo lo esencial (puesto, días, horario, pago, contrato y si cumple
  * la ley); el porqué, las tareas, las competencias, el desafío y el detalle legal van en "Ver más detalles".
+ * `destacado` va en una franja siempre visible antes del pie (ej.: las insignias que ganaría el joven).
  */
-export function TarjetaVacante({ v, chequeo, acciones, compacta = false, etiqueta }: { v: Vacante; chequeo?: Chequeo | null; acciones?: ReactNode; compacta?: boolean; etiqueta?: string }) {
+export function TarjetaVacante({ v, chequeo, destacado, acciones, compacta = false, etiqueta }: { v: Vacante; chequeo?: Chequeo | null; destacado?: ReactNode; acciones?: ReactNode; compacta?: boolean; etiqueta?: string }) {
   const [abierta, setAbierta] = useState(false);
   const fallas = chequeo?.reglas.filter((r) => r.estado === "falla") ?? [];
   return (
@@ -105,6 +106,7 @@ export function TarjetaVacante({ v, chequeo, acciones, compacta = false, etiquet
           </button>
         )}
       </div>
+      {destacado && <div className="border-t-2 border-ink">{destacado}</div>}
       {acciones && <footer className="flex flex-wrap gap-2 border-t-2 border-ink p-4">{acciones}</footer>}
     </article>
   );

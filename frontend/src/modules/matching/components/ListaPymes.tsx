@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import type { Perfil } from "@/modules/jovenes/api";
 import { capitalizar, numero } from "@/lib/formato";
+import { ChipsInsignias, estadoInsignias, ganadas, insigniasDePyme } from "@/modules/medallas";
 import { pymesParaPerfil, type ResultadoMatch } from "../api";
 import { FilaMatch } from "./FilaMatch";
 
@@ -21,6 +22,7 @@ export function ListaPymes({ perfil, comuna, limite = 20, compacta = false }: {
 }) {
   const [match, setMatch] = useState<ResultadoMatch | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [yaGanadas] = useState(() => ganadas(estadoInsignias()));
 
   useEffect(() => {
     pymesParaPerfil(perfil, comuna, limite).then(setMatch).catch((e: Error) => setError(e.message));
@@ -45,6 +47,7 @@ export function ListaPymes({ perfil, comuna, limite = 20, compacta = false }: {
             titulo={p.razon_social}
             detalle={compacta ? p.comuna : `${capitalizar(p.actividad)} · ${p.comuna} · ${p.trabajadores} trabajadores`}
             porque={porque(p.motivos, compacta)}
+            extra={<ChipsInsignias ids={insigniasDePyme(p, yaGanadas).slice(0, 4)} titulo="Podrías ganar" compacta={compacta} className="pt-1.5" />}
           />
         ))}
       </ul>
