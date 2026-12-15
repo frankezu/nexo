@@ -3,13 +3,12 @@ import { useCuenta, type Rol } from "@/components/cuenta/CuentaContext";
 import { cn } from "@/lib/utils";
 import { COLOR_JOVEN, COLOR_PYME, Isotipo, Palabra } from "@/components/marca/Logo";
 
-const LADOS: { rol: Rol; titulo: string; texto: string; puntos: string[]; imagen: string; boton: string; fondo: string; botonColor: string }[] = [
+const LADOS: { rol: Rol; titulo: string; texto: string; puntos: string[]; boton: string; fondo: string; botonColor: string }[] = [
   {
     rol: "joven",
     titulo: "Soy joven",
     texto: "Responde situaciones cotidianas, descubre en qué destacas y junta medallas de cada trabajo.",
     puntos: ["Sin CV ni experiencia previa", "Ofertas de pymes cerca de ti", "Insignias que muestran lo que sabes hacer"],
-    imagen: "/insignias/primer-paso.svg",
     boton: "Empezar mi camino",
     fondo: "bg-joven-soft",
     botonColor: "bg-joven text-white",
@@ -19,7 +18,6 @@ const LADOS: { rol: Rol; titulo: string; texto: string; puntos: string[]; imagen
     titulo: "Soy pyme",
     texto: "Tu negocio puede crecer con talento joven del barrio. Abre tu primer puesto en minutos y elige a quien mejor calce.",
     puntos: ["La IA arma el puesto con tus palabras", "Revisado contra la ley laboral", "Jóvenes con habilidades verificadas, no solo un CV"],
-    imagen: "/insignias/talento-compartido.svg",
     boton: "Encontrar mi primer talento",
     fondo: "bg-pyme-soft",
     botonColor: "bg-pyme text-white",
@@ -69,7 +67,7 @@ export function Inicio() {
                 <span className="text-xs font-bold tracking-[0.06em] uppercase">Entrar como</span>
                 <h2 className="font-display text-[32px] leading-9 font-extrabold sm:text-4xl">{l.titulo}</h2>
               </div>
-              <img src={l.imagen} alt="" aria-hidden className="size-20 shrink-0 drop-shadow-sm sm:size-24" />
+              <Isotipo destaca={l.rol} className="size-20 sm:size-24" />
             </div>
             <p className="text-[17px] leading-[26px]">{l.texto}</p>
             <ul className="flex flex-col gap-1.5 text-[15px] font-semibold">
