@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Loader2, MapPin, Sparkles } from "lucide-react";
-import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/select";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { guardarSesion } from "@/lib/sesion";
 import { comunas as pedirComunas } from "@/modules/pymes/api";
@@ -43,15 +43,10 @@ export function Descubrir() {
           </CardHeader>
           <CardContent className="space-y-2">
             <Label htmlFor="comuna" className="flex items-center gap-1"><MapPin className="size-4" /> ¿En qué comuna vives? (opcional)</Label>
-            <select
-              id="comuna"
-              value={comuna}
-              onChange={(e) => setComuna(e.target.value)}
-              className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-            >
+            <NativeSelect id="comuna" value={comuna} onChange={(e) => setComuna(e.target.value)}>
               <option value="">Prefiero no decir</option>
               {comunas.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
+            </NativeSelect>
             {!comunas.length && <p className="flex items-center gap-1 text-xs text-muted-foreground"><Loader2 className="size-3 animate-spin" /> Cargando comunas...</p>}
           </CardContent>
           <CardFooter className="justify-end">

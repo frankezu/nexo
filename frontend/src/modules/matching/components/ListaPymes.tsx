@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import type { Perfil } from "@/modules/jovenes/api";
+import { capitalizar, numero } from "@/lib/formato";
 import { pymesParaPerfil, type ResultadoMatch } from "../api";
 import { FilaMatch } from "./FilaMatch";
-
-const capital = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
 /** En la versión compacta, una línea corta como en la maqueta: sin el nombre largo del rubro del SII. */
 function porque(motivos: string[], compacta: boolean) {
@@ -44,12 +43,12 @@ export function ListaPymes({ perfil, comuna, limite = 20, compacta = false }: {
             key={p.rut}
             puntaje={p.puntaje}
             titulo={p.razon_social}
-            detalle={compacta ? p.comuna : `${capital(p.actividad)} · ${p.comuna} · ${p.trabajadores} trabajadores`}
+            detalle={compacta ? p.comuna : `${capitalizar(p.actividad)} · ${p.comuna} · ${p.trabajadores} trabajadores`}
             porque={porque(p.motivos, compacta)}
           />
         ))}
       </ul>
-      {!compacta && <p className="text-xs text-muted-foreground">{match.pymes.length} de {match.total_pymes.toLocaleString("es-CL")} pymes analizadas. {match.nota}</p>}
+      {!compacta && <p className="text-xs text-muted-foreground">{match.pymes.length} de {numero(match.total_pymes)} pymes analizadas. {match.nota}</p>}
     </div>
   );
 }

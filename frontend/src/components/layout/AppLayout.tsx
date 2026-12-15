@@ -1,23 +1,28 @@
-import { NavLink, Outlet, Link } from "react-router-dom";
+import { NavLink, Outlet, ScrollRestoration } from "react-router-dom";
 import { modulos } from "@/modules";
 import { cn } from "@/lib/utils";
 import { CuentaProvider, useCuenta } from "@/components/cuenta/CuentaContext";
 import { MenuCuenta } from "@/components/cuenta/MenuCuenta";
+import { Logo } from "@/components/marca/Logo";
+import { Footer } from "./Footer";
 
 export function AppLayout() {
   return (
     <CuentaProvider>
-      <div className="min-h-svh">
+      <div className="flex min-h-svh flex-col">
         <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
-            <Link to="/" className="text-lg font-bold tracking-tight text-primary">NEXO</Link>
+            <Logo />
             <NavRol />
             <MenuCuenta />
           </div>
         </header>
-        <main className="mx-auto max-w-6xl px-4 py-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
           <Outlet />
         </main>
+        <Footer />
+        {/* Al cambiar de página se parte arriba; al volver atrás, donde se estaba. */}
+        <ScrollRestoration />
       </div>
     </CuentaProvider>
   );
