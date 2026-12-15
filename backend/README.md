@@ -82,7 +82,7 @@ La lista completa con ejemplos de entrada y salida está en [`docs/api.md`](../d
 | `jornadas` | Calendario del joven: días trabajados, horas y ganancia | `GET /api/jornadas?mes=AAAA-MM` | No | Datos ficticios |
 | `pasaporte` | Pasaporte de habilidades | `GET /api/pasaporte` | | Esqueleto (el front lo calcula) |
 | `medallas` | Medallas por trabajo terminado | `GET /api/medallas` | | Esqueleto (el front lo calcula) |
-| `desafios` | Desafíos prácticos evaluados con IA | `GET /api/desafios` | | Esqueleto |
+| `desafios` | 6 desafíos de práctica (uno por área) y el desafío de cada oferta, evaluados con una rúbrica | `GET /api/desafios`, `GET /api/desafios/{id}`, `POST /api/desafios/{id}/evaluar`, `POST /api/desafios/oferta`, `POST /api/desafios/oferta/evaluar` | Sí (DeepSeek da el nivel por criterio; el puntaje lo calcula el backend). Sin IA, plan B por reglas | Funciona (pymes ficticias) |
 
 ### Reglas que no usan IA
 

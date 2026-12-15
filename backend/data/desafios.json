@@ -1,0 +1,705 @@
+[
+  {
+    "id": "reclamo-pedido",
+    "titulo": "Una clienta reclama porque su pedido llegó incompleto",
+    "area": "comunicacion",
+    "minutos": 10,
+    "pyme": {
+      "nombre": "Panadería Doña Rosa",
+      "tipo": "Panadería de barrio",
+      "comuna": "Pudahuel"
+    },
+    "rubro": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACION DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS",
+    "situacion": "Atiendes el WhatsApp de la panadería. Una clienta pidió 2 kilos de pan y una torta de cumpleaños para las 18:00. Le llegó solo el pan. Te escribe molesta: \"¡El cumpleaños de mi hijo es en una hora y no llegó la torta! Ya pagué todo\". La torta está lista en el local, pero el repartidor ya salió con otros pedidos.",
+    "tarea": "Escribe el mensaje que le responderías a la clienta y cuenta qué harías para que no vuelva a pasar.",
+    "consejos": [
+      "Piensa primero en cómo se siente ella.",
+      "Ofrece una solución concreta, con hora.",
+      "Escribe como lo harías de verdad, en pocas líneas."
+    ],
+    "insignias": [
+      "escucha-activa",
+      "comunicacion-efectiva",
+      "atencion-comercial"
+    ],
+    "rubrica": [
+      {
+        "id": "empatia",
+        "criterio": "Escucha y empatía",
+        "que_mira": "Reconoce el problema y cómo se siente la clienta, y se disculpa sin poner excusas.",
+        "claves": [
+          "disculp",
+          "perdon",
+          "lament",
+          "entiendo",
+          "comprendo",
+          "tiene razon",
+          "tienes razon",
+          "siento",
+          "lo siento",
+          "molest"
+        ]
+      },
+      {
+        "id": "solucion",
+        "criterio": "Solución concreta",
+        "que_mira": "Propone cómo llega la torta a tiempo (otro despacho, retiro, alguien del local) y dice una hora.",
+        "claves": [
+          "llev",
+          "envi",
+          "despach",
+          "retir",
+          "minutos",
+          "hora",
+          "antes de",
+          "uber",
+          "taxi",
+          "yo mism",
+          "voy",
+          "compens",
+          "descuent",
+          "devol",
+          "reembols"
+        ]
+      },
+      {
+        "id": "mensaje",
+        "criterio": "Mensaje claro y amable",
+        "que_mira": "El mensaje es corto, ordenado y con buen trato: se entiende a la primera.",
+        "claves": [
+          "hola",
+          "buenas",
+          "estimad",
+          "gracias",
+          "saludos",
+          "quedo atent",
+          "cualquier",
+          "le confirm",
+          "te confirm",
+          "aviso"
+        ]
+      },
+      {
+        "id": "prevencion",
+        "criterio": "Que no vuelva a pasar",
+        "que_mira": "Propone un cambio simple: revisar el pedido antes de despachar, una lista, confirmar con el cliente.",
+        "claves": [
+          "revis",
+          "lista",
+          "check",
+          "anot",
+          "confirm",
+          "verific",
+          "control",
+          "antes de salir",
+          "antes de despachar",
+          "registr"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "campana-redes",
+    "titulo": "Más clientes en las tardes para una cafetería",
+    "area": "creatividad",
+    "minutos": 15,
+    "pyme": {
+      "nombre": "Café del Barrio",
+      "tipo": "Cafetería",
+      "comuna": "Ñuñoa"
+    },
+    "rubro": "ACTIVIDADES DE ALOJAMIENTO Y DE SERVICIO DE COMIDAS",
+    "situacion": "Café del Barrio se llena en las mañanas, pero de lunes a viernes entre las 15:00 y las 18:00 casi no entra nadie. Tiene un Instagram con 300 seguidores donde publica poco. La dueña no tiene plata para publicidad pagada.",
+    "tarea": "Propón 3 publicaciones para Instagram o TikTok: qué se ve en cada una, qué dice el texto y a quién apunta. Al final, cuenta cómo sabrías si funcionó.",
+    "consejos": [
+      "Piensa en quién pasa por ahí en la tarde: estudiantes, gente que trabaja cerca, vecinos.",
+      "Ideas baratas y que se puedan hacer con un celular.",
+      "Una forma simple de medir: un código, una pregunta en caja, contar ventas."
+    ],
+    "insignias": [
+      "alfabetizacion-digital",
+      "comunicacion-efectiva"
+    ],
+    "rubrica": [
+      {
+        "id": "publico",
+        "criterio": "A quién le habla",
+        "que_mira": "Elige un público concreto para las tardes y explica por qué le interesaría.",
+        "claves": [
+          "estudiant",
+          "joven",
+          "vecin",
+          "oficin",
+          "trabaj",
+          "mama",
+          "papa",
+          "familia",
+          "universit",
+          "colegio",
+          "publico",
+          "apunta",
+          "cliente"
+        ]
+      },
+      {
+        "id": "ideas",
+        "criterio": "Ideas concretas y posibles",
+        "que_mira": "Las 3 publicaciones están descritas (qué se ve, formato) y se pueden hacer sin gastar mucho.",
+        "claves": [
+          "video",
+          "reel",
+          "foto",
+          "historia",
+          "stories",
+          "tiktok",
+          "instagram",
+          "promo",
+          "descuent",
+          "2x1",
+          "combo",
+          "concurso",
+          "sorteo",
+          "happy",
+          "publicacion"
+        ]
+      },
+      {
+        "id": "texto",
+        "criterio": "Texto que engancha",
+        "que_mira": "Incluye textos cortos y atractivos, con una invitación clara a venir (horario, oferta).",
+        "claves": [
+          "ven",
+          "te esperamos",
+          "visit",
+          "aprovech",
+          "solo",
+          "hasta las",
+          "de 15",
+          "15:00",
+          "tarde",
+          "hoy",
+          "ahora"
+        ]
+      },
+      {
+        "id": "medir",
+        "criterio": "Cómo medir si funcionó",
+        "que_mira": "Dice cómo sabrá si resultó: ventas de la tarde, un código, comentarios o mensajes.",
+        "claves": [
+          "medir",
+          "codigo",
+          "contar",
+          "compar",
+          "venta",
+          "seguidor",
+          "like",
+          "coment",
+          "mensaje",
+          "pregunt",
+          "estadistic",
+          "resultado"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "errores-ventas",
+    "titulo": "Encuentra los errores en la planilla de ventas",
+    "area": "analisis",
+    "minutos": 15,
+    "pyme": {
+      "nombre": "Almacén La Esquina",
+      "tipo": "Almacén",
+      "comuna": "La Florida"
+    },
+    "rubro": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACION DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS",
+    "situacion": "El dueño del almacén anotó las ventas del sábado en una planilla, pero el total no le cuadra con la plata de la caja. Te pide que la revises.",
+    "datos": {
+      "titulo": "Ventas del sábado, caja 1",
+      "columnas": [
+        "Boleta",
+        "Producto",
+        "Cantidad",
+        "Precio unitario",
+        "Total"
+      ],
+      "filas": [
+        [
+          "1021",
+          "Pan amasado (kg)",
+          "3",
+          "$2.000",
+          "$6.000"
+        ],
+        [
+          "1022",
+          "Leche entera 1 L",
+          "4",
+          "$1.100",
+          "$4.400"
+        ],
+        [
+          "1023",
+          "Bebida 3 L",
+          "2",
+          "$2.800",
+          "$6.500"
+        ],
+        [
+          "1024",
+          "Huevos, bandeja de 30",
+          "1",
+          "$6.500",
+          "$6.500"
+        ],
+        [
+          "1024",
+          "Huevos, bandeja de 30",
+          "1",
+          "$6.500",
+          "$6.500"
+        ],
+        [
+          "1025",
+          "Arroz 1 kg",
+          "2",
+          "$1.500",
+          "$3.000"
+        ],
+        [
+          "1026",
+          "Aceite 1 L",
+          "3",
+          "$2.900",
+          "$8.700"
+        ],
+        [
+          "1027",
+          "Detergente 3 L",
+          "1",
+          "$49.900",
+          "$49.900"
+        ]
+      ],
+      "pie": "Total del día según la planilla: $91.500"
+    },
+    "tarea": "Encuentra los errores, explica qué está mal en cada uno y calcula el total correcto del día. Si quieres, cuenta cómo evitarías estos errores la próxima vez.",
+    "consejos": [
+      "Revisa fila por fila: cantidad por precio debería dar el total.",
+      "Mira si hay boletas repetidas.",
+      "Fíjate si algún precio no tiene sentido para ese producto."
+    ],
+    "pauta": "Hay 3 errores. (1) Boleta 1023: 2 x $2.800 = $5.600, no $6.500. (2) Boleta 1024 está repetida: se anotó dos veces la misma venta. (3) Boleta 1027: el detergente quedó en $49.900, con un cero de más; lo razonable es $4.990. El total correcto es $39.190 (6.000 + 4.400 + 5.600 + 6.500 + 3.000 + 8.700 + 4.990). Si la persona no corrige el precio del detergente pero sí detecta los otros dos errores, el total sería $84.100 y está razonado a medias.",
+    "insignias": [
+      "manejo-de-excel",
+      "sistemas-pos",
+      "organizacion"
+    ],
+    "rubrica": [
+      {
+        "id": "detecta",
+        "criterio": "Encuentra los errores",
+        "que_mira": "Detecta los 3 errores: un total mal calculado, una boleta repetida y un precio que no calza.",
+        "claves": [
+          "1023",
+          "1024",
+          "1027",
+          "repet",
+          "duplic",
+          "dos veces",
+          "doble",
+          "detergent",
+          "bebida",
+          "cero de mas",
+          "un cero"
+        ]
+      },
+      {
+        "id": "explica",
+        "criterio": "Explica por qué",
+        "que_mira": "Explica cada error con números (por ejemplo, 2 x 2.800 = 5.600).",
+        "claves": [
+          "5.600",
+          "5600",
+          "2 x",
+          "2x",
+          "multiplic",
+          "deberia",
+          "porque",
+          "en vez de",
+          "no da",
+          "mal calcul",
+          "4.990",
+          "4990"
+        ]
+      },
+      {
+        "id": "total",
+        "criterio": "Calcula el total correcto",
+        "que_mira": "Llega al total correcto del día ($39.190) o muestra cómo lo calculó.",
+        "claves": [
+          "39.190",
+          "39190",
+          "39 190",
+          "total correct",
+          "total real",
+          "suma"
+        ]
+      },
+      {
+        "id": "orden",
+        "criterio": "Orden y prevención",
+        "que_mira": "Ordena su respuesta y propone cómo evitar errores: fórmulas en Excel, revisar boletas, cuadrar la caja.",
+        "claves": [
+          "formula",
+          "excel",
+          "planilla",
+          "cuadr",
+          "revis",
+          "compar",
+          "boleta",
+          "sistema",
+          "calculadora",
+          "automatic",
+          "verific"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reparto-pedidos",
+    "titulo": "Ordena el reparto de la tarde",
+    "area": "organizacion",
+    "minutos": 15,
+    "pyme": {
+      "nombre": "Minimarket Los Aromos",
+      "tipo": "Minimarket con despacho",
+      "comuna": "Maipú"
+    },
+    "rubro": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACION DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS",
+    "situacion": "Haces el reparto en bicicleta de 18:00 a 20:30. Puedes llevar 2 pedidos por viaje y cada viaje parte y termina en el minimarket. Hoy hay 5 pedidos.",
+    "datos": {
+      "titulo": "Pedidos de hoy",
+      "columnas": [
+        "Pedido",
+        "Cliente",
+        "Dónde (en bici)",
+        "Cuándo",
+        "Qué lleva"
+      ],
+      "filas": [
+        [
+          "A",
+          "Sra. Marta",
+          "Pasaje 3, a 5 min",
+          "Antes de las 18:30",
+          "Pan y leche para la once"
+        ],
+        [
+          "B",
+          "Don Raúl",
+          "Villa Sur, a 20 min",
+          "Antes de las 20:00",
+          "Caja de bebidas (pesada)"
+        ],
+        [
+          "C",
+          "Junta de vecinos",
+          "La sede, a 10 min",
+          "Entre 19:00 y 19:30",
+          "3 bolsas de hielo"
+        ],
+        [
+          "D",
+          "Camila",
+          "Calle Larga, a 15 min",
+          "Sin hora",
+          "Abarrotes, ya pagados"
+        ],
+        [
+          "E",
+          "Sr. Pedro",
+          "Pasaje 3, al lado de la Sra. Marta",
+          "Antes de las 19:00",
+          "Pañales"
+        ]
+      ]
+    },
+    "tarea": "Ordena los pedidos en viajes y explica por qué elegiste ese orden. Cuenta también qué harías si a las 19:15 se te pincha la rueda.",
+    "consejos": [
+      "Busca pedidos que vayan al mismo lugar.",
+      "Lo que tiene hora límite va primero; lo que se derrite, justo a tiempo.",
+      "Un imprevisto se resuelve mejor si avisas."
+    ],
+    "pauta": "Un buen orden: viaje 1 a las 18:00 con A y E juntos (mismo pasaje, ambos con hora temprana). Luego C, saliendo con el hielo recién sacado del congelador para llegar entre 19:00 y 19:30. B antes de las 20:00 (es pesado, conviene ir solo con él o con D). D al final porque no tiene hora. Ante la rueda pinchada: avisar al local y a los clientes que faltan, pedir apoyo o cambiar a pie si está cerca, y reordenar priorizando los que tienen hora límite.",
+    "insignias": [
+      "organizacion",
+      "adaptabilidad",
+      "control-de-inventario"
+    ],
+    "rubrica": [
+      {
+        "id": "horarios",
+        "criterio": "Cumple las horas",
+        "que_mira": "Su orden permite entregar A antes de 18:30, E antes de 19:00, C entre 19:00 y 19:30 y B antes de 20:00.",
+        "claves": [
+          "18:30",
+          "19:00",
+          "19:30",
+          "20:00",
+          "primero",
+          "despues",
+          "luego",
+          "al final",
+          "ultimo",
+          "antes de"
+        ]
+      },
+      {
+        "id": "agrupa",
+        "criterio": "Agrupa y ahorra viajes",
+        "que_mira": "Junta los pedidos que van al mismo lugar (A y E en el Pasaje 3) y aprovecha cada viaje.",
+        "claves": [
+          "junt",
+          "mismo",
+          "a y e",
+          "e y a",
+          "pasaje 3",
+          "al lado",
+          "aprovech",
+          "de una",
+          "juntos",
+          "viaje"
+        ]
+      },
+      {
+        "id": "prioridad",
+        "criterio": "Explica sus prioridades",
+        "que_mira": "Explica por qué: hora límite, el hielo que se derrite, la caja pesada, lo que no tiene hora va al final.",
+        "claves": [
+          "porque",
+          "ya que",
+          "hielo",
+          "derrit",
+          "pesad",
+          "sin hora",
+          "urgent",
+          "priori",
+          "limite",
+          "importante"
+        ]
+      },
+      {
+        "id": "imprevisto",
+        "criterio": "Plan B ante el imprevisto",
+        "que_mira": "Ante la rueda pinchada avisa al local y a los clientes, pide apoyo y reordena lo que falta.",
+        "claves": [
+          "avis",
+          "llam",
+          "whatsapp",
+          "mensaje",
+          "pido",
+          "pedir",
+          "ayuda",
+          "apoyo",
+          "compañer",
+          "companer",
+          "jefe",
+          "caminando",
+          "a pie",
+          "reorden"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fila-caja",
+    "titulo": "Sábado lleno y la máquina de tarjetas sin señal",
+    "area": "atencion",
+    "minutos": 10,
+    "pyme": {
+      "nombre": "Botillería y Almacén San Pedro",
+      "tipo": "Almacén y botillería",
+      "comuna": "Puente Alto"
+    },
+    "rubro": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACION DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS",
+    "situacion": "Es sábado a la una de la tarde y estás solo en la caja. Hay 5 personas en la fila. El cliente que está pagando va apurado, lleva harto y quiere pagar con tarjeta, pero la máquina se quedó sin señal. Atrás alguien reclama: \"¡Así no se puede, voy a llegar tarde!\".",
+    "tarea": "Cuenta en 3 pasos cómo lo resolverías.",
+    "consejos": [
+      "Primero, calma y avisar qué pasa.",
+      "Piensa en otras formas de pago.",
+      "No tienes que resolverlo todo solo."
+    ],
+    "insignias": [
+      "atencion-comercial",
+      "sistemas-pos",
+      "adaptabilidad"
+    ],
+    "rubrica": [
+      {
+        "id": "calma",
+        "criterio": "Calma y prioridades",
+        "que_mira": "Mantiene la calma, ordena qué hacer primero y no deja la fila detenida.",
+        "claves": [
+          "calma",
+          "tranquil",
+          "primero",
+          "mientras",
+          "paso 1",
+          "priori",
+          "orden",
+          "sigo",
+          "atiendo"
+        ]
+      },
+      {
+        "id": "trato",
+        "criterio": "Buen trato con todos",
+        "que_mira": "Le explica a la fila qué pasa, se disculpa por la espera y trata con respeto a quien reclama.",
+        "claves": [
+          "disculp",
+          "perdon",
+          "explic",
+          "aviso",
+          "avisar",
+          "informo",
+          "amable",
+          "respeto",
+          "entiendo",
+          "paciencia",
+          "gracias"
+        ]
+      },
+      {
+        "id": "pago",
+        "criterio": "Otras formas de pago",
+        "que_mira": "Ofrece alternativas: efectivo, transferencia, reiniciar la máquina, dejar la compra apartada.",
+        "claves": [
+          "efectivo",
+          "transfer",
+          "reinici",
+          "apag",
+          "otra maquina",
+          "senal",
+          "wifi",
+          "datos",
+          "apart",
+          "guard",
+          "cajero",
+          "anot"
+        ]
+      },
+      {
+        "id": "apoyo",
+        "criterio": "Pide apoyo",
+        "que_mira": "Avisa al encargado o a un compañero para que ayude, y deja registro de lo que pasó.",
+        "claves": [
+          "jefe",
+          "encargad",
+          "duen",
+          "compañer",
+          "companer",
+          "ayuda",
+          "apoyo",
+          "llam",
+          "avis",
+          "registr",
+          "anot"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abrir-local",
+    "titulo": "El encargado no llega y hay que abrir el local",
+    "area": "equipo",
+    "minutos": 15,
+    "pyme": {
+      "nombre": "Ferretería El Perno",
+      "tipo": "Ferretería",
+      "comuna": "Recoleta"
+    },
+    "rubro": "COMERCIO AL POR MAYOR Y AL POR MENOR; REPARACION DE VEHICULOS AUTOMOTORES Y MOTOCICLETAS",
+    "situacion": "El encargado de la ferretería avisa que llegará a las 11:00 por un problema familiar. Tú y Matías, un compañero que entró esta semana, tienen que abrir a las 9:00. A las 9:30 llega el camión del proveedor con 20 cajas y, al mismo tiempo, hay 3 clientes esperando ser atendidos.",
+    "tarea": "¿Cómo se organizan entre los dos? Reparte las tareas y cuenta qué le avisarías al encargado.",
+    "consejos": [
+      "Piensa en lo que sabe hacer cada uno.",
+      "Los clientes no deberían esperar mucho.",
+      "Recibir mercadería también tiene su orden: contar y revisar."
+    ],
+    "insignias": [
+      "trabajo-en-equipo",
+      "liderazgo",
+      "control-de-inventario"
+    ],
+    "rubrica": [
+      {
+        "id": "reparte",
+        "criterio": "Reparte las tareas",
+        "que_mira": "Divide el trabajo con sentido según lo que sabe cada uno, sin dejar al compañero nuevo solo con lo más difícil.",
+        "claves": [
+          "matias",
+          "mientras",
+          "cada uno",
+          "reparti",
+          "repart",
+          "divid",
+          "me encargo",
+          "se encarga",
+          "juntos",
+          "le pido"
+        ]
+      },
+      {
+        "id": "clientes",
+        "criterio": "Los clientes primero",
+        "que_mira": "Atiende o avisa a los clientes que esperan, sin que la recepción los deje botados.",
+        "claves": [
+          "client",
+          "atiend",
+          "atender",
+          "esper",
+          "saludo",
+          "aviso",
+          "primero"
+        ]
+      },
+      {
+        "id": "recepcion",
+        "criterio": "Recibe la mercadería con orden",
+        "que_mira": "Cuenta las cajas, revisa la guía o factura y anota si falta algo antes de firmar.",
+        "claves": [
+          "cont",
+          "guia",
+          "factura",
+          "revis",
+          "firm",
+          "anot",
+          "falt",
+          "cajas",
+          "bodega",
+          "orden",
+          "verific",
+          "inventari"
+        ]
+      },
+      {
+        "id": "comunica",
+        "criterio": "Comunica al encargado",
+        "que_mira": "Le avisa al encargado cómo va todo (apertura, camión, algo raro) de forma corta y clara.",
+        "claves": [
+          "aviso",
+          "avis",
+          "mensaje",
+          "whatsapp",
+          "llam",
+          "inform",
+          "foto",
+          "le cuento",
+          "encargad",
+          "jefe"
+        ]
+      }
+    ]
+  }
+]

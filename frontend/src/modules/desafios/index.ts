@@ -9,5 +9,6 @@ export const desafios: Modulo = {
   rutas: [
     { path: "/joven/desafios", element: createElement(ListaDesafios) },
     { path: "/joven/desafios/:desafioId", element: createElement(ResolverDesafio) },
+    { path: "/joven/desafios/oferta/:vacanteId", element: createElement(ResolverDesafio) },
   ],
 };

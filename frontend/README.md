@@ -72,7 +72,7 @@ Cada módulo vive en `src/modules/<modulo>/` y tiene el mismo nombre que su mód
 | `pasaporte` | Joven | `/joven/pasaporte` | Habilidades en radar (nivel de 1 a 5) e insignias, desde el perfil guardado | |
 | `jornadas` | Joven | `/joven/calendario` | Días trabajados, horas y ganancia (ficticio) | `/api/jornadas` |
 | `medallas` | | sin ruta propia | Las 22 insignias (`public/insignias/`), calculadas en el navegador | |
-| `desafios` | Joven | `/joven/desafios` | Esqueleto: pantalla vacía con lo que vendrá | |
+| `desafios` | Joven | `/joven/desafios`, `/joven/desafios/:desafioId`, `/joven/desafios/oferta/:vacanteId` | Lista de desafíos, resolverlos (texto o micrófono) y feedback por criterio; el resultado se guarda en el navegador y suma al pasaporte | `/api/desafios/*` |
 
 `condiciones` también exporta el chequeo legal que se ve en la tarjeta de la vacante.
 

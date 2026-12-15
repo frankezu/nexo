@@ -132,7 +132,7 @@ En la portada elige **Soy pyme** o **Soy joven**. El ícono de cuenta, arriba a 
 | `demanda` | Días peak de la pyme desde un CSV de ventas | Funciona (con ejemplos ficticios) |
 | `jornadas` | Calendario de días trabajados del joven | Funciona (con datos ficticios) |
 | `pasaporte` y `medallas` | Pasaporte con 22 insignias, calculadas en el navegador | Pantalla lista. Falta el endpoint del backend y que la pyme otorgue la medalla |
-| `desafios` | Desafíos prácticos evaluados con IA | Solo esqueleto |
+| `desafios` | Desafíos prácticos evaluados con IA y rúbrica; los aprobados dejan insignias en camino en el pasaporte | Funciona (6 de práctica con pymes ficticias, más el de cada oferta) |
 
 ## Estructura del repositorio
 
