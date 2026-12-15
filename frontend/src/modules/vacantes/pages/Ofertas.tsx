@@ -47,7 +47,7 @@ export function Ofertas() {
           {!yo && (
             <li className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink bg-joven-soft p-4 text-[15px]">
               <span className="flex items-center gap-2"><Sparkles className="size-4" /> Haz la entrevista y postula mostrando lo que sabes hacer.</span>
-              <Button asChild size="sm"><Link to="/joven">Descubrir mis habilidades</Link></Button>
+              <Button asChild size="sm"><Link to="/joven/descubrir">Descubrir mis habilidades</Link></Button>
             </li>
           )}
           {vacantes.map((v) => {
