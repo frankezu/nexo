@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useCuenta, type Rol } from "@/components/cuenta/CuentaContext";
 import { cn } from "@/lib/utils";
-import { Isotipo } from "@/components/marca/Logo";
+import { COLOR_JOVEN, COLOR_PYME, Isotipo, Palabra } from "@/components/marca/Logo";
 
 const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: string; botonColor: string }[] = [
   {
@@ -43,10 +43,17 @@ export function Inicio() {
             La pyme abre su primer puesto con ayuda de la IA y en condiciones dignas. El joven gana medallas verificadas por cada trabajo que completa.
           </p>
         </div>
-        <div className="flex items-center gap-4 md:flex-col md:gap-3" aria-hidden>
-          <Isotipo className="size-24 drop-shadow-[5px_5px_0_var(--ink)] sm:size-32 md:size-56" />
-          <span className="font-display text-4xl font-black tracking-[0.14em] text-espresso md:text-5xl">NEXO</span>
-        </div>
+        {/* El logo es la misma X del fondo: un trazo por cada lado del encuentro. */}
+        <figure className="m-0 flex items-center gap-4 md:flex-col md:gap-3">
+          <Isotipo className="size-24 sm:size-32 md:size-56" />
+          <div className="flex flex-col gap-2 md:items-center">
+            <Palabra className="text-4xl md:text-5xl" />
+            <figcaption className="flex gap-3 text-xs font-bold tracking-[0.06em] uppercase">
+              <span className="flex items-center gap-1.5"><span className="size-3 border-2 border-ink" style={{ background: COLOR_JOVEN }} /> Joven</span>
+              <span className="flex items-center gap-1.5"><span className="size-3 border-2 border-ink" style={{ background: COLOR_PYME }} /> Pyme</span>
+            </figcaption>
+          </div>
+        </figure>
       </section>
 
       <section className="grid gap-6 md:grid-cols-2">
