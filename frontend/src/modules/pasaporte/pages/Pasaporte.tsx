@@ -1,4 +1,6 @@
-import { Award, Medal, Radar as RadarIcon } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Award, CalendarDays, Medal, Radar as RadarIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -13,7 +15,11 @@ export function Pasaporte() {
   const habilidades: Habilidad[] = (leerSesion()?.perfil.habilidades ?? []).map((h) => ({ nombre: h.nombre, nivel: h.nivel }));
   return (
     <>
-      <PageHeader titulo="Tu pasaporte de habilidades" descripcion="Cada desafío y cada feedback de una pyme suma evidencia. Con más evidencia, subes de nivel." />
+      <PageHeader
+        titulo="Tu pasaporte de habilidades"
+        descripcion="Cada desafío y cada feedback de una pyme suma evidencia. Con más evidencia, subes de nivel."
+        accion={<Button variant="outline" asChild><Link to="/joven/calendario"><CalendarDays /> Mi calendario</Link></Button>}
+      />
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-1">
           <CardHeader>
