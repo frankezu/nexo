@@ -1,10 +1,11 @@
-import { Link } from "react-router-dom";
 import { ArrowRight, Store, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useCuenta } from "@/components/cuenta/CuentaContext";
 
 export function Inicio() {
+  const { cambiarRol } = useCuenta();
   return (
     <div className="space-y-12">
       <section className="space-y-4 pt-6 text-center">
@@ -25,7 +26,7 @@ export function Inicio() {
             <CardDescription>Cuenta qué necesitas con tus palabras. La IA arma la vacante y te muestra jóvenes que ya demostraron que pueden.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button asChild><Link to="/pyme">Entrar como pyme <ArrowRight /></Link></Button>
+            <Button onClick={() => cambiarRol("pyme")}>Entrar como pyme <ArrowRight /></Button>
           </CardContent>
         </Card>
         <Card className="transition-shadow hover:shadow-md">
@@ -35,7 +36,7 @@ export function Inicio() {
             <CardDescription>Descubre tus habilidades con situaciones cotidianas, resuelve desafíos y sube de nivel tu pasaporte.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Button variant="secondary" asChild><Link to="/joven">Entrar como joven <ArrowRight /></Link></Button>
+            <Button variant="secondary" onClick={() => cambiarRol("joven")}>Entrar como joven <ArrowRight /></Button>
           </CardContent>
         </Card>
       </section>
