@@ -166,6 +166,6 @@ vercel.json   Despliegue de front y back en una sola URL
 
 ## Licencia y datos
 
-El código está bajo licencia [MIT](LICENSE): se puede usar, copiar y modificar citando al equipo.
+© 2026 Franco Bernal, Hugo Palomino, Paula Enríquez, Felipe Romero y Ariel Leiva. **Todos los derechos reservados** (ver [`LICENSE`](LICENSE)). El código es público solo para verlo y evaluarlo en la hackathon: no se puede usar, copiar ni modificar sin permiso por escrito de los autores.
 
 Los datos de empresas vienen de la nómina pública de personas jurídicas del SII (2025) y las cifras de desempleo, del INE. Los jóvenes postulantes, las vacantes y los casos de la demo son ficticios.
