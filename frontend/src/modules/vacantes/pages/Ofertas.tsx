@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Briefcase, Check, Scale, Send, Sparkles } from "lucide-react";
+import { Briefcase, Check, Lightbulb, Scale, Send, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { perfilesGuardados } from "@/modules/matching/registro";
+import { idDesafioDeOferta } from "@/modules/desafios/api";
+import { desafioResuelto } from "@/modules/desafios/registro";
 import { ImagenInsignia, InsigniasDeOferta, estadoInsignias, ganadas, insignia, insigniasDeVacante } from "@/modules/medallas";
 import { postulaciones, postular, vacantesPublicadas, type VacantePublicada } from "../api";
 import { SelloLegal, TarjetaVacante } from "../components/TarjetaVacante";
@@ -64,6 +66,7 @@ export function Ofertas() {
           {vacantes.map((v) => {
             const coincide = yaTienes(v, propias);
             const postulada = hechas.has(v.id);
+            const desafio = v.desafio?.trim() ? desafioResuelto(idDesafioDeOferta(v.id)) : null;
             return (
               <li key={v.id}>
                 <TarjetaVacante
@@ -79,18 +82,27 @@ export function Ofertas() {
                           {coincide.length > 0 && <> · <strong className="text-foreground">Ya tienes: {coincide.join(", ")}</strong></>}
                         </p>
                       </div>
-                      {postulada ? (
-                        <div className="flex flex-wrap items-center gap-2">
-                          {logros[v.id]?.map((id) => (
-                            <span key={id} className="inline-flex items-center gap-1.5 border-2 border-ink bg-logro px-2 py-1 text-sm font-bold">
-                              <ImagenInsignia id={id} decorativa className="size-7" /> ¡Ganaste {insignia(id)?.nombre}!
-                            </span>
-                          ))}
-                          <span className="inline-flex items-center gap-1.5 border-2 border-ink bg-joven-soft px-3 py-2 text-sm font-bold"><Check className="size-4" /> Postulaste</span>
-                        </div>
-                      ) : (
-                        <Button onClick={() => enviar(v)}><Send /> Postular</Button>
-                      )}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {v.desafio?.trim() && (
+                          <Button variant="outline" asChild>
+                            <Link to={`/joven/desafios/oferta/${encodeURIComponent(v.id)}`}>
+                              <Lightbulb /> {desafio ? `Desafío: ${desafio.puntaje}/100` : "Resolver desafío"}
+                            </Link>
+                          </Button>
+                        )}
+                        {postulada ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            {logros[v.id]?.map((id) => (
+                              <span key={id} className="inline-flex items-center gap-1.5 border-2 border-ink bg-logro px-2 py-1 text-sm font-bold">
+                                <ImagenInsignia id={id} decorativa className="size-7" /> ¡Ganaste {insignia(id)?.nombre}!
+                              </span>
+                            ))}
+                            <span className="inline-flex items-center gap-1.5 border-2 border-ink bg-joven-soft px-3 py-2 text-sm font-bold"><Check className="size-4" /> Postulaste</span>
+                          </div>
+                        ) : (
+                          <Button onClick={() => enviar(v)}><Send /> Postular</Button>
+                        )}
+                      </div>
                     </div>
                   }
                 />

@@ -158,7 +158,7 @@ export function ResumenInsignias({ estados }: { estados: Map<string, EstadoInsig
         <div className="space-y-3">
           <div className="space-y-1">
             <p className="nx-eyebrow !text-muted-foreground">En camino</p>
-            <p className="text-sm text-muted-foreground">Las mostraste en tu entrevista. Son tuyas cuando una pyme las verifica en un trabajo.</p>
+            <p className="text-sm text-muted-foreground">Las mostraste en tu entrevista o en un desafío. Son tuyas cuando una pyme las verifica en un trabajo.</p>
           </div>
           <ul className="flex flex-wrap gap-x-3 gap-y-4">
             {enCamino.map((i) => (
