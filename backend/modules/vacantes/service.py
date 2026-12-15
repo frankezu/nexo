@@ -14,11 +14,12 @@ from datetime import datetime, timezone
 
 from core import ia
 from core.store import coleccion
-from modules.condiciones import service as condiciones
+from modules.condiciones import conocimiento, service as condiciones
 
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 _SIN_TILDE = {"miercoles": "miércoles", "sabado": "sábado"}
 SEMANA_LABORAL = DIAS[:5]
+PREGUNTAS_APRENDER = ["¿Qué contrato le hago?", "¿Cuánto me cuesta en total?", "¿Hay subsidios para contratar jóvenes?", "¿Puedo pagarle con boleta?"]
 
 
 # ---------------------------------------------------------------- utilidades
@@ -137,7 +138,7 @@ def _vacante_atencion(dias: list[str], recurrente: bool) -> dict:
         "dias": dias,
         "horario": "11:00 a 17:00",
         "pago_unidad": "mes" if recurrente else "turno",
-        "tipo_contrato": "part-time" if recurrente else "plazo fijo",
+        "tipo_contrato": "part-time" if recurrente and horas_dia * len(dias) <= condiciones.HORAS_PARCIAL else "plazo fijo",
         "desafio": "Te muestro una situación: un cliente apurado y una fila de 5 personas. Cuéntame en 3 pasos cómo lo resolverías.",
     }
     v["pago"] = _redondear(condiciones.minimo_legal(v) * 1.08, 1000 if not recurrente else 5000)
@@ -155,14 +156,36 @@ def _resumen(v: dict) -> str:
     return f"**{v['titulo']}**: {_lista(v['dias'])}, {v['horario']}, {v['horas_semana']:g} h a la semana, **{_resumen_pago(v)}**, contrato {v['tipo_contrato']}."
 
 
+def _opciones_falla(v: dict, chequeo: dict) -> list[str]:
+    """Opciones para corregir una vacante que no cumple, para que la pyme elija con un toque."""
+    falla = next((r for r in chequeo["reglas"] if r["estado"] == "falla"), None)
+    if not falla:
+        return ["Sí, publícala"]
+    if falla["id"] == "sueldo":
+        horas = int((v.get("pago") or 0) // condiciones.VALOR_HORA_MINIMO)
+        ops = [f"Subir a {condiciones.pesos(_redondear(chequeo['minimo_legal']))} (mínimo legal)"]
+        if v.get("pago_unidad") == "turno" and horas >= 2:
+            ops.append(f"Dejarlo en {horas} horas por día")
+        elif v.get("pago_unidad") != "turno":
+            h = int((v.get("pago") or 0) / condiciones.INGRESO_MINIMO * condiciones.HORAS_MAXIMAS)
+            if h >= 4:
+                ops.append(f"Dejarlo en {h} horas a la semana")
+        return ops
+    if falla["id"] == "jornada":
+        return ["Dejarlo en 8 horas por día", "Dejarlo en 40 horas a la semana"]
+    if falla["id"] == "contrato":
+        return ["Contrato plazo fijo", "Contrato indefinido", "Contrato part-time"]
+    return ["Mejor de 10 a 18", "Solo el sábado"]
+
+
 def _con_chequeo(respuesta: str, v: dict, chequeo: dict) -> str:
     if chequeo["cumple"]:
         return respuesta
     falla = next(r for r in chequeo["reglas"] if r["estado"] == "falla")
     if falla["id"] == "sueldo":
         return (
-            f"**Ojo: así no se puede publicar.** {falla['detalle']} Te propongo subirlo a "
-            f"**{condiciones.pesos(_redondear(chequeo['minimo_legal']))}**. ¿Lo ajusto?"
+            f"**Ojo: así no se puede publicar.** {falla['detalle']} ¿Qué prefieres: **subir el pago** al mínimo legal "
+            f"o **bajar las horas** para que calce con lo que puedes pagar? (Ley 21.830 y art. 44 del Código del Trabajo)"
         )
     return f"**Ojo, falta algo para publicar:** {falla['texto'].lower()}. {falla['detalle']}"
 
@@ -173,13 +196,31 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
     ultimo = next((m["texto"] for m in reversed(mensajes) if m["rol"] == "pyme"), "")
     t = _norm(ultimo).strip()
 
+    if conocimiento.es_pregunta(ultimo) and not _pago_en(t):
+        temas = conocimiento.buscar(ultimo)
+        if temas:
+            tema = temas[0]
+            texto = f"{tema['resumen']} _({tema['fuente']})_"
+            if tema["id"] == "costo" and borrador:
+                c = conocimiento.costo_empleador(borrador.get("pago") or 0, borrador.get("tipo_contrato") or "")
+                texto += (
+                    f"\n\nPara esta vacante: pagas **{condiciones.pesos(c['pago'])}** de sueldo bruto + unos "
+                    f"**{condiciones.pesos(c['cotizaciones'])}** en cotizaciones = **{condiciones.pesos(c['total'])}** en total."
+                )
+            return {
+                "respuesta": texto,
+                "accion": "conversar",
+                "vacante": borrador,
+                "sugerencias": (["Sí, publícala"] if borrador else []) + [q for q in PREGUNTAS_APRENDER if not any(k in _norm(q) for k in tema["claves"][:2])][:2],
+            }
+
     if borrador:
         v = dict(borrador)
         cambios = []
-        if "minimo" in t and re.search(r"ajust|sube|subir|minimo legal|deja", t):
+        pago = _pago_en(t)
+        if not pago and "minimo" in t and re.search(r"ajust|sube|subir|minimo legal|deja", t):
             v["pago"] = _redondear(condiciones.minimo_legal(v))
             cambios.append(f"el pago a {_resumen_pago(v)}")
-        pago = _pago_en(t)
         if pago:
             v["pago"] = pago
             if re.search(r"por dia|el dia|al dia|diario|por turno|por el dia", t):
@@ -199,6 +240,10 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
             v["dias"] = dias
             v["horas_semana"] = round(por_dia * len(dias), 1)
             cambios.append(f"los días a {_lista(dias)}")
+        contrato = re.search(r"contrato (plazo fijo|indefinido|part-time|part time|por obra)", t)
+        if contrato:
+            v["tipo_contrato"] = contrato.group(1).replace("part time", "part-time").replace("por obra", "por obra o faena")
+            cambios.append(f"el contrato a {v['tipo_contrato']}")
         horario = _horario_en(t)
         if horario:
             v["horario"] = horario[0]
@@ -208,7 +253,13 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
             horas = _horas_en(t)
             if horas:
                 v["horas_semana"] = horas[0] * len(v["dias"]) if horas[1] == "dia" else horas[0]
-                cambios.append(f"la jornada a {v['horas_semana']:g} h a la semana")
+                inicio = re.match(r"(\d{2}):(\d{2})", v.get("horario") or "")
+                if inicio:  # el horario termina antes o después según las horas nuevas
+                    fin = int(inicio.group(1)) + condiciones.horas_turno(v)
+                    v["horario"] = f"{inicio.group(1)}:{inicio.group(2)} a {int(fin):02d}:{inicio.group(2) if fin == int(fin) else '30'}"
+                cambios.append(
+                    f"la jornada a {horas[0]:g} h por día ({v['horario']})" if horas[1] == "dia" else f"la jornada a {v['horas_semana']:g} h a la semana"
+                )
         if cambios and not pago and v.get("pago", 0) < condiciones.minimo_legal(v) <= (borrador.get("pago") or 0) * 3:
             # Cambiaron las horas o los días y el pago quedó bajo el mínimo: se sube para que siga cumpliendo.
             v["pago"] = _redondear(condiciones.minimo_legal(v) * 1.05, 1000 if v.get("pago_unidad") == "turno" else 5000)
@@ -220,7 +271,7 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
                 "respuesta": _con_chequeo(texto, v, chequeo),
                 "accion": "proponer",
                 "vacante": v,
-                "sugerencias": ["Sí, publícala"] if chequeo["cumple"] else ["Sí, ajústalo al mínimo legal"],
+                "sugerencias": ["Sí, publícala", "¿Cuánto me cuesta en total?"] if chequeo["cumple"] else _opciones_falla(v, chequeo),
             }
         if AFIRMA.search(t) and not condiciones.validar(v)["cumple"]:
             # "Sí" a "¿Lo ajusto?": se sube al mínimo legal y se vuelve a proponer.
@@ -253,8 +304,16 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
     )
     dias = _dias_en(t)
 
+    if peak and not dias and not ventas:
+        return {
+            "respuesta": "Te ayudo a sumar a alguien en **atención al cliente**. Para armarlo bien, ¿**qué días** lo necesitas?",
+            "accion": "conversar",
+            "vacante": None,
+            "sugerencias": ["Solo este sábado", "Todos los fines de semana", "Viernes y sábado", "De lunes a viernes"],
+        }
+
     if peak or (dias and not ventas):
-        recurrente = bool(re.search(r"todos los|cada|siempre|fines de semana", t))
+        recurrente = bool(re.search(r"todos los|cada|siempre|fines de semana|lunes a viernes", t))
         v = _vacante_atencion(dias, recurrente)
         pago = _pago_en(t)
         if pago:
@@ -272,7 +331,7 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
             "respuesta": _con_chequeo(texto, v, chequeo),
             "accion": "proponer",
             "vacante": v,
-            "sugerencias": ["Sí, publícala", "Mejor de 10 a 18", "Agrega el viernes"] if chequeo["cumple"] else ["Sí, ajústalo al mínimo legal"],
+            "sugerencias": ["Sí, publícala", "Mejor de 10 a 18", "¿Qué contrato le hago?"] if chequeo["cumple"] else _opciones_falla(v, chequeo),
         }
 
     if ventas:
@@ -287,7 +346,7 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
             "respuesta": texto,
             "accion": "proponer",
             "vacante": v,
-            "sugerencias": ["Sí, publícala", "Mejor 3 días a la semana", "Pago $350.000 al mes"],
+            "sugerencias": ["Sí, publícala", "Mejor 3 días a la semana", "¿Hay subsidios para contratar jóvenes?"],
         }
 
     if borrador:
@@ -300,15 +359,15 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
 
     return {
         "respuesta": (
-            "Cuéntame un poco más de tu negocio. ¿Qué te está costando hoy? Por ejemplo: vender más, "
-            "atender a todos en los días peak o mantener el local al día."
+            "No estoy seguro de qué necesitas. **¿Qué te está costando hoy?** Elige una opción o cuéntamelo con tus palabras."
         ),
         "accion": "conversar",
         "vacante": borrador,
         "sugerencias": [
-            "Estoy vendiendo poco, ¿qué me recomiendas?",
+            "Estoy vendiendo poco",
             "El sábado voy a tener mucha venta",
             "Necesito a alguien en atención al cliente",
+            "¿Qué contrato le hago?",
         ],
     }
 
@@ -355,6 +414,7 @@ def _con_ia(mensajes: list[dict], borrador: dict | None) -> dict:
         .replace("{horas_maximas}", str(condiciones.HORAS_MAXIMAS))
         .replace("{horas_parcial}", str(condiciones.HORAS_PARCIAL))
         .replace("{valor_hora}", condiciones.pesos(condiciones.VALOR_HORA_MINIMO))
+        .replace("{base_legal}", conocimiento.contexto_para_ia())
     )
     conversacion = "\n".join(f"{'PYME' if m['rol'] == 'pyme' else 'NEXO'}: {m['texto']}" for m in mensajes[-12:])
     usuario = (
@@ -368,7 +428,7 @@ def _con_ia(mensajes: list[dict], borrador: dict | None) -> dict:
         "respuesta": str(r.get("respuesta") or "").strip() or "¿Me cuentas un poco más?",
         "accion": accion,
         "vacante": _limpiar(r.get("vacante"), borrador),
-        "sugerencias": [str(s) for s in r.get("sugerencias") or []][:3],
+        "sugerencias": [str(s) for s in r.get("sugerencias") or []][:4],
     }
 
 

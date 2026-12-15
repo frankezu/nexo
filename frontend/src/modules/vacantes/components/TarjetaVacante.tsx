@@ -78,6 +78,12 @@ export function TarjetaVacante({ v, chequeo, acciones, compacta = false, etiquet
                 <span><strong>Desafío para postular:</strong> {v.desafio}</span>
               </p>
             )}
+            {chequeo?.costo && (
+              <p className="border-l-4 border-logro pl-3">
+                <strong>Costo total para ti:</strong> unos ${chequeo.costo.total.toLocaleString("es-CL")}{" "}
+                {v.pago_unidad === "turno" ? "por turno" : "al mes"} (sueldo + {(chequeo.costo.tasa * 100).toLocaleString("es-CL", { maximumFractionDigits: 1 })}% de cotizaciones de cargo del empleador).
+              </p>
+            )}
             {chequeo && (
               <div className="space-y-2">
                 <p className="font-bold">Chequeo legal</p>
