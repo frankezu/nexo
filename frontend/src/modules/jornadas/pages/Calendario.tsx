@@ -14,8 +14,8 @@ const HOY = fechaISO(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate());
 const COLORES = [
   "bg-primary/15 border-primary/40 text-foreground",
   "bg-accent/40 border-accent text-foreground",
-  "bg-burro-soft border-ink text-foreground",
-  "bg-celeste-soft border-ink text-foreground",
+  "bg-logro-soft border-ink text-foreground",
+  "bg-joven-soft border-ink text-foreground",
 ];
 
 const ESTADO: Record<Jornada["estado"], { texto: string; variante: "default" | "secondary" | "outline" }> = {

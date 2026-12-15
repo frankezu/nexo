@@ -10,9 +10,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow-boton hover:brightness-95 active:shadow-[1px_1px_0_var(--ink)]",
-        secondary: "bg-burro text-ink shadow-boton hover:brightness-95 active:shadow-[1px_1px_0_var(--ink)]",
-        outline: "bg-white text-ink shadow-boton hover:bg-burro-soft active:shadow-[1px_1px_0_var(--ink)]",
-        ghost: "border-transparent hover:border-ink hover:bg-white",
+        secondary: "bg-logro text-ink shadow-boton hover:brightness-95 active:shadow-[1px_1px_0_var(--ink)]",
+        outline: "bg-leche text-ink shadow-boton hover:bg-logro-soft active:shadow-[1px_1px_0_var(--ink)]",
+        ghost: "border-transparent hover:border-ink hover:bg-leche",
         destructive: "bg-destructive text-white shadow-boton hover:brightness-95",
       },
       size: {

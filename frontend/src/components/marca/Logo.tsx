@@ -3,13 +3,14 @@ import { cn } from "@/lib/utils";
 
 type Variante = "color" | "negativo";
 
-// Combinaciones del logo "Hexágono N": C1 (principal) y C5 (invertida, sobre burdeo).
+// Logo "Hexágono N" en la paleta café: hexágono espresso, trazos miel y diagonal porcelana (el joven
+// cruzando hacia la pyme). La versión negativa va sobre espresso: hexágono miel y trazos espresso.
 const COLORES: Record<Variante, { hex: string; trazo: string; diagonal: string; texto: string }> = {
-  color: { hex: "#5E101F", trazo: "#EFE4AC", diagonal: "#89B8D4", texto: "#5E101F" },
-  negativo: { hex: "#EFE4AC", trazo: "#5E101F", diagonal: "#89B8D4", texto: "#EFE4AC" },
+  color: { hex: "#542916", trazo: "#F1C166", diagonal: "#88B8CE", texto: "#542916" },
+  negativo: { hex: "#F1C166", trazo: "#542916", diagonal: "#88B8CE", texto: "#F1C166" },
 };
 
-/** Isotipo: hexágono con la N; la diagonal celeste es el joven cruzando hacia la pyme. */
+/** Isotipo: hexágono con la N; la diagonal porcelana es el joven cruzando hacia la pyme. */
 export function Isotipo({ size = 36, variante = "color", className }: { size?: number; variante?: Variante; className?: string }) {
   const c = COLORES[variante];
   return (
@@ -29,16 +30,19 @@ export function Isotipo({ size = 36, variante = "color", className }: { size?: n
  * Marca NEXO: isotipo + NEXO en Schibsted Grotesk 800.
  * Único lugar donde se dibuja el logo en la app. Los SVG sueltos están en public/marca/.
  */
-export function Logo({ className, conLema = false, variante = "color" }: { className?: string; conLema?: boolean; variante?: Variante }) {
+export function Logo({ className, conLema = false, variante = "color", grande = false }: { className?: string; conLema?: boolean; variante?: Variante; grande?: boolean }) {
   return (
     <Link to="/" className={cn("inline-flex shrink-0 flex-col leading-none", className)} aria-label="NEXO, ir al inicio">
-      <span className="flex items-center gap-2.5">
-        <Isotipo size={36} variante={variante} />
-        <span className="font-display text-[22px] font-extrabold tracking-[0.14em]" style={{ color: COLORES[variante].texto }}>
+      <span className={cn("flex items-center", grande ? "gap-4" : "gap-3")}>
+        <Isotipo size={grande ? 64 : 44} variante={variante} className={grande ? "" : "size-10 sm:size-11"} />
+        <span
+          className={cn("font-display font-black tracking-[0.14em]", grande ? "text-[38px]" : "text-[24px] sm:text-[28px]")}
+          style={{ color: COLORES[variante].texto }}
+        >
           NEXO
         </span>
       </span>
-      {conLema && <span className="mt-2 text-sm font-normal text-muted-foreground">Sin experiencia no es sin talento.</span>}
+      {conLema && <span className="mt-3 text-base font-medium opacity-80">Sin experiencia no es sin talento.</span>}
     </Link>
   );
 }

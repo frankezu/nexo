@@ -48,7 +48,7 @@ function NavRol() {
               className={({ isActive }) =>
                 cn(
                   "flex min-h-11 items-center whitespace-nowrap border-2 px-3.5",
-                  isActive ? "border-ink bg-white shadow-boton" : "border-transparent hover:border-ink hover:bg-white",
+                  isActive ? "border-ink bg-leche shadow-boton" : "border-transparent hover:border-ink hover:bg-leche",
                 )
               }
             >

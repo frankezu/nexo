@@ -174,7 +174,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
                     type="button"
                     onClick={() => responder(o)}
                     className={cn(
-                      "group flex min-h-13 items-center gap-3 border-2 border-ink bg-white px-4 py-3 text-left text-base font-semibold shadow-boton transition-[transform,box-shadow,background-color] hover:bg-rol-soft active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+                      "group flex min-h-13 items-center gap-3 border-2 border-ink bg-leche px-4 py-3 text-left text-base font-semibold shadow-boton transition-[transform,box-shadow,background-color] hover:bg-rol-soft active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
                       o === texto && "border-primary bg-secondary",
                     )}
                   >
@@ -209,7 +209,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
             )}
 
             {recuperable && (
-              <p className="mt-4 border-2 border-dashed border-ink bg-white px-3 py-2 text-xs text-muted-foreground">
+              <p className="mt-4 border-2 border-dashed border-ink bg-leche px-3 py-2 text-xs text-muted-foreground">
                 Si dejas esta respuesta igual, recuperas lo que ya habías respondido después. Si la cambias, las preguntas siguientes se vuelven a generar.
               </p>
             )}
@@ -265,7 +265,7 @@ function Pasos({ total, actual, respondidos, adelante, onIr, bloqueado }: {
               aria-label={hecho ? `Volver a la pregunta ${i + 1}` : `Pregunta ${i + 1}`}
               className={cn(
                 "block h-2.5 w-full border-2 border-ink transition-all duration-300",
-                hecho ? "bg-primary hover:opacity-70" : esActual ? "bg-primary/50" : visto ? "bg-primary/25" : "bg-white",
+                hecho ? "bg-primary hover:opacity-70" : esActual ? "bg-primary/50" : visto ? "bg-primary/25" : "bg-leche",
                 tocable && "cursor-pointer",
               )}
             />

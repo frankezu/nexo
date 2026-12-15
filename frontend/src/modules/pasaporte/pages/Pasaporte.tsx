@@ -48,14 +48,14 @@ export function Pasaporte() {
                 <>
                   {destacas.length > 0 && (
                     <div className="space-y-2">
-                      <p className="nx-eyebrow !text-burgundy">Destacas en</p>
+                      <p className="nx-eyebrow !text-pyme">Destacas en</p>
                       <ul className="flex flex-wrap gap-2">{destacas.map((d) => <li key={d} className="nx-chip"><Check className="size-3.5" />{d}</li>)}</ul>
                     </div>
                   )}
                   {reforzar.length > 0 && (
                     <div className="space-y-2">
                       <p className="nx-eyebrow !text-muted-foreground">Para reforzar</p>
-                      <ul className="flex flex-wrap gap-2">{reforzar.map((r) => <li key={r} className="nx-chip border-dashed bg-burgundy-soft/50">{r}</li>)}</ul>
+                      <ul className="flex flex-wrap gap-2">{reforzar.map((r) => <li key={r} className="nx-chip border-dashed bg-pyme-soft/50">{r}</li>)}</ul>
                     </div>
                   )}
                   {habilidades.length > 0 && <RadarHabilidades datos={habilidades} />}
