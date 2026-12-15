@@ -43,14 +43,14 @@ export function Inicio() {
             La pyme abre su primer puesto con ayuda de la IA y en condiciones dignas. El joven gana medallas verificadas por cada trabajo que completa.
           </p>
         </div>
-        {/* El logo es la misma X del fondo: un trazo por cada lado del encuentro. */}
+        {/* El logo es la X del fondo con dos curvas entrelazadas: joven y pyme. */}
         <figure className="m-0 flex items-center gap-4 md:flex-col md:gap-3">
           <Isotipo className="size-24 sm:size-32 md:size-56" />
           <div className="flex flex-col gap-2 md:items-center">
             <Palabra className="text-4xl md:text-5xl" />
             <figcaption className="flex gap-3 text-xs font-bold tracking-[0.06em] uppercase">
-              <span className="flex items-center gap-1.5"><span className="size-3 border-2 border-ink" style={{ background: COLOR_JOVEN }} /> Joven</span>
-              <span className="flex items-center gap-1.5"><span className="size-3 border-2 border-ink" style={{ background: COLOR_PYME }} /> Pyme</span>
+              <span className="flex items-center gap-1.5"><span className="size-3 rounded-full" style={{ background: COLOR_JOVEN }} /> Joven</span>
+              <span className="flex items-center gap-1.5"><span className="size-3 rounded-full" style={{ background: COLOR_PYME }} /> Pyme</span>
             </figcaption>
           </div>
         </figure>

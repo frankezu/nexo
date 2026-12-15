@@ -1,45 +1,62 @@
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 type Variante = "color" | "negativo";
 
 /*
- * Logo NEXO "Cruce": es la misma X del fondo. Dos trazos que se cruzan, con contorno y puntas rectas:
- * noir = joven ("\") y cherry = pyme ("/", va encima). El cruce es el encuentro entre pymes y jóvenes.
+ * Logo NEXO "Curvas entrelazadas": la X del fondo dibujada con dos trazos curvos, de puntas
+ * redondas, que se cruzan y se entrelazan como dos hilos que se unen: humo = joven (empieza arriba
+ * a la izquierda) y rosewood = pyme (empieza arriba a la derecha y pasa por delante). Se lee como
+ * conexión, no como una X de "rechazado".
  */
-export const COLOR_JOVEN = "#1B1717";
-export const COLOR_PYME = "#810100";
+export const COLOR_JOVEN = "#6B6164";
+export const COLOR_PYME = "#B0444C";
 
-const COLORES: Record<Variante, { texto: string; contorno: string }> = {
-  // Sobre fondos claros: contorno noir, texto maroon.
-  color: { texto: "#630000", contorno: "#1B1717" },
-  // Sobre el footer oscuro: contorno cotton para que los dos trazos se lean, texto cotton.
+const COLORES: Record<Variante, { texto: string; contorno?: string }> = {
+  // Sobre fondos claros: sin contorno, texto marca.
+  color: { texto: "#7D2B33" },
+  // Sobre el footer de color (humo o rosewood): contorno cotton para que los dos trazos se lean.
   negativo: { texto: "#EDEBDD", contorno: "#EDEBDD" },
 };
 
-/** Isotipo: la X del cruce, igual que la del fondo (520/520 → 100/100). */
-export function Isotipo({ size = 36, variante = "color", className }: { size?: number; variante?: Variante; className?: string }) {
-  const c = COLORES[variante];
+type Trazos = { caja: [number, number]; joven: string; pyme: string; ancho: number; corte: number; borde: number };
+
+// Isotipo (viewBox 0 0 100 100) y letra X de la palabra (0 0 30 34): mismas curvas, otra escala.
+const ISO: Trazos = { caja: [100, 100], joven: "M16 20 C 40 28, 60 72, 84 80", pyme: "M84 20 C 60 28, 40 72, 16 80", ancho: 16, corte: 10, borde: 3 };
+const LETRA: Trazos = { caja: [30, 34], joven: "M4.5 5 C 12 8.4, 18 25.6, 25.5 29", pyme: "M25.5 5 C 18 8.4, 12 25.6, 4.5 29", ancho: 6, corte: 3.6, borde: 1.4 };
+
+/** Dos trazos curvos entrelazados: el de la pyme pasa por delante con un pequeño corte. */
+function Entrelazado({ t, contorno, className, size }: { t: Trazos; contorno?: string; className?: string; size?: number }) {
+  const id = useId().replace(/:/g, "");
+  const [w, h] = t.caja;
+  const borde = contorno ? t.borde : 0;
+  const trazo = (d: string, color: string) => (
+    <>
+      {contorno && <path d={d} stroke={contorno} strokeWidth={t.ancho + borde * 2} strokeLinecap="round" fill="none" />}
+      <path d={d} stroke={color} strokeWidth={t.ancho} strokeLinecap="round" fill="none" />
+    </>
+  );
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden className={cn("shrink-0", className)}>
-      <path d="M14 14 L86 86" stroke={c.contorno} strokeWidth={26} />
-      <path d="M86 14 L14 86" stroke={c.contorno} strokeWidth={26} />
-      <path d="M14 14 L86 86" stroke={COLOR_JOVEN} strokeWidth={19} />
-      <path d="M86 14 L14 86" stroke={COLOR_PYME} strokeWidth={19} />
+    <svg width={size} height={size} viewBox={`0 0 ${w} ${h}`} aria-hidden className={className}>
+      <mask id={`cruce-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width={w} height={h}>
+        <rect width={w} height={h} fill="white" />
+        <path d={t.pyme} stroke="black" strokeWidth={t.ancho + borde * 2 + t.corte} strokeLinecap="round" fill="none" />
+      </mask>
+      <g mask={`url(#cruce-${id})`}>{trazo(t.joven, COLOR_JOVEN)}</g>
+      {trazo(t.pyme, COLOR_PYME)}
     </svg>
   );
 }
 
-/** La letra X del nombre: dos trazos cruzados con contorno, del alto de las mayúsculas. */
-function LetraX({ contorno }: { contorno: string }) {
-  return (
-    <svg viewBox="0 0 30 34" aria-hidden className="mx-[0.06em] inline-block h-[0.74em] w-[0.66em] align-[-0.02em]">
-      <path d="M4 3 L26 31" stroke={contorno} strokeWidth={9.5} />
-      <path d="M26 3 L4 31" stroke={contorno} strokeWidth={9.5} />
-      <path d="M4 3 L26 31" stroke={COLOR_JOVEN} strokeWidth={6.5} />
-      <path d="M26 3 L4 31" stroke={COLOR_PYME} strokeWidth={6.5} />
-    </svg>
-  );
+/** Isotipo: la X entrelazada entre joven y pyme. */
+export function Isotipo({ size = 36, variante = "color", className }: { size?: number; variante?: Variante; className?: string }) {
+  return <Entrelazado t={ISO} size={size} contorno={COLORES[variante].contorno} className={cn("shrink-0", className)} />;
+}
+
+/** La letra X del nombre: las mismas curvas, del alto de las mayúsculas. */
+function LetraX({ contorno }: { contorno?: string }) {
+  return <Entrelazado t={LETRA} contorno={contorno} className="mx-[0.06em] inline-block h-[0.74em] w-[0.66em] align-[-0.02em]" />;
 }
 
 /** Palabra NEXO con la X del cruce. */
