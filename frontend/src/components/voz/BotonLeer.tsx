@@ -28,7 +28,8 @@ export function BotonLeer({ texto, className }: { texto: string; className?: str
 
   function alternar() {
     const voz = window.speechSynthesis;
-    voz.cancel();
+    // Cancelar solo si algo suena: en algunos celulares, cancelar y hablar al tiro deja la voz muda.
+    if (voz.speaking || voz.pending) voz.cancel();
     if (leyendo) {
       propio.current = null;
       return setLeyendo(false);
@@ -44,6 +45,7 @@ export function BotonLeer({ texto, className }: { texto: string; className?: str
     propio.current = frase;
     setLeyendo(true);
     voz.speak(frase);
+    voz.resume(); // Chrome en Android a veces deja la cola en pausa.
   }
 
   return (
