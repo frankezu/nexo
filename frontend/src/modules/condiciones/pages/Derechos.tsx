@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ConNegritas } from "@/components/chat/ConNegritas";
+import { Sugerencias } from "@/components/chat/Sugerencias";
 import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
 import { useDictado } from "@/components/voz/dictado";
 import { post } from "@/lib/api";
@@ -98,14 +99,7 @@ export function Derechos() {
         </ol>
 
         {!pensando && ultima.rol === "ia" && !!ultima.sugerencias?.length && (
-          <div className="space-y-2 pl-11">
-            <p className="text-sm font-bold">Elige una opción o escríbelo con tus palabras:</p>
-            <div className="flex flex-wrap gap-2">
-              {ultima.sugerencias.map((s) => (
-                <Button key={s} variant="outline" size="sm" className="h-auto min-h-9 py-1.5 text-left whitespace-normal" onClick={() => enviar(s)}>{s}</Button>
-              ))}
-            </div>
-          </div>
+          <Sugerencias opciones={ultima.sugerencias} pregunta onElegir={enviar} />
         )}
 
         {error && <p className="text-sm text-destructive">{error}</p>}
