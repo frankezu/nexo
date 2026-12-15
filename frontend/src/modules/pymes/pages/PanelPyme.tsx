@@ -96,7 +96,7 @@ export function PanelPyme() {
                 <li key={v.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div className="space-y-1">
                     <p className="font-bold">{v.titulo}</p>
-                    <p className="text-sm text-muted-foreground">{formatoDias(v.dias)} · {v.horario} · {formatoPago(v)} · {recibidas(v.id)} postulaciones</p>
+                    <p className="text-sm text-muted-foreground">{formatoDias(v.dias)} · {v.horario} · {formatoPago(v)} · {recibidas(v.id)} {recibidas(v.id) === 1 ? "postulación" : "postulaciones"}</p>
                     <SelloLegal />
                     {eleccion(v.id) && <p className="text-sm font-bold text-pyme">Elegiste a {eleccion(v.id)!.nombre}</p>}
                   </div>
