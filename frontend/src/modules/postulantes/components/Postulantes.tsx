@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, PartyPopper, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { NativeSelect } from "@/components/ui/select";
-import { comunas as pedirComunas } from "@/modules/pymes/api";
+import { SelectorComuna } from "@/components/territorio/SelectorComuna";
 import {
   comunaLocal,
   deshacerEleccion,
@@ -37,7 +36,6 @@ export function Postulantes({ vacante, comuna, recienPublicada = false, inicial 
   const [todos, setTodos] = useState(false);
   const [elegida, setElegida] = useState<Eleccion | null>(() => eleccion(vacante.id));
   const [comunaPropia, setComunaPropia] = useState(comunaLocal);
-  const [comunas, setComunas] = useState<string[]>([]);
   const caja = useRef<HTMLElement>(null);
   const aviso = useRef<HTMLParagraphElement>(null);
   const esperar = useRef(recienPublicada);
@@ -49,10 +47,6 @@ export function Postulantes({ vacante, comuna, recienPublicada = false, inicial 
   useEffect(() => {
     if (esperar.current) setTimeout(() => aviso.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
   }, []);
-
-  useEffect(() => {
-    if (!controlada) pedirComunas().then((r) => setComunas(r.comunas)).catch(() => setComunas([]));
-  }, [controlada]);
 
   useEffect(() => {
     let vigente = true;
@@ -107,13 +101,7 @@ export function Postulantes({ vacante, comuna, recienPublicada = false, inicial 
           </div>
         </div>
         {!controlada && (
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <label htmlFor={`comuna-${vacante.id}`} className="font-bold">¿En qué comuna está tu local?</label>
-            <NativeSelect id={`comuna-${vacante.id}`} value={comunaPropia} onChange={(e) => cambiarComuna(e.target.value)} className="h-9 w-auto min-w-48 text-sm">
-              <option value="">Sin comuna</option>
-              {comunas.map((c) => <option key={c} value={c}>{c}</option>)}
-            </NativeSelect>
-          </div>
+          <SelectorComuna comuna={comunaPropia} onCambiar={cambiarComuna} etiqueta="¿Dónde queda tu local?" id={`comuna-${vacante.id}`} />
         )}
       </header>
 
