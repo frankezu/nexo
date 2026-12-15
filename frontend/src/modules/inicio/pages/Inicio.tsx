@@ -16,7 +16,7 @@ const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: st
     rol: "pyme",
     titulo: "Soy pyme",
     texto: "Cuenta lo que necesitas con tus palabras. La IA arma el puesto y revisa que cumpla la ley.",
-    boton: "Crear mi primer puesto",
+    boton: "Hablar con el asistente IA",
     fondo: "bg-pyme-soft",
     botonColor: "bg-pyme text-white",
   },
