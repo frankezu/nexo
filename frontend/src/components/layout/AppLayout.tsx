@@ -11,7 +11,7 @@ export function AppLayout() {
     <CuentaProvider>
       <div className="flex min-h-svh flex-col">
         <header className="sticky top-0 z-10 border-b bg-background/80 backdrop-blur">
-          <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
+          <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:gap-6">
             <Logo />
             <NavRol />
             <MenuCuenta />
@@ -32,7 +32,7 @@ export function AppLayout() {
 function NavRol() {
   const { rol } = useCuenta();
   return (
-    <nav className="flex flex-1 items-center gap-1 overflow-x-auto text-sm">
+    <nav className="flex flex-1 items-center min-w-0 gap-0.5 overflow-x-auto text-sm [scrollbar-width:none] sm:gap-1">
       {rol &&
         modulos
           .filter((m) => m.nav?.lado === rol)
