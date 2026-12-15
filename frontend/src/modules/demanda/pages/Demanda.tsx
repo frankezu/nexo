@@ -18,7 +18,7 @@ const COLOR_NIVEL: Record<Nivel, string> = {
   media: "bg-secondary text-secondary-foreground",
   baja: "bg-muted text-muted-foreground",
 };
-const BARRA_NIVEL: Record<Nivel, string> = { alta: "var(--primary)", media: "#88B8CE", baja: "#EADCC0" };
+const BARRA_NIVEL: Record<Nivel, string> = { alta: "var(--primary)", media: "#A39E86", baja: "#D9D5C2" };
 
 /** Pyme: sube su CSV de ventas y ve qué días tiene más demanda y cuándo le conviene contratar. */
 export function Demanda() {

@@ -8,11 +8,11 @@ const LADOS: Rol[] = ["pyme", "joven"];
 /** Pie de página. Los enlaces salen del registro de módulos: un módulo nuevo con `nav` aparece solo. */
 export function Footer() {
   return (
-    <footer className="border-t-2 border-ink bg-espresso text-[#FBF6EA]">
+    <footer className="border-t-2 border-ink bg-espresso text-[#EDEBDD]">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3 lg:col-span-2">
           <Logo conLema grande variante="negativo" />
-          <p className="max-w-sm text-[15px] leading-6 text-[#E3D3B4]">
+          <p className="max-w-sm text-[15px] leading-6 text-[#D6D0B4]">
             Conectamos pymes que necesitan manos con jóvenes que quieren demostrar lo que saben. El primer trabajo no pide CV.
           </p>
         </div>
@@ -24,7 +24,7 @@ export function Footer() {
                 .filter((m) => m.nav?.lado === lado)
                 .map((m) => (
                   <li key={m.id}>
-                    <Link to={m.nav!.to} className="text-[#E3D3B4] underline-offset-4 hover:text-white hover:underline">
+                    <Link to={m.nav!.to} className="text-[#D6D0B4] underline-offset-4 hover:text-white hover:underline">
                       {m.nav!.label}
                     </Link>
                   </li>
@@ -33,8 +33,8 @@ export function Footer() {
           </nav>
         ))}
       </div>
-      <div className="border-t-2 border-[#7A4A33]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[#CDB894] sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t-2 border-[#7E2A2A]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[#C9C3A8] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} NEXO · Prototipo para el Hackatón Samsung Innovation Campus 2026</p>
           <p>Pymes: datos abiertos del SII. Jornadas y ventas de ejemplo: ficticias.</p>
         </div>

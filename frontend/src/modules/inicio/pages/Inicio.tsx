@@ -10,7 +10,7 @@ const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: st
     texto: "Responde situaciones cotidianas, descubre en qué destacas y junta medallas de cada trabajo.",
     boton: "Descubrir mis habilidades",
     fondo: "bg-joven-soft",
-    botonColor: "bg-joven text-ink",
+    botonColor: "bg-joven text-white",
   },
   {
     rol: "pyme",

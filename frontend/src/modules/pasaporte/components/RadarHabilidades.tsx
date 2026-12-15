@@ -7,7 +7,7 @@ export function RadarHabilidades({ datos }: { datos: Habilidad[] }) {
   return (
     <ResponsiveContainer width="100%" height={280}>
       <RadarChart data={datos} outerRadius="55%">
-        <PolarGrid stroke="#E3D3B4" />
+        <PolarGrid stroke="#D9D5C2" />
         <PolarAngleAxis dataKey="nombre" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
         <PolarRadiusAxis domain={[0, 5]} tick={false} axisLine={false} />
         <Radar dataKey="nivel" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.25} />

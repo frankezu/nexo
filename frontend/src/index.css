@@ -5,8 +5,8 @@
 
 /*
  * Marca NEXO · diseño final (estilo E "Bloques rectos").
- * Paleta café: espresso, terracota, porcelana, miel, eau trouble y nuage de lait (adaptada, no literal).
- * Esquinas rectas, borde 2px ink (espresso profundo) y sombra dura.
+ * Paleta cherry (opción 49): cotton, cherry red, maroon y noir black.
+ * Esquinas rectas, borde 2px ink (noir) y sombra dura.
  * Títulos en Schibsted Grotesk, texto en Hanken Grotesk.
  * El rol activo (data-rol en <html>) cambia el color principal y el header; el fondo de la página no cambia.
  */
@@ -14,21 +14,21 @@
   --radius: 0rem;
 
   /* Paleta */
-  --ink: #3a1d10;          /* espresso profundo: texto, bordes y sombras */
-  --ink-muted: #6e5a49;
-  --espresso: #542916;     /* marca: logo, bloques oscuros */
-  --surface: #fbf6ea;      /* nuage de lait, apenas más cálido */
-  --leche: #fffdf7;        /* tarjetas */
-  --arena: #b79858;        /* eau trouble: detalles, líneas suaves, pendientes */
-  --arena-soft: #eadcc0;
-  --joven: #88b8ce;        /* bleu porcelaine */
-  --joven-strong: #2c6a85;
-  --joven-soft: #e2eef4;
-  --pyme: #a13a1e;         /* terre cuite */
-  --pyme-dark: #6e2512;
-  --pyme-soft: #f6e0d6;
-  --logro: #f1c166;        /* miel doré */
-  --logro-soft: #fbecc8;
+  --ink: #1b1717;          /* noir black: texto, bordes y sombras */
+  --ink-muted: #575450;
+  --espresso: #630000;     /* maroon: marca, logo, bloques oscuros */
+  --surface: #edebdd;      /* cotton */
+  --leche: #f8f7f1;        /* tarjetas */
+  --arena: #7a7563;        /* detalles, líneas suaves, pendientes */
+  --arena-soft: #d9d5c2;
+  --joven: #1b1717;        /* noir black (texto blanco encima) */
+  --joven-strong: #1b1717;
+  --joven-soft: #cdcccc;
+  --pyme: #810100;         /* cherry red */
+  --pyme-dark: #630000;
+  --pyme-soft: #ecd9d9;
+  --logro: #d6d0b4;        /* cotton oscuro */
+  --logro-soft: #efece1;
 
   /* Tokens de shadcn */
   --background: var(--surface);
@@ -41,7 +41,7 @@
   --secondary-foreground: var(--ink);
   --accent: var(--logro);
   --accent-foreground: var(--ink);
-  --muted: #f0e6d3;
+  --muted: #e2dfcf;
   --muted-foreground: var(--ink-muted);
   --destructive: #b42318;
   --border: var(--ink);
@@ -55,17 +55,17 @@
   --rol-foreground: var(--surface);
 }
 
-/* Joven: porcelana (texto ink encima; para texto sobre fondo claro, joven-strong). */
+/* Joven: noir (texto blanco encima). */
 [data-rol="joven"] {
   --primary: var(--joven);
-  --primary-foreground: var(--ink);
+  --primary-foreground: #ffffff;
   --rol: var(--joven);
   --rol-soft: var(--joven-soft);
   --rol-strong: var(--joven-strong);
-  --rol-foreground: var(--ink);
+  --rol-foreground: #ffffff;
 }
 
-/* Pyme: terracota (texto blanco). */
+/* Pyme: cherry red (texto blanco). */
 [data-rol="pyme"] {
   --primary: var(--pyme);
   --primary-foreground: #ffffff;

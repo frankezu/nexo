@@ -21,7 +21,7 @@ export function Insignia({ tipo, vacia = false, size = "md" }: { tipo: MedallaDa
       className={cn(
         "grid shrink-0 place-items-center border-2 border-ink",
         size === "md" ? "size-14" : "size-11",
-        vacia ? "border-dashed bg-leche text-[#B79858]" : tipo === "primer-trabajo" ? "bg-pyme text-white" : "bg-pyme-soft text-pyme",
+        vacia ? "border-dashed bg-leche text-arena" : tipo === "primer-trabajo" ? "bg-pyme text-white" : "bg-pyme-soft text-pyme",
       )}
       aria-hidden
     >
