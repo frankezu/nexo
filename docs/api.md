@@ -25,14 +25,14 @@ Acordar esto primero para que front y back trabajen en paralelo.
 | GET | /api/pasaporte | - | estado del módulo | Esqueleto |
 | GET | /api/medallas | - | estado del módulo | Esqueleto |
 | POST | /api/vacantes/chat | `{ mensajes: [{rol: "pyme"\|"ia", texto}], borrador?: Vacante }` | `{ respuesta, accion: "conversar"\|"proponer"\|"publicar", vacante: Vacante\|null, sugerencias[], condiciones: Chequeo\|null, fuente: "ia"\|"respaldo" }` | Asistente de la pyme. Sin IA usa un plan B por reglas (ventas bajas → marketing, peak → atención) |
-| POST | /api/vacantes | `{ vacante: Vacante, pyme? }` | `Vacante & { id, pyme, publicada, sello, condiciones }` | 422 con `condiciones` si no cumple la ley |
+| POST | /api/vacantes | `{ vacante: Vacante, pyme? }` | `Vacante & { id, pyme, publicada, sello, condiciones }` | 422 si falta región, comuna o modalidad, o con `condiciones` si no cumple la ley |
 | GET | /api/vacantes | - | `{ vacantes: [...] }` | En memoria del backend. El front guarda las publicadas en localStorage |
 | GET | /api/condiciones | - | `{ ingreso_minimo, horas_maximas, horas_parcial, valor_hora_minimo }` | Valores legales usados |
 | POST | /api/condiciones/asistente | `{ mensajes: [{rol: "joven"\|"ia", texto}] }` | `{ respuesta, sugerencias[], fuente }` | Asistente de derechos del joven; revisa si una oferta es legal |
 | GET | /api/condiciones/temas?rol=pyme\|joven | - | `{ temas: [{id, titulo, resumen, fuente, url}] }` | Base legal en lenguaje simple (ver `docs/base-legal.md`) |
 | POST | /api/condiciones/validar | `{ horas_semana, dias[], horario, pago, pago_unidad: "mes"\|"turno", tipo_contrato }` | `Chequeo = { cumple, sello, minimo_legal, costo: {pago, tasa, cotizaciones, total}, reglas: [{id, texto, fuente, estado: "ok"\|"falla", detalle}], nota }` | Sueldo mínimo proporcional, jornada 42 h, contrato y horario. Determinista |
 
-`Vacante = { titulo, rol, resumen, motivo, tareas[], competencias[], horas_semana, dias[], horario, pago, pago_unidad, tipo_contrato, desafio }`
+`Vacante = { titulo, rol, resumen, motivo, tareas[], competencias[], horas_semana, dias[], horario, pago, pago_unidad, tipo_contrato, desafio, region, comuna, modalidad: "presencial"|"hibrido"|"remoto" }` (región y comuna con los nombres de `frontend/src/lib/territorio.ts`)
 
 | Método | Ruta | Request | Response | Notas |
 |---|---|---|---|---|

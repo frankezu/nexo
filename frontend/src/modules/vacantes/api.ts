@@ -18,7 +18,20 @@ export type Vacante = {
   pago_unidad: "mes" | "turno";
   tipo_contrato: string;
   desafio: string;
+  // Dónde y cómo se trabaja. Las vacantes publicadas antes de este cambio no las traen.
+  region?: string;
+  comuna?: string;
+  modalidad?: Modalidad | "";
 };
+
+export type Modalidad = "presencial" | "hibrido" | "remoto";
+export type Ubicacion = Pick<Vacante, "region" | "comuna" | "modalidad">;
+
+export const MODALIDADES: { id: Modalidad; nombre: string; detalle: string }[] = [
+  { id: "presencial", nombre: "Presencial", detalle: "Todo en el local" },
+  { id: "hibrido", nombre: "Híbrido", detalle: "Parte en el local y parte desde la casa" },
+  { id: "remoto", nombre: "Remoto", detalle: "Todo desde la casa" },
+];
 
 export type Costo = { pago: number; tasa: number; cotizaciones: number; total: number };
 export type Chequeo = { cumple: boolean; sello: string | null; minimo_legal: number; reglas: Regla[]; nota: string; costo?: Costo };
@@ -90,4 +103,18 @@ export function formatoDias(dias: string[]) {
   return dias.length === 5 && dias[0] === "lunes" && dias[4] === "viernes"
     ? "Lunes a viernes"
     : dias.map((d, i) => (i === 0 ? d[0].toUpperCase() + d.slice(1) : d)).join(", ");
+}
+
+/** Para publicar hay que saber la región, la comuna y si es presencial, híbrido o remoto. */
+export const ubicacionCompleta = (v: Ubicacion) => Boolean(v.region && v.comuna && v.modalidad);
+
+/** "Región Metropolitana", "Región del Maule", "Región de Valparaíso". */
+export function nombreRegion(region: string) {
+  if (region === "Metropolitana") return "Región Metropolitana";
+  return `Región ${["Maule", "Biobío"].includes(region) ? "del" : "de"} ${region}`;
+}
+
+/** "Maipú, Región Metropolitana", solo la región o "" si no se sabe. */
+export function formatoUbicacion(v: Ubicacion) {
+  return [v.comuna, v.region && nombreRegion(v.region)].filter(Boolean).join(", ");
 }
