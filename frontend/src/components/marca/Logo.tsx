@@ -3,14 +3,14 @@ import { cn } from "@/lib/utils";
 
 type Variante = "color" | "negativo";
 
-// Logo "Hexágono N" en la paleta café: hexágono espresso, trazos miel y diagonal porcelana (el joven
-// cruzando hacia la pyme). La versión negativa va sobre espresso: hexágono miel y trazos espresso.
+// Logo "Hexágono N" en la paleta cherry: hexágono maroon, trazos cotton oscuro y diagonal cotton (el joven
+// cruzando hacia la pyme). La versión negativa va sobre maroon: hexágono cotton oscuro, trazos maroon y diagonal cherry.
 const COLORES: Record<Variante, { hex: string; trazo: string; diagonal: string; texto: string }> = {
-  color: { hex: "#542916", trazo: "#F1C166", diagonal: "#88B8CE", texto: "#542916" },
-  negativo: { hex: "#F1C166", trazo: "#542916", diagonal: "#88B8CE", texto: "#F1C166" },
+  color: { hex: "#630000", trazo: "#D6D0B4", diagonal: "#EDEBDD", texto: "#630000" },
+  negativo: { hex: "#D6D0B4", trazo: "#630000", diagonal: "#810100", texto: "#D6D0B4" },
 };
 
-/** Isotipo: hexágono con la N; la diagonal porcelana es el joven cruzando hacia la pyme. */
+/** Isotipo: hexágono con la N; la diagonal es el joven cruzando hacia la pyme. */
 export function Isotipo({ size = 36, variante = "color", className }: { size?: number; variante?: Variante; className?: string }) {
   const c = COLORES[variante];
   return (

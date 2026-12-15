@@ -17,7 +17,7 @@ export function FilaMatch({ puntaje, titulo, detalle, porque, extra }: {
 }) {
   const fuerte = puntaje >= MATCH_FUERTE;
   return (
-    <li className="flex items-start gap-4 border-b border-[#EADCC0] py-3.5 last:border-b-0">
+    <li className="flex items-start gap-4 border-b border-arena-soft py-3.5 last:border-b-0">
       <span
         className={cn("nx-pct w-[76px] shrink-0 py-0.5 text-center", fuerte ? "bg-pyme-soft text-pyme" : "bg-leche text-muted-foreground")}
         aria-label={`${puntaje}% de match`}
