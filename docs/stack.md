@@ -6,10 +6,13 @@ Pensado para cualquiera de las ideas de `docs/ideas.md`, para 5 personas, unas 4
 
 | Capa | Tecnología | Por qué |
 |---|---|---|
-| Frontend (`frontend/`) | React + Vite + Tailwind | Arranca en 1 minuto (`npm create vite@latest`), conocido por casi todos, despliega gratis en Vercel. |
+| Frontend (`frontend/`) | React + Vite + TypeScript + Tailwind + shadcn/ui | Arranca en 1 minuto (`npm create vite@latest`). shadcn/ui da componentes listos y con buen diseño (formularios, tarjetas, tablas, diálogos), así la interfaz se ve como producto sin diseñar desde cero. |
+| Gráficos y extras | Recharts (gráficos), lucide-react (íconos), React Router (pantallas) | Para mostrar los datos, que es lo que mira el filtro técnico. |
 | Backend (`backend/`) | Python 3.12 + FastAPI | Mismo lenguaje que la persona de Datos/IA, docs automáticas en `/docs` (sirven para mostrar al filtro técnico), Vercel lo despliega sin configuración. |
 | IA (`ml/`) | API de Claude (`anthropic` SDK), modelo `claude-sonnet-5-5` | Un solo llamado con un prompt bien hecho resuelve CV, entrevistas, análisis de avisos o licitaciones. Prompts versionados en `ml/prompts/`. Salida en JSON para que el front la pinte. |
 | Datos (`data/`) | CSV/JSON abiertos o ficticios + pandas | Sin base de datos: se lee el archivo al arrancar. Si hace falta guardar algo, un JSON en memoria basta para la demo. |
+
+Modularidad: cada funcionalidad es un router de FastAPI (`backend/routers/<feature>.py`), un prompt (`ml/prompts/<feature>.md`) y una página de React (`frontend/src/pages/<Feature>.tsx`). Cambiar de idea es cambiar esas tres piezas, el resto queda igual.
 
 Regla: nada de base de datos, login ni Docker. No suman puntos y cuestan horas.
 
