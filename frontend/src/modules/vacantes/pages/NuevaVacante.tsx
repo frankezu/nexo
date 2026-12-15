@@ -9,7 +9,7 @@ import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
 import { useDictado } from "@/components/voz/dictado";
 import { ConNegritas } from "@/components/chat/ConNegritas";
 import { Sugerencias } from "@/components/chat/Sugerencias";
-import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
+import { conversar, publicar, ubicacionCompleta, type Chequeo, type Mensaje, type Ubicacion, type Vacante, type VacantePublicada } from "../api";
 import { TarjetaVacante } from "../components/TarjetaVacante";
 
 /** Un mensaje del chat. Los de la IA pueden traer un borrador de vacante o la vacante ya publicada. */
@@ -57,8 +57,17 @@ export function NuevaVacante() {
 
   useEffect(() => {
     sessionStorage.setItem(CLAVE, JSON.stringify(burbujas));
+  }, [burbujas]);
+
+  // Solo baja cuando llega un mensaje nuevo, no al elegir la comuna o la modalidad en la tarjeta.
+  useEffect(() => {
     if (burbujas.length > 1) fin.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [burbujas, pensando]);
+  }, [burbujas.length, pensando]);
+
+  /** La pyme elige en el borrador dónde y cómo se trabaja. */
+  function cambiarUbicacion(u: Ubicacion) {
+    setBurbujas(burbujas.map((b, i) => (i === indiceBorrador && b.vacante ? { ...b, vacante: { ...b.vacante, ...u } } : b)));
+  }
 
   async function publicarBorrador(lista: Burbuja[], v: Vacante) {
     try {
@@ -102,7 +111,7 @@ export function NuevaVacante() {
   }
 
   async function publicarConBoton() {
-    if (!borrador || pensando) return;
+    if (!borrador || !ubicacionCompleta(borrador) || pensando) return;
     const lista: Burbuja[] = [...burbujas, { rol: "pyme", texto: "Sí, publícala" }];
     setBurbujas(lista);
     setPensando(true);
@@ -171,9 +180,11 @@ export function NuevaVacante() {
                   <TarjetaVacante
                     v={b.vacante}
                     chequeo={b.chequeo}
+                    onUbicacion={cambiarUbicacion}
+                    bloqueada={pensando}
                     acciones={
                       <>
-                        <Button onClick={publicarConBoton} disabled={!b.chequeo?.cumple || pensando}><Upload /> Sí, publícala</Button>
+                        <Button onClick={publicarConBoton} disabled={!b.chequeo?.cumple || !ubicacionCompleta(b.vacante) || pensando}><Upload /> Sí, publícala</Button>
                         <Button variant="outline" onClick={ajustar} disabled={pensando}><Pencil /> Quiero ajustar algo</Button>
                       </>
                     }

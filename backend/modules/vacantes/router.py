@@ -18,9 +18,12 @@ def chat(pedido: PedidoChat):
 
 @router.post("")
 def publicar(pedido: PedidoPublicar):
-    """Publica la vacante en el portal. Si no cumple la normativa laboral, responde 422 con el detalle."""
+    """Publica la vacante en el portal. Responde 422 si falta la región, la comuna o la modalidad, o si no cumple
+    la normativa laboral (con el detalle)."""
     try:
         return service.publicar(pedido.vacante.model_dump(), pedido.pyme)
+    except service.FaltaUbicacion as e:
+        raise HTTPException(422, str(e))
     except service.NoCumple as e:
         raise HTTPException(422, {"mensaje": str(e), "condiciones": e.chequeo})
 

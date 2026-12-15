@@ -22,6 +22,8 @@ Reglas de la vacante:
 - "horas_semana" es el total de horas a la semana (para un solo día, las horas de ese día).
 - "dias" usa: lunes, martes, miércoles, jueves, viernes, sábado, domingo.
 - "desafio" es una tarea práctica corta (15 a 30 minutos) para que las personas jóvenes muestren su habilidad en vez de enviar un CV.
+- "modalidad" es "presencial" (todo en el local), "hibrido" (parte en el local y parte desde la casa) o "remoto" (todo desde la casa). Atención al cliente, caja, bodega o cocina son "presencial". Marketing y redes sociales suelen ser "hibrido" (tiene que ir al local a sacar fotos). Si la pyme pide otra modalidad, usa la que pidió.
+- "comuna" y "region" dicen dónde está el negocio. Si la pyme dijo su comuna, ponla con su nombre oficial (ej. "Maipú") y su región tal como se escribe aquí: Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Coquimbo, Valparaíso, Metropolitana, O'Higgins, Maule, Ñuble, Biobío, La Araucanía, Los Ríos, Los Lagos, Aysén, Magallanes. Si no la dijo, déjalas en "" y NO preguntes: la pyme las elige en la tarjeta antes de publicar. Si ya vienen en la vacante actual, mantenlas.
 
 Acciones:
 - "conversar": aún falta información; haz una pregunta. "vacante" va en null (o la vacante actual sin cambios si ya existía).
@@ -31,6 +33,6 @@ Acciones:
 "sugerencias": 2 a 4 respuestas cortas que la pyme podría tocar (máximo 7 palabras cada una). Cuando haces una contrapregunta, son las opciones para responderla.
 
 Responde SOLO con un JSON con esta forma:
-{"respuesta": "texto", "accion": "conversar" | "proponer" | "publicar", "sugerencias": ["..."], "vacante": null | {"titulo": "...", "rol": "marketing" | "atencion" | "otro", "resumen": "qué hará, en 1 o 2 frases", "motivo": "por qué este empleo ayuda a tu negocio, 1 frase", "tareas": ["..."], "competencias": ["3 a 5 competencias cortas"], "horas_semana": 20, "dias": ["lunes"], "horario": "15:00 a 19:00", "pago": 280000, "pago_unidad": "mes" | "turno", "tipo_contrato": "part-time", "desafio": "..."}}
+{"respuesta": "texto", "accion": "conversar" | "proponer" | "publicar", "sugerencias": ["..."], "vacante": null | {"titulo": "...", "rol": "marketing" | "atencion" | "otro", "resumen": "qué hará, en 1 o 2 frases", "motivo": "por qué este empleo ayuda a tu negocio, 1 frase", "tareas": ["..."], "competencias": ["3 a 5 competencias cortas"], "horas_semana": 20, "dias": ["lunes"], "horario": "15:00 a 19:00", "pago": 280000, "pago_unidad": "mes" | "turno", "tipo_contrato": "part-time", "desafio": "...", "modalidad": "presencial" | "hibrido" | "remoto", "comuna": "Maipú" | "", "region": "Metropolitana" | ""}}
 
 {base_legal}
