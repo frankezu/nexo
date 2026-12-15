@@ -6,9 +6,9 @@ Anota cada decisión importante en una línea: qué se decidió, por qué y qui�
 |---|---|---|---|
 | 10:00 | Estructura del repo y carpeta de Drive | Partir ordenados | Equipo |
 | 11:00 | Línea elegida: 2. Pymes que generan empleo | Afinidad con el Hub y el dato del 48%, más viabilidad | Equipo |
-| | Idea elegida: _(completar, ver docs/ideas.md)_ | | |
-| | Tecnologías: _(completar)_ | | |
-| | Flujo de la demo: _(completar)_ | | |
+| 11:20 | Idea elegida: NEXO, marketplace entre pymes y jóvenes de 18 a 24 sin CV, con perfil por entrevista con IA, match explicable y medallas que da la pyme | Une a la pyme que necesita manos con el joven que necesita su primera experiencia | Equipo |
+| 11:32 | Tecnologías: React + Vite + TypeScript + Tailwind + shadcn/ui, FastAPI, DeepSeek (`deepseek-flash`), Vercel. Sin base de datos ni login | Lo conoce el equipo, se despliega gratis en una URL y la IA es barata. Ver `docs/stack.md` | Equipo |
+| 13:50 | Flujo de la demo: la pyme pide ayuda al Asistente IA → publica un empleo legal → ve jóvenes con match; el joven hace la entrevista → ve su perfil y ofertas → postula | Muestra los dos lados y las dos partes con IA en 1 minuto. Ver "Cómo probarlo" en el README | Equipo |
 
 ## Horario del día
 | Hora | Qué |

@@ -1,6 +1,6 @@
 # Stack y hosting para la demo
 
-Pensado para cualquiera de las ideas de `docs/ideas.md`, para 5 personas, unas 4 horas de construcción y una URL pública gratis.
+Stack de NEXO: pensado para 5 personas, unas 4 horas de construcción y una URL pública gratis. Cómo instalar y correr cada parte está en el README de cada carpeta.
 
 ## Stack
 
@@ -9,10 +9,10 @@ Pensado para cualquiera de las ideas de `docs/ideas.md`, para 5 personas, unas 4
 | Frontend (`frontend/`) | React + Vite + TypeScript + Tailwind + shadcn/ui | Arranca en 1 minuto (`npm create vite@latest`). shadcn/ui da componentes listos y con buen diseño (formularios, tarjetas, tablas, diálogos), así la interfaz se ve como producto sin diseñar desde cero. |
 | Gráficos y extras | Recharts (gráficos), lucide-react (íconos), React Router (pantallas) | Para mostrar los datos, que es lo que mira el filtro técnico. |
 | Backend (`backend/`) | Python 3.12 + FastAPI | Mismo lenguaje que la persona de Datos/IA, docs automáticas en `/docs` (sirven para mostrar al filtro técnico), Vercel lo despliega sin configuración. |
-| IA (`ml/`) | DeepSeek (`deepseek-flash`) con el SDK `openai`; el proveedor se cambia con 3 variables de entorno | Un solo llamado con un prompt bien hecho resuelve CV, entrevistas, análisis de avisos o licitaciones. Prompts versionados en `ml/prompts/`. Salida en JSON para que el front la pinte. |
-| Datos (`data/`) | CSV/JSON abiertos o ficticios + pandas | Sin base de datos: se lee el archivo al arrancar. Si hace falta guardar algo, un JSON en memoria basta para la demo. |
+| IA (`ml/`) | DeepSeek (`deepseek-flash`) con una llamada HTTP directa (`httpx`, API compatible con OpenAI); el proveedor se cambia con 3 variables de entorno | Barato y bueno en español. Un solo llamado con un prompt bien hecho resuelve la entrevista y los asistentes. Prompts en `backend/modules/<modulo>/prompts/`, salida en JSON para que el front la pinte. Detalle en `ml/README.md`. |
+| Datos (`data/`) | CSV/JSON abiertos (SII) o ficticios; pandas solo en los scripts de limpieza | Sin base de datos: el backend lee los JSON al arrancar y guarda en memoria (`backend/core/store.py`), que basta para la demo. |
 
-Modularidad: cada funcionalidad es un router de FastAPI (`backend/routers/<feature>.py`), un prompt (`ml/prompts/<feature>.md`) y una página de React (`frontend/src/pages/<Feature>.tsx`). Cambiar de idea es cambiar esas tres piezas, el resto queda igual.
+Modularidad: cada funcionalidad es un módulo con el mismo nombre en el backend (`backend/modules/<modulo>/`: router, service, schemas y prompts) y en el frontend (`frontend/src/modules/<modulo>/`: rutas, api y páginas). Agregar una funcionalidad es agregar esas dos carpetas y registrarlas.
 
 Regla: nada de base de datos, login ni Docker. No suman puntos y cuestan horas.
 
@@ -46,27 +46,6 @@ El `vercel.json` de la raíz usa [Vercel Services](https://vercel.com/docs/servi
 
 Primer objetivo: a las 11:30 una URL pública con front llamando al `/api/health` del back. Así el despliegue no es una sorpresa a las 14:00.
 
-## Esqueleto mínimo del backend
+## Esqueleto del backend
 
-```python
-# backend/main.py
-import os
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-
-app = FastAPI(title="Hackatón 2026")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
-
-@app.get("/api/health")
-def health():
-    return {"status": "ok", "demo_mode": os.getenv("DEMO_MODE") == "true"}
-```
-
-```
-# backend/requirements.txt
-fastapi
-openai
-pandas
-```
-
-Local: `pip install -r requirements.txt uvicorn && uvicorn main:app --reload --port 8000`
+El punto de entrada real es `backend/main.py` y las dependencias están en `backend/requirements.txt` (fastapi, httpx, pydantic, uvicorn). Ver `backend/README.md`.
