@@ -1,0 +1,4882 @@
+{
+ "fuente": "SII, Estadísticas de empresas personas jurídicas, año comercial 2025",
+ "filtro": "RM, vigentes, persona jurídica comercial, 1 a 49 trabajadores, micro a mediana por ventas",
+ "total_pymes": 145219,
+ "total_trabajadores": 919295,
+ "por_tamano": {
+  "Pequeña": 84868,
+  "Micro": 56926,
+  "Mediana": 3425
+ },
+ "por_rubro": [
+  {
+   "rubro": "Comercio",
+   "pymes": 35979,
+   "trabajadores": 209001
+  },
+  {
+   "rubro": "Servicios profesionales",
+   "pymes": 16966,
+   "trabajadores": 90692
+  },
+  {
+   "rubro": "Construcción",
+   "pymes": 12463,
+   "trabajadores": 113197
+  },
+  {
+   "rubro": "Manufactura",
+   "pymes": 11520,
+   "trabajadores": 98601
+  },
+  {
+   "rubro": "Salud",
+   "pymes": 10786,
+   "trabajadores": 35189
+  },
+  {
+   "rubro": "Transporte y logística",
+   "pymes": 10507,
+   "trabajadores": 63885
+  },
+  {
+   "rubro": "Servicios administrativos",
+   "pymes": 8806,
+   "trabajadores": 73195
+  },
+  {
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 6218,
+   "trabajadores": 43493
+  },
+  {
+   "rubro": "Otros servicios",
+   "pymes": 6067,
+   "trabajadores": 28602
+  },
+  {
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 6053,
+   "trabajadores": 52129
+  },
+  {
+   "rubro": "Inmobiliaria",
+   "pymes": 5964,
+   "trabajadores": 21885
+  },
+  {
+   "rubro": "Finanzas y seguros",
+   "pymes": 5550,
+   "trabajadores": 23624
+  },
+  {
+   "rubro": "Agricultura",
+   "pymes": 2937,
+   "trabajadores": 28903
+  },
+  {
+   "rubro": "Educación",
+   "pymes": 2738,
+   "trabajadores": 18852
+  },
+  {
+   "rubro": "Arte y entretenimiento",
+   "pymes": 1431,
+   "trabajadores": 6751
+  },
+  {
+   "rubro": "Agua y reciclaje",
+   "pymes": 608,
+   "trabajadores": 5125
+  },
+  {
+   "rubro": "Energía",
+   "pymes": 328,
+   "trabajadores": 3066
+  },
+  {
+   "rubro": "Minería",
+   "pymes": 298,
+   "trabajadores": 3105
+  }
+ ],
+ "por_comuna": [
+  {
+   "comuna": "Providencia",
+   "pymes": 22741,
+   "trabajadores": 137921
+  },
+  {
+   "comuna": "Las Condes",
+   "pymes": 22618,
+   "trabajadores": 142707
+  },
+  {
+   "comuna": "Santiago",
+   "pymes": 18522,
+   "trabajadores": 111334
+  },
+  {
+   "comuna": "Vitacura",
+   "pymes": 5916,
+   "trabajadores": 36160
+  },
+  {
+   "comuna": "Ñuñoa",
+   "pymes": 5414,
+   "trabajadores": 32753
+  },
+  {
+   "comuna": "Maipú",
+   "pymes": 4803,
+   "trabajadores": 27787
+  },
+  {
+   "comuna": "La Florida",
+   "pymes": 3873,
+   "trabajadores": 20910
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "pymes": 3823,
+   "trabajadores": 18097
+  },
+  {
+   "comuna": "Puente Alto",
+   "pymes": 3790,
+   "trabajadores": 21054
+  },
+  {
+   "comuna": "San Bernardo",
+   "pymes": 3331,
+   "trabajadores": 25587
+  },
+  {
+   "comuna": "Recoleta",
+   "pymes": 2931,
+   "trabajadores": 18847
+  },
+  {
+   "comuna": "Quilicura",
+   "pymes": 2714,
+   "trabajadores": 23556
+  },
+  {
+   "comuna": "Colina",
+   "pymes": 2704,
+   "trabajadores": 16098
+  },
+  {
+   "comuna": "San Miguel",
+   "pymes": 2487,
+   "trabajadores": 16217
+  },
+  {
+   "comuna": "Pudahuel",
+   "pymes": 2200,
+   "trabajadores": 17339
+  },
+  {
+   "comuna": "La Reina",
+   "pymes": 2168,
+   "trabajadores": 11895
+  },
+  {
+   "comuna": "Lampa",
+   "pymes": 2072,
+   "trabajadores": 15701
+  },
+  {
+   "comuna": "Huechuraba",
+   "pymes": 2025,
+   "trabajadores": 17156
+  },
+  {
+   "comuna": "Peñalolén",
+   "pymes": 1997,
+   "trabajadores": 10236
+  },
+  {
+   "comuna": "Quinta Normal",
+   "pymes": 1946,
+   "trabajadores": 14772
+  },
+  {
+   "comuna": "Melipilla",
+   "pymes": 1828,
+   "trabajadores": 13056
+  },
+  {
+   "comuna": "Macul",
+   "pymes": 1686,
+   "trabajadores": 11615
+  },
+  {
+   "comuna": "Estación Central",
+   "pymes": 1673,
+   "trabajadores": 10932
+  },
+  {
+   "comuna": "Buin",
+   "pymes": 1572,
+   "trabajadores": 9697
+  },
+  {
+   "comuna": "La Cisterna",
+   "pymes": 1453,
+   "trabajadores": 10138
+  },
+  {
+   "comuna": "Independencia",
+   "pymes": 1451,
+   "trabajadores": 9867
+  },
+  {
+   "comuna": "Renca",
+   "pymes": 1323,
+   "trabajadores": 11415
+  },
+  {
+   "comuna": "San Joaquín",
+   "pymes": 1189,
+   "trabajadores": 8078
+  },
+  {
+   "comuna": "Talagante",
+   "pymes": 1090,
+   "trabajadores": 5968
+  },
+  {
+   "comuna": "Cerrillos",
+   "pymes": 1079,
+   "trabajadores": 7883
+  },
+  {
+   "comuna": "La Pintana",
+   "pymes": 1076,
+   "trabajadores": 8818
+  },
+  {
+   "comuna": "Conchalí",
+   "pymes": 1038,
+   "trabajadores": 7909
+  },
+  {
+   "comuna": "Paine",
+   "pymes": 1035,
+   "trabajadores": 7816
+  },
+  {
+   "comuna": "Peñaflor",
+   "pymes": 1031,
+   "trabajadores": 6252
+  },
+  {
+   "comuna": "El Bosque",
+   "pymes": 1013,
+   "trabajadores": 5957
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "pymes": 881,
+   "trabajadores": 5688
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "pymes": 812,
+   "trabajadores": 4650
+  },
+  {
+   "comuna": "La Granja",
+   "pymes": 756,
+   "trabajadores": 4767
+  },
+  {
+   "comuna": "Cerro Navia",
+   "pymes": 607,
+   "trabajadores": 3473
+  },
+  {
+   "comuna": "San Ramón",
+   "pymes": 501,
+   "trabajadores": 3055
+  },
+  {
+   "comuna": "Lo Espejo",
+   "pymes": 497,
+   "trabajadores": 3557
+  },
+  {
+   "comuna": "Lo Prado",
+   "pymes": 474,
+   "trabajadores": 2431
+  },
+  {
+   "comuna": "Pirque",
+   "pymes": 467,
+   "trabajadores": 2790
+  },
+  {
+   "comuna": "Calera de Tango",
+   "pymes": 457,
+   "trabajadores": 3138
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "pymes": 452,
+   "trabajadores": 3346
+  },
+  {
+   "comuna": "Curacaví",
+   "pymes": 411,
+   "trabajadores": 2339
+  },
+  {
+   "comuna": "El Monte",
+   "pymes": 339,
+   "trabajadores": 2109
+  },
+  {
+   "comuna": "San José de Maipo",
+   "pymes": 282,
+   "trabajadores": 1614
+  },
+  {
+   "comuna": "Tiltil",
+   "pymes": 274,
+   "trabajadores": 1930
+  },
+  {
+   "comuna": "María Pinto",
+   "pymes": 183,
+   "trabajadores": 1265
+  },
+  {
+   "comuna": "San Pedro",
+   "pymes": 144,
+   "trabajadores": 904
+  },
+  {
+   "comuna": "Alhué",
+   "pymes": 70,
+   "trabajadores": 711
+  }
+ ],
+ "comuna_rubro": [
+  {
+   "comuna": "Alhué",
+   "rubro": "Agricultura",
+   "pymes": 18
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Agua y reciclaje",
+   "pymes": 1
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Comercio",
+   "pymes": 18
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Construcción",
+   "pymes": 1
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Educación",
+   "pymes": 1
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Finanzas y seguros",
+   "pymes": 2
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 7
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Manufactura",
+   "pymes": 8
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Otros servicios",
+   "pymes": 3
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Servicios administrativos",
+   "pymes": 3
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Servicios profesionales",
+   "pymes": 2
+  },
+  {
+   "comuna": "Alhué",
+   "rubro": "Transporte y logística",
+   "pymes": 5
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Agricultura",
+   "pymes": 137
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Agua y reciclaje",
+   "pymes": 7
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 26
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Comercio",
+   "pymes": 407
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Construcción",
+   "pymes": 157
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Educación",
+   "pymes": 35
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Energía",
+   "pymes": 3
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Finanzas y seguros",
+   "pymes": 23
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 84
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Inmobiliaria",
+   "pymes": 45
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Manufactura",
+   "pymes": 137
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Minería",
+   "pymes": 3
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Otros servicios",
+   "pymes": 39
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Salud",
+   "pymes": 78
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Servicios administrativos",
+   "pymes": 99
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Servicios profesionales",
+   "pymes": 88
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 27
+  },
+  {
+   "comuna": "Buin",
+   "rubro": "Transporte y logística",
+   "pymes": 177
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Agricultura",
+   "pymes": 40
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Agua y reciclaje",
+   "pymes": 3
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 3
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Comercio",
+   "pymes": 105
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Construcción",
+   "pymes": 45
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Educación",
+   "pymes": 6
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Finanzas y seguros",
+   "pymes": 7
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 25
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Inmobiliaria",
+   "pymes": 20
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Manufactura",
+   "pymes": 47
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Otros servicios",
+   "pymes": 9
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Salud",
+   "pymes": 18
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Servicios administrativos",
+   "pymes": 26
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Servicios profesionales",
+   "pymes": 24
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 4
+  },
+  {
+   "comuna": "Calera de Tango",
+   "rubro": "Transporte y logística",
+   "pymes": 75
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Agricultura",
+   "pymes": 6
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Agua y reciclaje",
+   "pymes": 7
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 8
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Comercio",
+   "pymes": 364
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Construcción",
+   "pymes": 110
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Educación",
+   "pymes": 8
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Finanzas y seguros",
+   "pymes": 20
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 24
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Inmobiliaria",
+   "pymes": 32
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Manufactura",
+   "pymes": 184
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Otros servicios",
+   "pymes": 15
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Salud",
+   "pymes": 15
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Servicios administrativos",
+   "pymes": 74
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Servicios profesionales",
+   "pymes": 43
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 17
+  },
+  {
+   "comuna": "Cerrillos",
+   "rubro": "Transporte y logística",
+   "pymes": 148
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Agua y reciclaje",
+   "pymes": 5
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 4
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Comercio",
+   "pymes": 203
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Construcción",
+   "pymes": 92
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Educación",
+   "pymes": 1
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Finanzas y seguros",
+   "pymes": 1
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 22
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Inmobiliaria",
+   "pymes": 11
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Manufactura",
+   "pymes": 90
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Otros servicios",
+   "pymes": 9
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Salud",
+   "pymes": 15
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Servicios administrativos",
+   "pymes": 27
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Servicios profesionales",
+   "pymes": 11
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 8
+  },
+  {
+   "comuna": "Cerro Navia",
+   "rubro": "Transporte y logística",
+   "pymes": 105
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Agricultura",
+   "pymes": 85
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Agua y reciclaje",
+   "pymes": 14
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 53
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Comercio",
+   "pymes": 679
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Construcción",
+   "pymes": 220
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Educación",
+   "pymes": 54
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Energía",
+   "pymes": 4
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Finanzas y seguros",
+   "pymes": 76
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 120
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Inmobiliaria",
+   "pymes": 108
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Manufactura",
+   "pymes": 200
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Minería",
+   "pymes": 3
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Otros servicios",
+   "pymes": 117
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Salud",
+   "pymes": 261
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Servicios administrativos",
+   "pymes": 205
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Servicios profesionales",
+   "pymes": 269
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 55
+  },
+  {
+   "comuna": "Colina",
+   "rubro": "Transporte y logística",
+   "pymes": 181
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Agricultura",
+   "pymes": 7
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Agua y reciclaje",
+   "pymes": 6
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 6
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Comercio",
+   "pymes": 333
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Construcción",
+   "pymes": 134
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Educación",
+   "pymes": 6
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Finanzas y seguros",
+   "pymes": 14
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 34
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Inmobiliaria",
+   "pymes": 27
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Manufactura",
+   "pymes": 150
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Minería",
+   "pymes": 3
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Otros servicios",
+   "pymes": 14
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Salud",
+   "pymes": 12
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Servicios administrativos",
+   "pymes": 82
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Servicios profesionales",
+   "pymes": 47
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 20
+  },
+  {
+   "comuna": "Conchalí",
+   "rubro": "Transporte y logística",
+   "pymes": 141
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Agricultura",
+   "pymes": 42
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Agua y reciclaje",
+   "pymes": 2
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 1
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Comercio",
+   "pymes": 87
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Construcción",
+   "pymes": 41
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Educación",
+   "pymes": 7
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Energía",
+   "pymes": 1
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Finanzas y seguros",
+   "pymes": 22
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 24
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Inmobiliaria",
+   "pymes": 30
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Manufactura",
+   "pymes": 38
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Otros servicios",
+   "pymes": 6
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Salud",
+   "pymes": 18
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Servicios administrativos",
+   "pymes": 16
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Servicios profesionales",
+   "pymes": 25
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 8
+  },
+  {
+   "comuna": "Curacaví",
+   "rubro": "Transporte y logística",
+   "pymes": 42
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Agricultura",
+   "pymes": 5
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Agua y reciclaje",
+   "pymes": 5
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 12
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Comercio",
+   "pymes": 315
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Construcción",
+   "pymes": 152
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Educación",
+   "pymes": 12
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Finanzas y seguros",
+   "pymes": 3
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 30
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Inmobiliaria",
+   "pymes": 16
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Manufactura",
+   "pymes": 161
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Otros servicios",
+   "pymes": 23
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Salud",
+   "pymes": 14
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Servicios administrativos",
+   "pymes": 54
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Servicios profesionales",
+   "pymes": 35
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 19
+  },
+  {
+   "comuna": "El Bosque",
+   "rubro": "Transporte y logística",
+   "pymes": 156
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Agricultura",
+   "pymes": 36
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Agua y reciclaje",
+   "pymes": 2
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 2
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Comercio",
+   "pymes": 80
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Construcción",
+   "pymes": 43
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Educación",
+   "pymes": 2
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Finanzas y seguros",
+   "pymes": 5
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 9
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Inmobiliaria",
+   "pymes": 11
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Manufactura",
+   "pymes": 50
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Otros servicios",
+   "pymes": 5
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Salud",
+   "pymes": 5
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Servicios administrativos",
+   "pymes": 16
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Servicios profesionales",
+   "pymes": 21
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 2
+  },
+  {
+   "comuna": "El Monte",
+   "rubro": "Transporte y logística",
+   "pymes": 48
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Agricultura",
+   "pymes": 13
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Agua y reciclaje",
+   "pymes": 5
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 11
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Comercio",
+   "pymes": 678
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Construcción",
+   "pymes": 132
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Educación",
+   "pymes": 21
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Energía",
+   "pymes": 3
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Finanzas y seguros",
+   "pymes": 28
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 101
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Inmobiliaria",
+   "pymes": 34
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Manufactura",
+   "pymes": 190
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Minería",
+   "pymes": 5
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Otros servicios",
+   "pymes": 32
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Salud",
+   "pymes": 47
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Servicios administrativos",
+   "pymes": 86
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Servicios profesionales",
+   "pymes": 73
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 36
+  },
+  {
+   "comuna": "Estación Central",
+   "rubro": "Transporte y logística",
+   "pymes": 178
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Agricultura",
+   "pymes": 49
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Agua y reciclaje",
+   "pymes": 5
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 30
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Comercio",
+   "pymes": 535
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Construcción",
+   "pymes": 178
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Educación",
+   "pymes": 39
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Energía",
+   "pymes": 6
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Finanzas y seguros",
+   "pymes": 96
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 72
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Inmobiliaria",
+   "pymes": 98
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Manufactura",
+   "pymes": 131
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Minería",
+   "pymes": 4
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Otros servicios",
+   "pymes": 80
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Salud",
+   "pymes": 86
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Servicios administrativos",
+   "pymes": 135
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Servicios profesionales",
+   "pymes": 251
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 103
+  },
+  {
+   "comuna": "Huechuraba",
+   "rubro": "Transporte y logística",
+   "pymes": 127
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Agricultura",
+   "pymes": 11
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Agua y reciclaje",
+   "pymes": 13
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 18
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Comercio",
+   "pymes": 610
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Construcción",
+   "pymes": 115
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Educación",
+   "pymes": 18
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Energía",
+   "pymes": 1
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Finanzas y seguros",
+   "pymes": 11
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 97
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Inmobiliaria",
+   "pymes": 33
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Manufactura",
+   "pymes": 224
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Otros servicios",
+   "pymes": 32
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Salud",
+   "pymes": 32
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Servicios administrativos",
+   "pymes": 62
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Servicios profesionales",
+   "pymes": 61
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 18
+  },
+  {
+   "comuna": "Independencia",
+   "rubro": "Transporte y logística",
+   "pymes": 95
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Agricultura",
+   "pymes": 65
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Agua y reciclaje",
+   "pymes": 4
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 6
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Comercio",
+   "pymes": 101
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Construcción",
+   "pymes": 45
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Educación",
+   "pymes": 2
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Finanzas y seguros",
+   "pymes": 7
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 24
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Inmobiliaria",
+   "pymes": 10
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Manufactura",
+   "pymes": 38
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Otros servicios",
+   "pymes": 9
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Salud",
+   "pymes": 11
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Servicios administrativos",
+   "pymes": 25
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Servicios profesionales",
+   "pymes": 26
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 10
+  },
+  {
+   "comuna": "Isla de Maipo",
+   "rubro": "Transporte y logística",
+   "pymes": 68
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Agricultura",
+   "pymes": 5
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Agua y reciclaje",
+   "pymes": 13
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 14
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Comercio",
+   "pymes": 465
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Construcción",
+   "pymes": 149
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Educación",
+   "pymes": 23
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Energía",
+   "pymes": 7
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Finanzas y seguros",
+   "pymes": 17
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 62
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Inmobiliaria",
+   "pymes": 34
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Manufactura",
+   "pymes": 240
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Otros servicios",
+   "pymes": 33
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Salud",
+   "pymes": 56
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Servicios administrativos",
+   "pymes": 63
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Servicios profesionales",
+   "pymes": 95
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 41
+  },
+  {
+   "comuna": "La Cisterna",
+   "rubro": "Transporte y logística",
+   "pymes": 135
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Agricultura",
+   "pymes": 21
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Agua y reciclaje",
+   "pymes": 16
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 46
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Comercio",
+   "pymes": 944
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Construcción",
+   "pymes": 541
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Educación",
+   "pymes": 76
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Energía",
+   "pymes": 14
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Finanzas y seguros",
+   "pymes": 114
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 187
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Inmobiliaria",
+   "pymes": 142
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Manufactura",
+   "pymes": 338
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Minería",
+   "pymes": 4
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Otros servicios",
+   "pymes": 155
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Salud",
+   "pymes": 271
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Servicios administrativos",
+   "pymes": 249
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Servicios profesionales",
+   "pymes": 348
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 100
+  },
+  {
+   "comuna": "La Florida",
+   "rubro": "Transporte y logística",
+   "pymes": 307
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Agricultura",
+   "pymes": 7
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Agua y reciclaje",
+   "pymes": 3
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 12
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Comercio",
+   "pymes": 258
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Construcción",
+   "pymes": 119
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Educación",
+   "pymes": 2
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Finanzas y seguros",
+   "pymes": 1
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 21
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Inmobiliaria",
+   "pymes": 11
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Manufactura",
+   "pymes": 145
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Otros servicios",
+   "pymes": 11
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Salud",
+   "pymes": 11
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Servicios administrativos",
+   "pymes": 37
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Servicios profesionales",
+   "pymes": 32
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 3
+  },
+  {
+   "comuna": "La Granja",
+   "rubro": "Transporte y logística",
+   "pymes": 81
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Agricultura",
+   "pymes": 11
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Agua y reciclaje",
+   "pymes": 20
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 4
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Comercio",
+   "pymes": 257
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Construcción",
+   "pymes": 181
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Educación",
+   "pymes": 3
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Energía",
+   "pymes": 1
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Finanzas y seguros",
+   "pymes": 5
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 17
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Inmobiliaria",
+   "pymes": 22
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Manufactura",
+   "pymes": 305
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Otros servicios",
+   "pymes": 8
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Salud",
+   "pymes": 12
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Servicios administrativos",
+   "pymes": 44
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Servicios profesionales",
+   "pymes": 19
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 13
+  },
+  {
+   "comuna": "La Pintana",
+   "rubro": "Transporte y logística",
+   "pymes": 152
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Agricultura",
+   "pymes": 20
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Agua y reciclaje",
+   "pymes": 4
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 35
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Comercio",
+   "pymes": 369
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Construcción",
+   "pymes": 122
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Educación",
+   "pymes": 61
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Finanzas y seguros",
+   "pymes": 143
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 104
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Inmobiliaria",
+   "pymes": 142
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Manufactura",
+   "pymes": 115
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Otros servicios",
+   "pymes": 118
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Salud",
+   "pymes": 373
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Servicios administrativos",
+   "pymes": 118
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Servicios profesionales",
+   "pymes": 289
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 79
+  },
+  {
+   "comuna": "La Reina",
+   "rubro": "Transporte y logística",
+   "pymes": 72
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Agricultura",
+   "pymes": 49
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Agua y reciclaje",
+   "pymes": 36
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 17
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Comercio",
+   "pymes": 606
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Construcción",
+   "pymes": 227
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Educación",
+   "pymes": 28
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Energía",
+   "pymes": 3
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Finanzas y seguros",
+   "pymes": 24
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 63
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Inmobiliaria",
+   "pymes": 55
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Manufactura",
+   "pymes": 333
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Minería",
+   "pymes": 12
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Otros servicios",
+   "pymes": 29
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Salud",
+   "pymes": 34
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Servicios administrativos",
+   "pymes": 142
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Servicios profesionales",
+   "pymes": 106
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 33
+  },
+  {
+   "comuna": "Lampa",
+   "rubro": "Transporte y logística",
+   "pymes": 275
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Agricultura",
+   "pymes": 423
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Agua y reciclaje",
+   "pymes": 56
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 231
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Comercio",
+   "pymes": 3515
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Construcción",
+   "pymes": 1358
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Educación",
+   "pymes": 521
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Energía",
+   "pymes": 106
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Finanzas y seguros",
+   "pymes": 1723
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 524
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Inmobiliaria",
+   "pymes": 1397
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Manufactura",
+   "pymes": 538
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Minería",
+   "pymes": 88
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Otros servicios",
+   "pymes": 1413
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Salud",
+   "pymes": 2608
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Servicios administrativos",
+   "pymes": 1457
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Servicios profesionales",
+   "pymes": 4393
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 1569
+  },
+  {
+   "comuna": "Las Condes",
+   "rubro": "Transporte y logística",
+   "pymes": 698
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Agricultura",
+   "pymes": 105
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Agua y reciclaje",
+   "pymes": 4
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 43
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Comercio",
+   "pymes": 594
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Construcción",
+   "pymes": 155
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Educación",
+   "pymes": 78
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Energía",
+   "pymes": 3
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Finanzas y seguros",
+   "pymes": 578
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 109
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Inmobiliaria",
+   "pymes": 376
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Manufactura",
+   "pymes": 80
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Minería",
+   "pymes": 7
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Otros servicios",
+   "pymes": 195
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Salud",
+   "pymes": 490
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Servicios administrativos",
+   "pymes": 184
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Servicios profesionales",
+   "pymes": 632
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 99
+  },
+  {
+   "comuna": "Lo Barnechea",
+   "rubro": "Transporte y logística",
+   "pymes": 91
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Agricultura",
+   "pymes": 1
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Agua y reciclaje",
+   "pymes": 3
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Comercio",
+   "pymes": 181
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Construcción",
+   "pymes": 63
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Educación",
+   "pymes": 1
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Finanzas y seguros",
+   "pymes": 1
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 11
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Inmobiliaria",
+   "pymes": 5
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Manufactura",
+   "pymes": 94
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Otros servicios",
+   "pymes": 2
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Salud",
+   "pymes": 4
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Servicios administrativos",
+   "pymes": 19
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Servicios profesionales",
+   "pymes": 18
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 9
+  },
+  {
+   "comuna": "Lo Espejo",
+   "rubro": "Transporte y logística",
+   "pymes": 82
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Agricultura",
+   "pymes": 1
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Agua y reciclaje",
+   "pymes": 1
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 3
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Comercio",
+   "pymes": 136
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Construcción",
+   "pymes": 67
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Educación",
+   "pymes": 5
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 28
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Inmobiliaria",
+   "pymes": 13
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Manufactura",
+   "pymes": 60
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Otros servicios",
+   "pymes": 9
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Salud",
+   "pymes": 15
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Servicios administrativos",
+   "pymes": 35
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Servicios profesionales",
+   "pymes": 30
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 7
+  },
+  {
+   "comuna": "Lo Prado",
+   "rubro": "Transporte y logística",
+   "pymes": 64
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Agricultura",
+   "pymes": 8
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Agua y reciclaje",
+   "pymes": 8
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 19
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Comercio",
+   "pymes": 530
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Construcción",
+   "pymes": 149
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Educación",
+   "pymes": 30
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Energía",
+   "pymes": 4
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Finanzas y seguros",
+   "pymes": 36
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 74
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Inmobiliaria",
+   "pymes": 32
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Manufactura",
+   "pymes": 187
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Otros servicios",
+   "pymes": 52
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Salud",
+   "pymes": 82
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Servicios administrativos",
+   "pymes": 119
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Servicios profesionales",
+   "pymes": 185
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 60
+  },
+  {
+   "comuna": "Macul",
+   "rubro": "Transporte y logística",
+   "pymes": 109
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Agricultura",
+   "pymes": 43
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Agua y reciclaje",
+   "pymes": 34
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 47
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Comercio",
+   "pymes": 1335
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Construcción",
+   "pymes": 571
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Educación",
+   "pymes": 79
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Energía",
+   "pymes": 14
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Finanzas y seguros",
+   "pymes": 35
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 203
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Inmobiliaria",
+   "pymes": 101
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Manufactura",
+   "pymes": 475
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Minería",
+   "pymes": 8
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Otros servicios",
+   "pymes": 124
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Salud",
+   "pymes": 251
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Servicios administrativos",
+   "pymes": 286
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Servicios profesionales",
+   "pymes": 321
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 124
+  },
+  {
+   "comuna": "Maipú",
+   "rubro": "Transporte y logística",
+   "pymes": 752
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Agricultura",
+   "pymes": 40
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Agua y reciclaje",
+   "pymes": 1
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 1
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Comercio",
+   "pymes": 29
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Construcción",
+   "pymes": 20
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Educación",
+   "pymes": 3
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Finanzas y seguros",
+   "pymes": 15
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 1
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Inmobiliaria",
+   "pymes": 18
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Manufactura",
+   "pymes": 10
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Otros servicios",
+   "pymes": 1
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Salud",
+   "pymes": 1
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Servicios administrativos",
+   "pymes": 9
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Servicios profesionales",
+   "pymes": 13
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 1
+  },
+  {
+   "comuna": "María Pinto",
+   "rubro": "Transporte y logística",
+   "pymes": 20
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Agricultura",
+   "pymes": 335
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Agua y reciclaje",
+   "pymes": 11
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 6
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Comercio",
+   "pymes": 452
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Construcción",
+   "pymes": 172
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Educación",
+   "pymes": 21
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Energía",
+   "pymes": 4
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Finanzas y seguros",
+   "pymes": 16
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 82
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Inmobiliaria",
+   "pymes": 55
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Manufactura",
+   "pymes": 147
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Minería",
+   "pymes": 12
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Otros servicios",
+   "pymes": 32
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Salud",
+   "pymes": 71
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Servicios administrativos",
+   "pymes": 90
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Servicios profesionales",
+   "pymes": 61
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 27
+  },
+  {
+   "comuna": "Melipilla",
+   "rubro": "Transporte y logística",
+   "pymes": 234
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Agricultura",
+   "pymes": 22
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Agua y reciclaje",
+   "pymes": 11
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 5
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Comercio",
+   "pymes": 218
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Construcción",
+   "pymes": 89
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Educación",
+   "pymes": 14
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Finanzas y seguros",
+   "pymes": 4
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 32
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Inmobiliaria",
+   "pymes": 16
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Manufactura",
+   "pymes": 106
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Otros servicios",
+   "pymes": 13
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Salud",
+   "pymes": 25
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Servicios administrativos",
+   "pymes": 43
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Servicios profesionales",
+   "pymes": 50
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 11
+  },
+  {
+   "comuna": "Padre Hurtado",
+   "rubro": "Transporte y logística",
+   "pymes": 150
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Agricultura",
+   "pymes": 173
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Agua y reciclaje",
+   "pymes": 6
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 10
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Comercio",
+   "pymes": 241
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Construcción",
+   "pymes": 103
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Educación",
+   "pymes": 5
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Finanzas y seguros",
+   "pymes": 18
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 33
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Inmobiliaria",
+   "pymes": 49
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Manufactura",
+   "pymes": 140
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Otros servicios",
+   "pymes": 14
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Salud",
+   "pymes": 22
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Servicios administrativos",
+   "pymes": 78
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Servicios profesionales",
+   "pymes": 35
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 10
+  },
+  {
+   "comuna": "Paine",
+   "rubro": "Transporte y logística",
+   "pymes": 94
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Agricultura",
+   "pymes": 5
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Agua y reciclaje",
+   "pymes": 4
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 5
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Comercio",
+   "pymes": 377
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Construcción",
+   "pymes": 81
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Educación",
+   "pymes": 6
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Energía",
+   "pymes": 3
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Finanzas y seguros",
+   "pymes": 8
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 23
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Inmobiliaria",
+   "pymes": 14
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Manufactura",
+   "pymes": 131
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Otros servicios",
+   "pymes": 16
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Salud",
+   "pymes": 11
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Servicios administrativos",
+   "pymes": 44
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Servicios profesionales",
+   "pymes": 34
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 12
+  },
+  {
+   "comuna": "Pedro Aguirre Cerda",
+   "rubro": "Transporte y logística",
+   "pymes": 107
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Agricultura",
+   "pymes": 26
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Agua y reciclaje",
+   "pymes": 8
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 9
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Comercio",
+   "pymes": 272
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Construcción",
+   "pymes": 108
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Educación",
+   "pymes": 12
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Energía",
+   "pymes": 1
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Finanzas y seguros",
+   "pymes": 11
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 51
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Inmobiliaria",
+   "pymes": 31
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Manufactura",
+   "pymes": 135
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Otros servicios",
+   "pymes": 22
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Salud",
+   "pymes": 48
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Servicios administrativos",
+   "pymes": 67
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Servicios profesionales",
+   "pymes": 48
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 24
+  },
+  {
+   "comuna": "Peñaflor",
+   "rubro": "Transporte y logística",
+   "pymes": 156
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Agricultura",
+   "pymes": 28
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Agua y reciclaje",
+   "pymes": 11
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 27
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Comercio",
+   "pymes": 490
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Construcción",
+   "pymes": 234
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Educación",
+   "pymes": 45
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Energía",
+   "pymes": 4
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Finanzas y seguros",
+   "pymes": 34
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 111
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Inmobiliaria",
+   "pymes": 61
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Manufactura",
+   "pymes": 138
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Otros servicios",
+   "pymes": 104
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Salud",
+   "pymes": 198
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Servicios administrativos",
+   "pymes": 130
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Servicios profesionales",
+   "pymes": 191
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 62
+  },
+  {
+   "comuna": "Peñalolén",
+   "rubro": "Transporte y logística",
+   "pymes": 127
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Agricultura",
+   "pymes": 53
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Agua y reciclaje",
+   "pymes": 2
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 5
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Comercio",
+   "pymes": 86
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Construcción",
+   "pymes": 53
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Educación",
+   "pymes": 5
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Energía",
+   "pymes": 1
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Finanzas y seguros",
+   "pymes": 26
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 34
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Inmobiliaria",
+   "pymes": 21
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Manufactura",
+   "pymes": 27
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Otros servicios",
+   "pymes": 10
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Salud",
+   "pymes": 23
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Servicios administrativos",
+   "pymes": 28
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Servicios profesionales",
+   "pymes": 44
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 8
+  },
+  {
+   "comuna": "Pirque",
+   "rubro": "Transporte y logística",
+   "pymes": 40
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Agricultura",
+   "pymes": 292
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Agua y reciclaje",
+   "pymes": 40
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 234
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Comercio",
+   "pymes": 4100
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Construcción",
+   "pymes": 1902
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Educación",
+   "pymes": 561
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Energía",
+   "pymes": 37
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Finanzas y seguros",
+   "pymes": 869
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 922
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Inmobiliaria",
+   "pymes": 864
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Manufactura",
+   "pymes": 736
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Minería",
+   "pymes": 36
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Otros servicios",
+   "pymes": 1296
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Salud",
+   "pymes": 2614
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Servicios administrativos",
+   "pymes": 1516
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Servicios profesionales",
+   "pymes": 3908
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 1778
+  },
+  {
+   "comuna": "Providencia",
+   "rubro": "Transporte y logística",
+   "pymes": 1036
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Agricultura",
+   "pymes": 26
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Agua y reciclaje",
+   "pymes": 24
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 9
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Comercio",
+   "pymes": 645
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Construcción",
+   "pymes": 243
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Educación",
+   "pymes": 34
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Energía",
+   "pymes": 6
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Finanzas y seguros",
+   "pymes": 32
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 80
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Inmobiliaria",
+   "pymes": 48
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Manufactura",
+   "pymes": 221
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Minería",
+   "pymes": 6
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Otros servicios",
+   "pymes": 42
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Salud",
+   "pymes": 59
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Servicios administrativos",
+   "pymes": 153
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Servicios profesionales",
+   "pymes": 137
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 42
+  },
+  {
+   "comuna": "Pudahuel",
+   "rubro": "Transporte y logística",
+   "pymes": 393
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Agricultura",
+   "pymes": 17
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Agua y reciclaje",
+   "pymes": 17
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 28
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Comercio",
+   "pymes": 924
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Construcción",
+   "pymes": 718
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Educación",
+   "pymes": 61
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Energía",
+   "pymes": 5
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Finanzas y seguros",
+   "pymes": 32
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 152
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Inmobiliaria",
+   "pymes": 63
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Manufactura",
+   "pymes": 418
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Minería",
+   "pymes": 8
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Otros servicios",
+   "pymes": 124
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Salud",
+   "pymes": 182
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Servicios administrativos",
+   "pymes": 227
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Servicios profesionales",
+   "pymes": 276
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 84
+  },
+  {
+   "comuna": "Puente Alto",
+   "rubro": "Transporte y logística",
+   "pymes": 454
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Agricultura",
+   "pymes": 27
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Agua y reciclaje",
+   "pymes": 23
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 24
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Comercio",
+   "pymes": 888
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Construcción",
+   "pymes": 236
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Educación",
+   "pymes": 30
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Energía",
+   "pymes": 7
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Finanzas y seguros",
+   "pymes": 35
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 85
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Inmobiliaria",
+   "pymes": 74
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Manufactura",
+   "pymes": 423
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Minería",
+   "pymes": 4
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Otros servicios",
+   "pymes": 51
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Salud",
+   "pymes": 46
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Servicios administrativos",
+   "pymes": 187
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Servicios profesionales",
+   "pymes": 123
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 62
+  },
+  {
+   "comuna": "Quilicura",
+   "rubro": "Transporte y logística",
+   "pymes": 389
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Agricultura",
+   "pymes": 12
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Agua y reciclaje",
+   "pymes": 11
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 9
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Comercio",
+   "pymes": 647
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Construcción",
+   "pymes": 174
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Educación",
+   "pymes": 11
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Energía",
+   "pymes": 1
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Finanzas y seguros",
+   "pymes": 19
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 74
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Inmobiliaria",
+   "pymes": 40
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Manufactura",
+   "pymes": 459
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Otros servicios",
+   "pymes": 28
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Salud",
+   "pymes": 23
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Servicios administrativos",
+   "pymes": 109
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Servicios profesionales",
+   "pymes": 106
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 21
+  },
+  {
+   "comuna": "Quinta Normal",
+   "rubro": "Transporte y logística",
+   "pymes": 201
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Agricultura",
+   "pymes": 30
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Agua y reciclaje",
+   "pymes": 5
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 24
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Comercio",
+   "pymes": 1140
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Construcción",
+   "pymes": 190
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Educación",
+   "pymes": 18
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Finanzas y seguros",
+   "pymes": 148
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 174
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Inmobiliaria",
+   "pymes": 185
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Manufactura",
+   "pymes": 412
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Otros servicios",
+   "pymes": 57
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Salud",
+   "pymes": 59
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Servicios administrativos",
+   "pymes": 118
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Servicios profesionales",
+   "pymes": 157
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 44
+  },
+  {
+   "comuna": "Recoleta",
+   "rubro": "Transporte y logística",
+   "pymes": 167
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Agricultura",
+   "pymes": 11
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Agua y reciclaje",
+   "pymes": 15
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 9
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Comercio",
+   "pymes": 444
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Construcción",
+   "pymes": 141
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Educación",
+   "pymes": 6
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Finanzas y seguros",
+   "pymes": 11
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 41
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Inmobiliaria",
+   "pymes": 20
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Manufactura",
+   "pymes": 198
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Otros servicios",
+   "pymes": 15
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Salud",
+   "pymes": 27
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Servicios administrativos",
+   "pymes": 90
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Servicios profesionales",
+   "pymes": 54
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 24
+  },
+  {
+   "comuna": "Renca",
+   "rubro": "Transporte y logística",
+   "pymes": 214
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Agricultura",
+   "pymes": 86
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Agua y reciclaje",
+   "pymes": 26
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 20
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Comercio",
+   "pymes": 828
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Construcción",
+   "pymes": 411
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Educación",
+   "pymes": 39
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Energía",
+   "pymes": 3
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Finanzas y seguros",
+   "pymes": 37
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 114
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Inmobiliaria",
+   "pymes": 101
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Manufactura",
+   "pymes": 577
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Minería",
+   "pymes": 10
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Otros servicios",
+   "pymes": 74
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Salud",
+   "pymes": 93
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Servicios administrativos",
+   "pymes": 180
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Servicios profesionales",
+   "pymes": 139
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 56
+  },
+  {
+   "comuna": "San Bernardo",
+   "rubro": "Transporte y logística",
+   "pymes": 537
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Agricultura",
+   "pymes": 9
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Agua y reciclaje",
+   "pymes": 11
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 7
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Comercio",
+   "pymes": 359
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Construcción",
+   "pymes": 122
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Educación",
+   "pymes": 9
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Energía",
+   "pymes": 4
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Finanzas y seguros",
+   "pymes": 56
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 33
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Inmobiliaria",
+   "pymes": 44
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Manufactura",
+   "pymes": 236
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Minería",
+   "pymes": 1
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Otros servicios",
+   "pymes": 23
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Salud",
+   "pymes": 22
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Servicios administrativos",
+   "pymes": 55
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Servicios profesionales",
+   "pymes": 74
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 25
+  },
+  {
+   "comuna": "San Joaquín",
+   "rubro": "Transporte y logística",
+   "pymes": 99
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Agricultura",
+   "pymes": 7
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Agua y reciclaje",
+   "pymes": 3
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 6
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Comercio",
+   "pymes": 60
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Construcción",
+   "pymes": 17
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Educación",
+   "pymes": 3
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Finanzas y seguros",
+   "pymes": 2
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 89
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Inmobiliaria",
+   "pymes": 19
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Manufactura",
+   "pymes": 11
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Minería",
+   "pymes": 3
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Otros servicios",
+   "pymes": 5
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Salud",
+   "pymes": 3
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Servicios administrativos",
+   "pymes": 13
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Servicios profesionales",
+   "pymes": 20
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 5
+  },
+  {
+   "comuna": "San José de Maipo",
+   "rubro": "Transporte y logística",
+   "pymes": 16
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Agricultura",
+   "pymes": 17
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Agua y reciclaje",
+   "pymes": 15
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 29
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Comercio",
+   "pymes": 670
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Construcción",
+   "pymes": 214
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Educación",
+   "pymes": 61
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Energía",
+   "pymes": 7
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Finanzas y seguros",
+   "pymes": 39
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 142
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Inmobiliaria",
+   "pymes": 75
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Manufactura",
+   "pymes": 327
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Otros servicios",
+   "pymes": 90
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Salud",
+   "pymes": 215
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Servicios administrativos",
+   "pymes": 124
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Servicios profesionales",
+   "pymes": 212
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 76
+  },
+  {
+   "comuna": "San Miguel",
+   "rubro": "Transporte y logística",
+   "pymes": 172
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Agricultura",
+   "pymes": 39
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Comercio",
+   "pymes": 44
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Construcción",
+   "pymes": 21
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 6
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Manufactura",
+   "pymes": 5
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Salud",
+   "pymes": 1
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Servicios administrativos",
+   "pymes": 4
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Servicios profesionales",
+   "pymes": 1
+  },
+  {
+   "comuna": "San Pedro",
+   "rubro": "Transporte y logística",
+   "pymes": 23
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Agricultura",
+   "pymes": 1
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Agua y reciclaje",
+   "pymes": 4
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 3
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Comercio",
+   "pymes": 160
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Construcción",
+   "pymes": 75
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Educación",
+   "pymes": 1
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Energía",
+   "pymes": 2
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Finanzas y seguros",
+   "pymes": 4
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 12
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Inmobiliaria",
+   "pymes": 6
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Manufactura",
+   "pymes": 119
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Otros servicios",
+   "pymes": 6
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Salud",
+   "pymes": 9
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Servicios administrativos",
+   "pymes": 25
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Servicios profesionales",
+   "pymes": 19
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 6
+  },
+  {
+   "comuna": "San Ramón",
+   "rubro": "Transporte y logística",
+   "pymes": 49
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Agricultura",
+   "pymes": 186
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Agua y reciclaje",
+   "pymes": 42
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 152
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Comercio",
+   "pymes": 6383
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Construcción",
+   "pymes": 1361
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Educación",
+   "pymes": 351
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Energía",
+   "pymes": 20
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Finanzas y seguros",
+   "pymes": 483
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 1066
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Inmobiliaria",
+   "pymes": 675
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Manufactura",
+   "pymes": 1381
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Minería",
+   "pymes": 23
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Otros servicios",
+   "pymes": 790
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Salud",
+   "pymes": 731
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Servicios administrativos",
+   "pymes": 1123
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Servicios profesionales",
+   "pymes": 1967
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 827
+  },
+  {
+   "comuna": "Santiago",
+   "rubro": "Transporte y logística",
+   "pymes": 961
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Agricultura",
+   "pymes": 61
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Agua y reciclaje",
+   "pymes": 12
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 14
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Comercio",
+   "pymes": 287
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Construcción",
+   "pymes": 78
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Educación",
+   "pymes": 24
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Finanzas y seguros",
+   "pymes": 15
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 55
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Inmobiliaria",
+   "pymes": 45
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Manufactura",
+   "pymes": 99
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Minería",
+   "pymes": 3
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Otros servicios",
+   "pymes": 21
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Salud",
+   "pymes": 91
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Servicios administrativos",
+   "pymes": 56
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Servicios profesionales",
+   "pymes": 55
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 25
+  },
+  {
+   "comuna": "Talagante",
+   "rubro": "Transporte y logística",
+   "pymes": 149
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Agricultura",
+   "pymes": 20
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Agua y reciclaje",
+   "pymes": 7
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 1
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Comercio",
+   "pymes": 71
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Construcción",
+   "pymes": 18
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Educación",
+   "pymes": 3
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Finanzas y seguros",
+   "pymes": 3
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 16
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Inmobiliaria",
+   "pymes": 5
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Manufactura",
+   "pymes": 29
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Minería",
+   "pymes": 2
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Otros servicios",
+   "pymes": 3
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Salud",
+   "pymes": 6
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Servicios administrativos",
+   "pymes": 20
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Servicios profesionales",
+   "pymes": 8
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 4
+  },
+  {
+   "comuna": "Tiltil",
+   "rubro": "Transporte y logística",
+   "pymes": 58
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Agricultura",
+   "pymes": 161
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Agua y reciclaje",
+   "pymes": 11
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 61
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Comercio",
+   "pymes": 1205
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Construcción",
+   "pymes": 209
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Educación",
+   "pymes": 101
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Energía",
+   "pymes": 26
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Finanzas y seguros",
+   "pymes": 502
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 224
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Inmobiliaria",
+   "pymes": 467
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Manufactura",
+   "pymes": 179
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Minería",
+   "pymes": 9
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Otros servicios",
+   "pymes": 394
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Salud",
+   "pymes": 731
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Servicios administrativos",
+   "pymes": 303
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Servicios profesionales",
+   "pymes": 1005
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 226
+  },
+  {
+   "comuna": "Vitacura",
+   "rubro": "Transporte y logística",
+   "pymes": 102
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Agricultura",
+   "pymes": 45
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Agua y reciclaje",
+   "pymes": 11
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Arte y entretenimiento",
+   "pymes": 82
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Comercio",
+   "pymes": 1254
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Construcción",
+   "pymes": 306
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Educación",
+   "pymes": 195
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Energía",
+   "pymes": 7
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Finanzas y seguros",
+   "pymes": 139
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Gastronomía y alojamiento",
+   "pymes": 325
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Inmobiliaria",
+   "pymes": 163
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Manufactura",
+   "pymes": 298
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Minería",
+   "pymes": 14
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Otros servicios",
+   "pymes": 294
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Salud",
+   "pymes": 656
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Servicios administrativos",
+   "pymes": 351
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Servicios profesionales",
+   "pymes": 785
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Tecnología y comunicaciones",
+   "pymes": 294
+  },
+  {
+   "comuna": "Ñuñoa",
+   "rubro": "Transporte y logística",
+   "pymes": 195
+  }
+ ]
+}
