@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Hackatón 2026: extras para el stack completo ---
+# Entorno y secretos (mantener solo el ejemplo)
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.next/
+
+# Modelos y datos pesados
+*.pt
+*.ckpt
+data/raw/
+
+# Sistema / editores
+.DS_Store
+.vscode/
+.idea/
