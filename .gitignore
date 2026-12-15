@@ -246,3 +246,6 @@ data/raw/
 # El patrón lib/ de Python no aplica al frontend
 !frontend/src/lib/
 *.tsbuildinfo
+
+# Vercel
+.vercel/

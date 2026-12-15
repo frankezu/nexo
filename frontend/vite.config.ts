@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
   // En local, /api va al backend FastAPI (uvicorn en el puerto 8000).
   server: { proxy: { "/api": "http://localhost:8000" } },
 });
