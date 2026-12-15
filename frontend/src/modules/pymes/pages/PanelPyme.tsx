@@ -8,11 +8,14 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { perfilesGuardados } from "@/modules/matching";
 import { formatoDias, formatoPago, postulaciones, SelloLegal, vacantesPublicadas } from "@/modules/vacantes";
+import { eleccion, postulantesRecibidos } from "@/modules/postulantes";
 
 export function PanelPyme() {
   const vacantes = vacantesPublicadas();
   const postulantes = postulaciones();
-  const contadores = [vacantes.length, perfilesGuardados().length, postulantes.length];
+  // Postulaciones = las de jóvenes en este equipo + los postulantes de la demo que llegaron a cada vacante.
+  const recibidas = (id: string) => postulantes.filter((p) => p.vacanteId === id).length + postulantesRecibidos(id);
+  const contadores = [vacantes.length, perfilesGuardados().length, vacantes.reduce((s, v) => s + recibidas(v.id), 0) || postulantes.length];
   return (
     <>
       <PageHeader
@@ -93,10 +96,11 @@ export function PanelPyme() {
                 <li key={v.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div className="space-y-1">
                     <p className="font-bold">{v.titulo}</p>
-                    <p className="text-sm text-muted-foreground">{formatoDias(v.dias)} · {v.horario} · {formatoPago(v)} · {postulantes.filter((p) => p.vacanteId === v.id).length} postulaciones</p>
+                    <p className="text-sm text-muted-foreground">{formatoDias(v.dias)} · {v.horario} · {formatoPago(v)} · {recibidas(v.id)} postulaciones</p>
                     <SelloLegal />
+                    {eleccion(v.id) && <p className="text-sm font-bold text-pyme">Elegiste a {eleccion(v.id)!.nombre}</p>}
                   </div>
-                  <Button variant="outline" size="sm" asChild><Link to={`/pyme/vacantes/${v.id}/candidatos`}>Ver candidatos <ArrowRight /></Link></Button>
+                  <Button variant="outline" size="sm" asChild><Link to={`/pyme/vacantes/${v.id}/candidatos`}>Ver postulantes <ArrowRight /></Link></Button>
                 </li>
               ))}
             </ul>

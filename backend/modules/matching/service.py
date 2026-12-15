@@ -73,16 +73,31 @@ PESO_COMUNA_JOVEN = 20
 PESO_FUERTES = 10
 
 
+# Palabras que no dicen qué habilidad es («Manejo de caja», «Trabajo en equipo»): no cuentan para el match.
+GENERICAS = {"MANEJ", "TRABA", "BAJO", "BASIC", "NIVEL", "CONOC", "HABIL", "CAPAC", "BUENA", "BUENO", "BUEN"}
+# Raíces que significan lo mismo para una pyme.
+SINONIMOS = {"SERVI": "ATENC", "ORGAN": "ORDEN", "PROLI": "ORDEN", "VENDE": "VENTA", "INSTA": "REDES", "TIKTO": "REDES"}
+
+
 def _raices(texto: str) -> set[str]:
     """Raíces de 5 letras de las palabras largas: «Atención de clientes» -> {ATENC, CLIEN}."""
     palabras = "".join(c if c.isalpha() else " " for c in normalizar(texto)).split()
-    return {p[:5] for p in palabras if len(p) >= 4}
+    raices = {SINONIMOS.get(p[:5], p[:5]) for p in palabras if len(p) >= 4}
+    return (raices - GENERICAS) or raices
 
 
-def _mejor_habilidad(competencia: str, habilidades: list[dict]) -> dict | None:
+def _calza(competencia: set[str], habilidad: set[str]) -> int:
+    """Raíces en común, o 0 si no alcanza: con 2 o más raíces por lado deben coincidir al menos 2
+    («Comunicación escrita» no calza con «Comunicación oral», pero «Atención» sí con «Atención al cliente»)."""
+    comunes = len(competencia & habilidad)
+    return comunes if comunes >= min(2, len(competencia), len(habilidad)) and comunes else 0
+
+
+def mejor_habilidad(competencia: str, habilidades: list[dict]) -> dict | None:
+    """La habilidad del perfil que mejor responde a una competencia pedida (más raíces en común, luego más nivel)."""
     raices = _raices(competencia)
-    candidatas = [h for h in habilidades if raices & _raices(h["nombre"])]
-    return max(candidatas, key=lambda h: h.get("nivel", 0), default=None)
+    candidatas = [(n, h) for h in habilidades if (n := _calza(raices, _raices(h["nombre"])))]
+    return max(candidatas, key=lambda x: (x[0], x[1].get("nivel", 0)), default=(0, None))[1]
 
 
 def candidatos(competencias: list[str], perfiles: list[dict], comuna: str | None = None) -> list[dict]:
@@ -94,7 +109,7 @@ def candidatos(competencias: list[str], perfiles: list[dict], comuna: str | None
         habilidades = p.get("habilidades", [])
         cumple, faltan, suma = [], [], 0.0
         for c in competencias:
-            h = _mejor_habilidad(c, habilidades)
+            h = mejor_habilidad(c, habilidades)
             if h:
                 suma += h.get("nivel", 0) / 5
                 cumple.append(f"{h['nombre']} ({h.get('nivel', 0)}/5)")
