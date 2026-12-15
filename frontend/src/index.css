@@ -49,12 +49,12 @@
   --ring: var(--ink);
 
   /* Color del rol: header, barra superior, texto destacado y "soft" */
-  --rol: var(--espresso);
+  --rol: var(--pyme);
   --rol-soft: var(--leche);
   --rol-strong: var(--pyme);
   --rol-foreground: var(--surface);
-  /* Footer: también toma el tono del rol (maroon neutro, noir joven, cherry pyme). */
-  --pie: var(--espresso);
+  /* Footer: también toma el tono del rol. En la portada usa el mismo rojo de la pyme y del logo, para que calce con el resto. */
+  --pie: var(--pyme);
 }
 
 /* Joven: noir (texto blanco encima). */
