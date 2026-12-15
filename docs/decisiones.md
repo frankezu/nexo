@@ -29,5 +29,5 @@ Anota cada decisión importante en una línea: qué se decidió, por qué y qui�
 **Diseño (15-dic, 12:55):**
 - Estilo E "Bloques rectos": esquinas rectas, borde 2px ink, sombra dura. Paleta café (13:05, adaptada de la foto de Franco): terracota #A13A1E (pyme), porcelana #88B8CE (joven), miel #F1C166 (logros), espresso #542916 (marca), eau trouble #B79858 (detalles), fondo nuage de lait #FBF6EA, texto #3A1D10.
 - El color del rol va solo en el header y en el botón principal (`<html data-rol>`); el fondo de la página es el mismo para todos.
-- Letras: Schibsted Grotesk (títulos y logo) + Hanken Grotesk (texto). Logo: hexágono N (espresso, trazos miel, diagonal porcelana), grande en la portada y en negativo en el footer. SVG en `frontend/public/marca/`.
-- La X de fondo (porcelana + terracota cruzados) en la esquina inferior derecha de cada pantalla. Móvil primero, quiebre en 640px.
+- Letras: Schibsted Grotesk (títulos y logo) + Hanken Grotesk (texto). Logo "Cruce" (14:05): la misma X del fondo, un trazo noir (joven) y uno cherry (pyme) cruzados, también como la X de NEXO. Grande en la portada con la leyenda joven/pyme. SVG en `frontend/public/marca/`.
+- La X de fondo (noir joven + cherry pyme cruzados) en la esquina inferior derecha de cada pantalla. Header y footer toman el tono del rol (footer maroon neutro, noir joven, cherry pyme). Móvil primero, quiebre en 640px.

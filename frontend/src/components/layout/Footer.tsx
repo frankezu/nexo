@@ -8,7 +8,7 @@ const LADOS: Rol[] = ["pyme", "joven"];
 /** Pie de página. Los enlaces salen del registro de módulos: un módulo nuevo con `nav` aparece solo. */
 export function Footer() {
   return (
-    <footer className="border-t-2 border-ink bg-espresso text-[#EDEBDD]">
+    <footer className="border-t-2 border-ink bg-[var(--pie)] text-[#EDEBDD] transition-colors">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3 lg:col-span-2">
           <Logo conLema grande variante="negativo" />
@@ -33,7 +33,7 @@ export function Footer() {
           </nav>
         ))}
       </div>
-      <div className="border-t-2 border-[#7E2A2A]">
+      <div className="border-t-2 border-white/15">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-[#C9C3A8] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} NEXO · Prototipo para el Hackatón Samsung Innovation Campus 2026</p>
           <p>Pymes: datos abiertos del SII. Jornadas y ventas de ejemplo: ficticias.</p>

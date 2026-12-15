@@ -53,6 +53,8 @@
   --rol-soft: var(--leche);
   --rol-strong: var(--pyme);
   --rol-foreground: var(--surface);
+  /* Footer: también toma el tono del rol (maroon neutro, noir joven, cherry pyme). */
+  --pie: var(--espresso);
 }
 
 /* Joven: noir (texto blanco encima). */
@@ -63,6 +65,7 @@
   --rol-soft: var(--joven-soft);
   --rol-strong: var(--joven-strong);
   --rol-foreground: #ffffff;
+  --pie: var(--joven);
 }
 
 /* Pyme: cherry red (texto blanco). */
@@ -73,6 +76,7 @@
   --rol-soft: var(--pyme-soft);
   --rol-strong: var(--pyme);
   --rol-foreground: #ffffff;
+  --pie: var(--pyme);
 }
 
 @theme inline {
