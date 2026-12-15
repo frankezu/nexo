@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { perfilesGuardados } from "@/modules/matching/registro";
+import { ImagenInsignia, InsigniasDeOferta, estadoInsignias, ganadas, insignia, insigniasDeVacante } from "@/modules/medallas";
 import { postulaciones, postular, vacantesPublicadas, type VacantePublicada } from "../api";
 import { SelloLegal, TarjetaVacante } from "../components/TarjetaVacante";
 
@@ -23,10 +24,19 @@ export function Ofertas() {
   const yo = perfilesGuardados().at(-1) ?? null;
   const propias = yo ? [...yo.perfil.habilidades.map((h) => h.nombre), ...yo.perfil.palabras_clave, ...yo.perfil.roles] : [];
   const [hechas, setHechas] = useState(() => new Set(postulaciones().filter((p) => p.perfilId === (yo?.id ?? null)).map((p) => p.vacanteId)));
+  const estados = estadoInsignias();
+  const yaGanadas = ganadas(estados);
+  const enCamino = new Set([...estados].filter(([, e]) => e.estado === "en-camino").map(([id]) => id));
+  // Insignias de match que se ganaron al postular a cada vacante (ej.: Primer match).
+  const [logros, setLogros] = useState<Record<string, string[]>>({});
 
   function enviar(v: VacantePublicada) {
     postular({ vacanteId: v.id, perfilId: yo?.id ?? null, nombre: yo?.nombre ?? "Joven sin pasaporte" });
     setHechas(new Set([...hechas, v.id]));
+    if (yo) {
+      const nuevas = [...ganadas(estadoInsignias())].filter((id) => !yaGanadas.has(id));
+      if (nuevas.length) setLogros({ ...logros, [v.id]: nuevas });
+    }
   }
 
   return (
@@ -57,6 +67,7 @@ export function Ofertas() {
                 <TarjetaVacante
                   v={v}
                   etiqueta={`Empleo en ${v.pyme}`}
+                  destacado={<InsigniasDeOferta ids={insigniasDeVacante(v, yaGanadas)} pyme={v.pyme} enCamino={enCamino} />}
                   acciones={
                     <div className="flex w-full flex-wrap items-center justify-between gap-3">
                       <div className="space-y-1.5">
@@ -67,7 +78,14 @@ export function Ofertas() {
                         </p>
                       </div>
                       {postulada ? (
-                        <span className="inline-flex items-center gap-1.5 border-2 border-ink bg-joven-soft px-3 py-2 text-sm font-bold"><Check className="size-4" /> Postulaste</span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {logros[v.id]?.map((id) => (
+                            <span key={id} className="inline-flex items-center gap-1.5 border-2 border-ink bg-logro px-2 py-1 text-sm font-bold">
+                              <ImagenInsignia id={id} decorativa className="size-7" /> ¡Ganaste {insignia(id)?.nombre}!
+                            </span>
+                          ))}
+                          <span className="inline-flex items-center gap-1.5 border-2 border-ink bg-joven-soft px-3 py-2 text-sm font-bold"><Check className="size-4" /> Postulaste</span>
+                        </div>
                       ) : (
                         <Button onClick={() => enviar(v)}><Send /> Postular</Button>
                       )}

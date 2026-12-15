@@ -24,9 +24,10 @@ function Dato({ icono, children }: { icono: ReactNode; children: ReactNode }) {
 
 /**
  * Vacante en lenguaje simple: qué hará, por qué le sirve a la pyme, datos, competencias y desafío.
- * Con `chequeo` muestra el validador legal regla por regla; `acciones` va al pie.
+ * Con `chequeo` muestra el validador legal regla por regla; `destacado` va en una franja antes del pie
+ * (ej.: las insignias que ganaría el joven) y `acciones` al pie.
  */
-export function TarjetaVacante({ v, chequeo, acciones, compacta = false, etiqueta }: { v: Vacante; chequeo?: Chequeo | null; acciones?: ReactNode; compacta?: boolean; etiqueta?: string }) {
+export function TarjetaVacante({ v, chequeo, destacado, acciones, compacta = false, etiqueta }: { v: Vacante; chequeo?: Chequeo | null; destacado?: ReactNode; acciones?: ReactNode; compacta?: boolean; etiqueta?: string }) {
   return (
     <article className="border-2 border-ink bg-leche shadow-boton">
       <header className="space-y-2 border-b-2 border-ink bg-pyme-soft p-4">
@@ -76,6 +77,7 @@ export function TarjetaVacante({ v, chequeo, acciones, compacta = false, etiquet
           </div>
         )}
       </div>
+      {destacado && <div className="border-t-2 border-ink">{destacado}</div>}
       {acciones && <footer className="flex flex-wrap gap-2 border-t-2 border-ink p-4">{acciones}</footer>}
     </article>
   );

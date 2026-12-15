@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Building2, GraduationCap, Sparkles, UserRound } from "lucide-react";
+import { ArrowRight, Building2, GraduationCap, Sparkles, UserRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/layout/EmptyState";
 import { leerSesion } from "@/lib/sesion";
 import { capitalizar } from "@/lib/formato";
 import { ListaPymes } from "@/modules/matching";
+import { ResumenInsignias, estadoInsignias } from "@/modules/medallas";
 
 /** Perfil generado por la IA a partir de la entrevista, y las pymes que calzan. */
 export function PerfilJoven() {
@@ -78,10 +79,23 @@ export function PerfilJoven() {
         </div>
       </div>
 
+      <Card>
+        <CardHeader className="flex flex-row flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="space-y-1.5">
+            <CardTitle className="text-xl">Tus insignias</CardTitle>
+            <CardDescription>Junta insignias con cada trabajo que haces. Se ven en tu pasaporte.</CardDescription>
+          </div>
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/joven/pasaporte#insignias">Ver las 22 <ArrowRight /></Link>
+          </Button>
+        </CardHeader>
+        <CardContent><ResumenInsignias estados={estadoInsignias()} /></CardContent>
+      </Card>
+
       <Card className="gap-2">
         <CardHeader>
           <CardTitle className="text-xl">Pymes que calzan contigo</CardTitle>
-          <CardDescription>Ordenadas por match, con el porqué de cada una.</CardDescription>
+          <CardDescription>Ordenadas por match, con el porqué de cada una y las insignias que podrías ganar ahí.</CardDescription>
         </CardHeader>
         <CardContent><ListaPymes perfil={perfil} comuna={comuna} /></CardContent>
       </Card>

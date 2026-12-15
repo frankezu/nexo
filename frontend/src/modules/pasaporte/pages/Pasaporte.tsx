@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { CalendarDays, Check, Radar as RadarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,13 +7,34 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
-import { Insignia, MedallaVacia } from "@/modules/medallas";
+import { ImagenInsignia, INSIGNIAS, VitrinaInsignias, estadoInsignias } from "@/modules/medallas";
 import { TrabajosParaTi } from "@/modules/matching";
 import { leerSesion } from "@/lib/sesion";
 import { RadarHabilidades, type Habilidad } from "../components/RadarHabilidades";
 
-// Repisa de medallas: las que se pueden ganar. Se llenan cuando una pyme deja su medalla.
-const REPISA = ["Primer trabajo", "Atención al cliente", "Orden de bodega"];
+/**
+ * Con /joven/pasaporte#insignias deja la vitrina arriba. Las pymes de la columna lateral cargan después
+ * y la empujan hacia abajo, así que se vuelve a alinear mientras cambie el alto (hasta que la persona scrollee).
+ */
+function useIrAInsignias() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    const el = hash === "#insignias" ? document.getElementById("insignias") : null;
+    if (!el) return;
+    const alinear = new ResizeObserver(() => el.scrollIntoView({ block: "start" }));
+    alinear.observe(document.body);
+    const parar = () => alinear.disconnect();
+    const t = window.setTimeout(parar, 3000);
+    window.addEventListener("wheel", parar, { once: true });
+    window.addEventListener("touchstart", parar, { once: true });
+    return () => {
+      window.clearTimeout(t);
+      parar();
+      window.removeEventListener("wheel", parar);
+      window.removeEventListener("touchstart", parar);
+    };
+  }, [hash]);
+}
 
 // TODO: GET /api/pasaporte/:jovenId → nivel, habilidades, evidencias y medallas.
 export function Pasaporte() {
@@ -21,6 +43,9 @@ export function Pasaporte() {
   const habilidades: Habilidad[] = (perfil?.habilidades ?? []).map((h) => ({ nombre: h.nombre, nivel: h.nivel }));
   const destacas = (perfil?.habilidades ?? []).filter((h) => h.nivel >= 4).map((h) => h.nombre);
   const reforzar = perfil?.a_mejorar ?? [];
+  const estados = estadoInsignias();
+  useIrAInsignias();
+  const nGanadas = [...estados.values()].filter((e) => e.estado === "ganada").length;
 
   return (
     <>
@@ -35,15 +60,15 @@ export function Pasaporte() {
           </div>
         }
       />
-      {/* Estructura de la maqueta F4: columna principal (feedback y medallas) y lateral (nivel y trabajos). */}
-      <div className="flex flex-wrap items-start gap-6">
+      {/* Estructura de la maqueta F4: columna principal (feedback) y lateral (nivel y trabajos); abajo, las insignias. */}
+      <div className="flex flex-wrap items-stretch gap-6">
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
-          <Card>
+          <Card className="flex-1">
             <CardHeader className="flex flex-row flex-wrap items-baseline justify-between gap-2">
               <CardTitle>Tu feedback de habilidades</CardTitle>
               <span className="text-[13px] text-muted-foreground">Privado: solo tú lo ves</span>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="flex flex-1 flex-col gap-4">
               {perfil ? (
                 <>
                   {destacas.length > 0 && (
@@ -58,7 +83,11 @@ export function Pasaporte() {
                       <ul className="flex flex-wrap gap-2">{reforzar.map((r) => <li key={r} className="nx-chip border-dashed bg-pyme-soft/50">{r}</li>)}</ul>
                     </div>
                   )}
-                  {habilidades.length > 0 && <RadarHabilidades datos={habilidades} />}
+                  {habilidades.length > 0 && (
+                    <div className="flex w-full flex-1 flex-col justify-center">
+                      <RadarHabilidades datos={habilidades} alto={400} radio="62%" />
+                    </div>
+                  )}
                 </>
               ) : (
                 <EmptyState
@@ -70,27 +99,6 @@ export function Pasaporte() {
               )}
             </CardContent>
           </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Mis medallas</CardTitle>
-              <CardDescription>Cada trabajo hecho en NEXO te deja una medalla: la insignia, los tags del trabajo y el comentario de la pyme. Este es tu perfil, no un CV.</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-5">
-              <ul className="flex flex-wrap gap-5" aria-label="Repisa de medallas">
-                {REPISA.map((r, i) => (
-                  <li key={r} className="flex w-24 flex-col items-center gap-2 text-center text-[13px] text-muted-foreground">
-                    <Insignia tipo={i === 0 ? "primer-trabajo" : "competencia"} vacia />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-              <div className="grid gap-4 md:grid-cols-2">
-                <MedallaVacia titulo="Medalla de primer trabajo" texto="Se gana al completar tu primer trabajo en una pyme. La da la pyme, con su comentario." />
-                <MedallaVacia titulo="Medallas de competencia" texto="Se ganan al sumar varios trabajos que piden la misma competencia." />
-              </div>
-            </CardContent>
-          </Card>
         </div>
 
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-6">
@@ -99,14 +107,33 @@ export function Pasaporte() {
               <span className="text-xs font-bold tracking-[0.06em] text-muted-foreground uppercase">Tu nivel</span>
               <Badge variant="accent">{perfil ? "Primer paso" : "Sin nivel"}</Badge>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <Progress value={perfil ? 25 : 0} />
-              <p className="text-[15px] text-muted-foreground">{perfil ? "Tu primera medalla te lleva a En marcha." : "Haz la entrevista para partir."}</p>
+            <CardContent className="flex items-center gap-4">
+              <ImagenInsignia id="primer-paso" apagada={!perfil} className="size-16" />
+              <div className="min-w-0 flex-1 space-y-3">
+                <Progress value={perfil ? 25 : 0} />
+                <p className="text-[15px] text-muted-foreground">{perfil ? "Tu primer trabajo terminado te lleva a En marcha." : "Haz la entrevista para partir."}</p>
+              </div>
             </CardContent>
           </Card>
           <TrabajosParaTi />
         </div>
       </div>
+
+      <Card id="insignias" className="mt-6 scroll-mt-24">
+        <CardHeader className="flex flex-row flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="max-w-3xl space-y-1.5">
+            <CardTitle>Mis insignias</CardTitle>
+            <CardDescription>Cada trabajo que terminas en NEXO te deja insignias verificadas por la pyme. Este es tu perfil, no un CV.</CardDescription>
+          </div>
+          <div className="w-full space-y-1.5 sm:w-60">
+            <p className="text-sm sm:text-right"><strong className="font-display text-2xl font-extrabold">{nGanadas}</strong> <span className="text-muted-foreground">de {INSIGNIAS.length} ganadas</span></p>
+            <Progress value={(nGanadas / INSIGNIAS.length) * 100} />
+          </div>
+        </CardHeader>
+        <CardContent>
+          <VitrinaInsignias estados={estados} />
+        </CardContent>
+      </Card>
     </>
   );
 }
