@@ -82,6 +82,7 @@
 @theme inline {
   --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Schibsted Grotesk", "Hanken Grotesk", system-ui, sans-serif;
+  --font-logo: "Nunito", "Hanken Grotesk", system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
