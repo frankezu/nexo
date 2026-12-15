@@ -38,9 +38,10 @@ export function Inicio() {
       <section className="flex flex-col-reverse items-start gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
         <div className="flex max-w-3xl flex-col items-start gap-4">
           <span className="border-2 border-ink bg-logro px-3 py-1 text-xs font-extrabold tracking-[0.06em] uppercase">Pymes que generan empleo</span>
-          <h1 className="font-display text-[40px] leading-[44px] font-extrabold sm:text-[64px] sm:leading-[68px]">Sin experiencia no es sin talento.</h1>
+          <h1 className="font-display text-[34px] leading-[40px] font-extrabold text-balance sm:text-[48px] sm:leading-[54px] lg:text-[54px] lg:leading-[60px]">Sin experiencia no es <span className="text-pyme">sin talento</span>.</h1>
           <p className="max-w-3xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-[30px]">
-            La pyme abre su primer puesto con ayuda de la IA y en condiciones dignas. El joven gana medallas verificadas por cada trabajo que completa.
+            La pyme abre su <strong className="font-bold text-ink">primer puesto con ayuda de la IA</strong> y en <strong className="font-bold text-ink">condiciones dignas</strong>. El joven gana{" "}
+            <strong className="font-bold text-ink">medallas verificadas</strong> por cada trabajo que completa.
           </p>
         </div>
         {/* El logo es la X del fondo con dos curvas entrelazadas: joven y pyme. */}
