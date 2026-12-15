@@ -1,13 +1,15 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useCuenta, type Rol } from "@/components/cuenta/CuentaContext";
 import { cn } from "@/lib/utils";
 import { COLOR_JOVEN, COLOR_PYME, Isotipo, Palabra } from "@/components/marca/Logo";
 
-const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: string; botonColor: string }[] = [
+const LADOS: { rol: Rol; titulo: string; texto: string; puntos: string[]; imagen: string; boton: string; fondo: string; botonColor: string }[] = [
   {
     rol: "joven",
     titulo: "Soy joven",
     texto: "Responde situaciones cotidianas, descubre en qué destacas y junta medallas de cada trabajo.",
+    puntos: ["Sin CV ni experiencia previa", "Ofertas de pymes cerca de ti", "Insignias que muestran lo que sabes hacer"],
+    imagen: "/insignias/primer-paso.svg",
     boton: "Empezar mi camino",
     fondo: "bg-joven-soft",
     botonColor: "bg-joven text-white",
@@ -15,8 +17,10 @@ const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: st
   {
     rol: "pyme",
     titulo: "Soy pyme",
-    texto: "Cuenta lo que necesitas con tus palabras. La IA arma el puesto y revisa que cumpla la ley.",
-    boton: "Hablar con el asistente IA",
+    texto: "Tu negocio puede crecer con talento joven del barrio. Abre tu primer puesto en minutos y elige a quien mejor calce.",
+    puntos: ["La IA arma el puesto con tus palabras", "Revisado contra la ley laboral", "Jóvenes con habilidades verificadas, no solo un CV"],
+    imagen: "/insignias/talento-compartido.svg",
+    boton: "Encontrar mi primer talento",
     fondo: "bg-pyme-soft",
     botonColor: "bg-pyme text-white",
   },
@@ -60,14 +64,24 @@ export function Inicio() {
       <section className="grid gap-6 md:grid-cols-2">
         {LADOS.map((l) => (
           <div key={l.rol} className={cn("flex flex-col items-start gap-3 border-2 border-ink p-6 shadow-dura sm:p-8", l.fondo)}>
-            <span className="text-xs font-bold tracking-[0.06em] uppercase">Entrar como</span>
-            <h2 className="font-display text-[32px] leading-9 font-extrabold sm:text-4xl">{l.titulo}</h2>
+            <div className="flex w-full items-start justify-between gap-4">
+              <div className="flex flex-col gap-3">
+                <span className="text-xs font-bold tracking-[0.06em] uppercase">Entrar como</span>
+                <h2 className="font-display text-[32px] leading-9 font-extrabold sm:text-4xl">{l.titulo}</h2>
+              </div>
+              <img src={l.imagen} alt="" aria-hidden className="size-20 shrink-0 drop-shadow-sm sm:size-24" />
+            </div>
             <p className="text-[17px] leading-[26px]">{l.texto}</p>
+            <ul className="flex flex-col gap-1.5 text-[15px] font-semibold">
+              {l.puntos.map((p) => (
+                <li key={p} className="flex items-center gap-2"><Check className="size-4 shrink-0" aria-hidden /> {p}</li>
+              ))}
+            </ul>
             <button
               type="button"
               onClick={() => cambiarRol(l.rol)}
               className={cn(
-                "mt-2 inline-flex min-h-12 items-center gap-2 border-2 border-ink px-5 text-base font-bold shadow-boton transition-[transform,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+                "mt-auto inline-flex min-h-12 items-center gap-2 border-2 border-ink px-5 text-base font-bold shadow-boton transition-[transform,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
                 l.botonColor,
               )}
             >

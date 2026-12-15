@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { cn } from "@/lib/utils";
 import { ImagenInsignia, datosDelJoven, insignia, insigniasDeTexto } from "@/modules/medallas";
-import { vacantesPublicadas } from "@/modules/vacantes/api";
+import { ofertasParaJoven } from "@/modules/vacantes/api";
 import { idDesafioDeOferta, listarDesafios, type ResumenDesafio } from "../api";
 import { desafiosResueltos, type DesafioResuelto } from "../registro";
 
@@ -24,7 +24,7 @@ export function ListaDesafios() {
 
   const { perfil } = datosDelJoven();
   const resueltos = new Map(desafiosResueltos().map((d) => [d.desafioId, d]));
-  const ofertas = vacantesPublicadas().filter((v) => v.desafio?.trim());
+  const ofertas = ofertasParaJoven().filter((v) => v.desafio?.trim());
 
   // Lo que la IA detectó en la entrevista (afinidad) y lo que sugirió reforzar.
   const afines = new Set((perfil?.habilidades ?? []).flatMap((h) => insigniasDeTexto(h.nombre)));

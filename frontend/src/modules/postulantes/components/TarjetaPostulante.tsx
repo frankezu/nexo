@@ -129,7 +129,7 @@ export function TarjetaPostulante({ p, n, elegida, otraElegida, onElegir, onDesh
                 <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
                   {p.habilidades.map((h) => (
                     <li key={h.nombre} className="flex items-center justify-between gap-2 text-sm">
-                      <span>{h.nombre} <span className="text-xs text-muted-foreground">({h.tipo === "tecnica" ? "técnica" : "blanda"})</span></span>
+                      <span>{h.nombre} <span className="text-xs text-muted-foreground">({h.tipo === "tecnica" ? "técnica" : "transversal"})</span></span>
                       <Nivel n={h.nivel} />
                     </li>
                   ))}
