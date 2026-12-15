@@ -43,7 +43,7 @@ export function Inicio() {
             La pyme abre su primer puesto con ayuda de la IA y en condiciones dignas. El joven gana medallas verificadas por cada trabajo que completa.
           </p>
         </div>
-        {/* El logo es la X del fondo como dos personas que se encuentran: joven y pyme. */}
+        {/* El logo es la X del fondo con dos curvas entrelazadas: joven y pyme. */}
         <figure className="m-0 flex items-center gap-4 md:flex-col md:gap-3">
           <Isotipo className="size-24 sm:size-32 md:size-56" />
           <div className="flex flex-col gap-2 md:items-center">
