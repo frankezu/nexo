@@ -23,8 +23,8 @@ export function PanelPyme() {
         <svg viewBox="0 0 100 100" aria-hidden className="absolute -right-10 -bottom-10 -z-10 hidden size-64 sm:block">
           <path d="M14 14 L86 86" stroke="#EDEBDD" strokeWidth={26} />
           <path d="M86 14 L14 86" stroke="#EDEBDD" strokeWidth={26} />
-          <path d="M14 14 L86 86" stroke="#1B1717" strokeWidth={19} />
-          <path d="M86 14 L14 86" stroke="#810100" strokeWidth={19} />
+          <path d="M14 14 L86 86" stroke="#6B6164" strokeWidth={19} />
+          <path d="M86 14 L14 86" stroke="#B0444C" strokeWidth={19} />
         </svg>
         <p className="mb-3 inline-flex items-center gap-2 border-2 border-[#EDEBDD] bg-pyme px-2.5 py-1 text-xs font-extrabold tracking-[0.06em] uppercase">
           <Sparkles className="size-3.5" aria-hidden /> Asistente IA

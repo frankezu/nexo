@@ -1,43 +1,78 @@
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 type Variante = "color" | "negativo";
 
 /*
- * Logo NEXO "Cruce": es la misma X del fondo. Dos trazos que se cruzan, con contorno y puntas rectas:
- * noir = joven ("\") y cherry = pyme ("/", va encima). El cruce es el encuentro entre pymes y jóvenes.
+ * Logo NEXO "Encuentro": la X del fondo dibujada como dos personas que se cruzan y se tocan.
+ * Cabeza + cuerpo por lado, puntas redondas: noir = joven (izquierda, "\") y cherry = pyme
+ * (derecha, "/", pasa por delante con un pequeño corte, como un entrelazado). Se lee como un
+ * abrazo o un choque de manos, no como una X de "rechazado".
  */
-export const COLOR_JOVEN = "#1B1717";
-export const COLOR_PYME = "#810100";
+export const COLOR_JOVEN = "#6B6164";
+export const COLOR_PYME = "#B0444C";
 
-const COLORES: Record<Variante, { texto: string; contorno: string }> = {
-  // Sobre fondos claros: contorno noir, texto maroon.
-  color: { texto: "#630000", contorno: "#1B1717" },
-  // Sobre el footer oscuro: contorno cotton para que los dos trazos se lean, texto cotton.
+const COLORES: Record<Variante, { texto: string; contorno?: string }> = {
+  // Sobre fondos claros: sin contorno, texto maroon.
+  color: { texto: "#7D2B33" },
+  // Sobre el footer oscuro (noir o cherry): contorno cotton para que las dos figuras se lean.
   negativo: { texto: "#EDEBDD", contorno: "#EDEBDD" },
 };
 
-/** Isotipo: la X del cruce, igual que la del fondo (520/520 → 100/100). */
+// Geometría del isotipo (viewBox 0 0 100 100).
+const ISO = {
+  joven: { cabeza: [21, 17] as const, cuerpo: "M25 36 L75 86" },
+  pyme: { cabeza: [79, 17] as const, cuerpo: "M75 36 L25 86" },
+  r: 10.5,
+  trazo: 15,
+  corte: 6, // separación del entrelazado
+};
+
+/** Isotipo: dos personas (joven y pyme) cuyos cuerpos forman la X del cruce. */
 export function Isotipo({ size = 36, variante = "color", className }: { size?: number; variante?: Variante; className?: string }) {
   const c = COLORES[variante];
+  const id = useId().replace(/:/g, "");
+  const borde = c.contorno ? 3 : 0;
+  const figura = (lado: "joven" | "pyme", color: string) => {
+    const f = ISO[lado];
+    return (
+      <g>
+        {c.contorno && <circle cx={f.cabeza[0]} cy={f.cabeza[1]} r={ISO.r + borde} fill={c.contorno} />}
+        {c.contorno && <path d={f.cuerpo} stroke={c.contorno} strokeWidth={ISO.trazo + borde * 2} strokeLinecap="round" />}
+        <circle cx={f.cabeza[0]} cy={f.cabeza[1]} r={ISO.r} fill={color} />
+        <path d={f.cuerpo} stroke={color} strokeWidth={ISO.trazo} strokeLinecap="round" />
+      </g>
+    );
+  };
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden className={cn("shrink-0", className)}>
-      <path d="M14 14 L86 86" stroke={c.contorno} strokeWidth={26} />
-      <path d="M86 14 L14 86" stroke={c.contorno} strokeWidth={26} />
-      <path d="M14 14 L86 86" stroke={COLOR_JOVEN} strokeWidth={19} />
-      <path d="M86 14 L14 86" stroke={COLOR_PYME} strokeWidth={19} />
+      <mask id={`corte-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <rect width="100" height="100" fill="white" />
+        <path d={ISO.pyme.cuerpo} stroke="black" strokeWidth={ISO.trazo + borde * 2 + ISO.corte} strokeLinecap="round" />
+      </mask>
+      <g mask={`url(#corte-${id})`}>{figura("joven", COLOR_JOVEN)}</g>
+      {figura("pyme", COLOR_PYME)}
     </svg>
   );
 }
 
-/** La letra X del nombre: dos trazos cruzados con contorno, del alto de las mayúsculas. */
-function LetraX({ contorno }: { contorno: string }) {
+/** La letra X del nombre: dos trazos redondeados y entrelazados, del alto de las mayúsculas. */
+function LetraX({ contorno }: { contorno?: string }) {
+  const id = useId().replace(/:/g, "");
+  const borde = contorno ? 1.5 : 0;
   return (
     <svg viewBox="0 0 30 34" aria-hidden className="mx-[0.06em] inline-block h-[0.74em] w-[0.66em] align-[-0.02em]">
-      <path d="M4 3 L26 31" stroke={contorno} strokeWidth={9.5} />
-      <path d="M26 3 L4 31" stroke={contorno} strokeWidth={9.5} />
-      <path d="M4 3 L26 31" stroke={COLOR_JOVEN} strokeWidth={6.5} />
-      <path d="M26 3 L4 31" stroke={COLOR_PYME} strokeWidth={6.5} />
+      <mask id={`cx-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="34">
+        <rect width="30" height="34" fill="white" />
+        <path d="M25.5 4.5 L4.5 29.5" stroke="black" strokeWidth={6.5 + borde * 2 + 4} strokeLinecap="round" />
+      </mask>
+      <g mask={`url(#cx-${id})`}>
+        {contorno && <path d="M4.5 4.5 L25.5 29.5" stroke={contorno} strokeWidth={6.5 + borde * 2} strokeLinecap="round" />}
+        <path d="M4.5 4.5 L25.5 29.5" stroke={COLOR_JOVEN} strokeWidth={6.5} strokeLinecap="round" />
+      </g>
+      {contorno && <path d="M25.5 4.5 L4.5 29.5" stroke={contorno} strokeWidth={6.5 + borde * 2} strokeLinecap="round" />}
+      <path d="M25.5 4.5 L4.5 29.5" stroke={COLOR_PYME} strokeWidth={6.5} strokeLinecap="round" />
     </svg>
   );
 }

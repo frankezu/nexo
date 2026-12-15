@@ -9,10 +9,10 @@ export function FondoX() {
       aria-hidden
       className="pointer-events-none fixed -right-[70px] -bottom-[70px] -z-10 size-[260px] sm:-right-[150px] sm:-bottom-[150px] sm:size-[520px]"
     >
-      <path d="M60 60 L460 460" stroke="#1B1717" strokeWidth={64} />
-      <path d="M460 60 L60 460" stroke="#1B1717" strokeWidth={64} />
-      <path d="M60 60 L460 460" stroke="#1B1717" strokeWidth={52} />
-      <path d="M460 60 L60 460" stroke="#810100" strokeWidth={52} />
+      <path d="M60 60 L460 460" stroke="#2B2426" strokeWidth={64} />
+      <path d="M460 60 L60 460" stroke="#2B2426" strokeWidth={64} />
+      <path d="M60 60 L460 460" stroke="#6B6164" strokeWidth={52} />
+      <path d="M460 60 L60 460" stroke="#B0444C" strokeWidth={52} />
     </svg>
   );
 }
