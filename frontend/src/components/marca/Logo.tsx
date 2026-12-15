@@ -13,8 +13,8 @@ type Variante = "color" | "negativo";
  */
 const COLORES: Record<Variante, { ne: string; xo: string; contorno?: string; filo?: string }> = {
   // La palabra repite los anillos: "ne" en el gris del joven y "xo" en el rojo de la pyme.
-  // Anillos con borde blanco (como en el footer) y un filo ink para que se lea sobre fondos claros.
-  color: { ne: COLOR_JOVEN, xo: COLOR_PYME, contorno: "#FFFFFF", filo: "#2B2426" },
+  // Anillos con un solo borde, como en el footer: ink sobre fondos claros.
+  color: { ne: COLOR_JOVEN, xo: COLOR_PYME, contorno: "#2B2426" },
   // Sobre el footer de color: contorno cotton para que los anillos se lean.
   negativo: { ne: "#EDEBDD", xo: "#EDEBDD", contorno: "#EDEBDD" },
 };
