@@ -7,9 +7,8 @@ import { Progress } from "@/components/ui/progress";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { leerSesion } from "@/lib/sesion";
+import { capitalizar } from "@/lib/formato";
 import { ListaPymes } from "@/modules/matching";
-
-const capital = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
 /** Perfil generado por la IA a partir de la entrevista, y las pymes que calzan. */
 export function PerfilJoven() {
@@ -65,7 +64,7 @@ export function PerfilJoven() {
               <div className="flex flex-wrap gap-2">{perfil.roles.map((r) => <Badge key={r} variant="secondary" className="text-sm">{r}</Badge>)}</div>
               <ul className="space-y-1">
                 {perfil.rubros.map((r) => (
-                  <li key={r.rubro}><span className="font-medium">{capital(r.rubro)}</span><span className="text-muted-foreground"> · {r.por_que}</span></li>
+                  <li key={r.rubro}><span className="font-medium">{capitalizar(r.rubro)}</span><span className="text-muted-foreground"> · {r.por_que}</span></li>
                 ))}
               </ul>
             </CardContent>

@@ -4,9 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CalendarioMes, fechaISO, nombreMes } from "@/components/calendario/CalendarioMes";
+import { pesos, pesosCorto } from "@/lib/formato";
 import { jornadasDelMes, type Jornada, type MesJornadas } from "../api";
 
-const pesos = (n: number) => "$" + Math.round(n).toLocaleString("es-CL");
 const hoy = new Date();
 const HOY = fechaISO(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate());
 
@@ -50,7 +50,7 @@ export function Calendario() {
 
       {datos && t && (
         <div className="space-y-6">
-          <div className="grid gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
               { i: Wallet, l: `Ganado en ${nombreMes(mes).split(" ")[0]}`, v: pesos(t.ganado) },
               { i: Clock, l: "Horas trabajadas", v: `${t.horas} h` },
@@ -82,7 +82,7 @@ export function Calendario() {
                       titulo: `${j.pyme}: ${j.horas} h, ${pesos(j.ganancia)}`,
                       contenido: (
                         <button className="mt-auto text-left" onClick={() => setSeleccion(f)}>
-                          <span className="block font-semibold">{pesos(j.ganancia)}</span>
+                          <span className="block font-semibold"><span className="sm:hidden">{pesosCorto(j.ganancia)}</span><span className="hidden sm:inline">{pesos(j.ganancia)}</span></span>
                           <span className="block text-[10px] text-muted-foreground">{j.horas} h</span>
                         </button>
                       ),

@@ -3,9 +3,8 @@ import { Building2, Check, Loader2, MapPin, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Perfil } from "@/modules/jovenes/api";
+import { capitalizar, numero } from "@/lib/formato";
 import { pymesParaPerfil, type ResultadoMatch } from "../api";
-
-const capital = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 
 /** Pymes reales del SII que calzan con un perfil, con el porqué de cada match. */
 export function ListaPymes({ perfil, comuna }: { perfil: Perfil; comuna: string | null }) {
@@ -27,7 +26,7 @@ export function ListaPymes({ perfil, comuna }: { perfil: Perfil; comuna: string 
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        {match.pymes.length} de {match.total_pymes.toLocaleString("es-CL")} pymes analizadas. {match.nota}
+        {match.pymes.length} de {numero(match.total_pymes)} pymes analizadas. {match.nota}
       </p>
       <div className="grid gap-4 md:grid-cols-2">
         {match.pymes.map((p) => (
@@ -37,7 +36,7 @@ export function ListaPymes({ perfil, comuna }: { perfil: Perfil; comuna: string 
               <Badge className="shrink-0 text-sm">{p.puntaje}%</Badge>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
-              <p className="text-muted-foreground">{capital(p.actividad)}</p>
+              <p className="text-muted-foreground">{capitalizar(p.actividad)}</p>
               <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1"><MapPin className="size-3" />{p.comuna}</span>
                 <span className="flex items-center gap-1"><Building2 className="size-3" />{p.tamano}</span>
