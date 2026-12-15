@@ -1,4 +1,7 @@
-"""Pymes reales del SII (recorte de la RM en data/pymes.json): carga, comunas y rubros."""
+"""Pymes reales de la Región Metropolitana, recorte del SII (ver data/README.md en la raíz).
+
+Supuesto importante: el SII dice a qué se dedica cada pyme, su tamaño y su comuna, pero NO si tiene vacantes.
+"""
 import json
 import unicodedata
 from functools import lru_cache
@@ -6,7 +9,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent.parent / "data"
 
-# Rubros del SII donde hay pymes (texto exacto). La IA elige entre ellos al armar el perfil del joven.
+# Rubros del SII (texto exacto). Se usan en el prompt para que la IA elija entre ellos.
 RUBROS_SII = [
     "AGRICULTURA, GANADERIA, SILVICULTURA Y PESCA",
     "EXPLOTACION DE MINAS Y CANTERAS",
@@ -28,6 +31,7 @@ RUBROS_SII = [
     "OTRAS ACTIVIDADES DE SERVICIOS",
 ]
 
+
 def normalizar(texto: str | None) -> str:
     texto = unicodedata.normalize("NFKD", texto or "")
     return "".join(c for c in texto if not unicodedata.combining(c)).upper().strip()
@@ -35,7 +39,6 @@ def normalizar(texto: str | None) -> str:
 
 @lru_cache(maxsize=1)
 def cargar() -> list[dict]:
-    """Lee data/pymes.json una vez por instancia y precalcula textos normalizados para buscar."""
     ruta = DATA / "pymes.json"
     if not ruta.exists():
         return []
@@ -59,8 +62,3 @@ def tamano(tramo: int) -> str:
     if tramo <= 12:
         return "mediana"
     return "grande"
-
-
-def resumen() -> dict:
-    datos = cargar()
-    return {"total": len(datos), "fuente": "SII, Nómina de empresas personas jurídicas 2025 (recorte RM)"}

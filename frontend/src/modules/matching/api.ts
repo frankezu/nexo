@@ -1,9 +1,8 @@
 // Llamadas al módulo matching del backend (backend/modules/matching). Ver docs/api.md.
-import { api, post } from "@/lib/api";
+import { post } from "@/lib/api";
+import type { Perfil } from "@/modules/jovenes/api";
 
-export const estado = () => api<{ modulo: string; estado: string }>("/api/matching");
-
-export type PymeAfin = {
+export type PymeMatch = {
   rut: string;
   razon_social: string;
   rubro: string;
@@ -15,9 +14,7 @@ export type PymeAfin = {
   motivos: string[];
 };
 
-export type MatchPymes = { total_pymes: number; pymes: PymeAfin[]; nota: string };
+export type ResultadoMatch = { total_pymes: number; pymes: PymeMatch[]; nota: string };
 
-type PerfilParaMatch = { rubros: { rubro: string; afinidad: number }[]; palabras_clave: string[] };
-
-export const pymesParaJoven = (perfil: PerfilParaMatch, comuna: string | null, limite = 20) =>
-  post<MatchPymes>("/api/matching/pymes", { perfil, comuna, limite });
+export const pymesParaPerfil = (perfil: Perfil, comuna: string | null, limite = 20) =>
+  post<ResultadoMatch>("/api/matching/pymes", { perfil, comuna, limite });

@@ -5,11 +5,12 @@ import { Progress } from "@/components/ui/progress";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { MedallaVacia } from "@/modules/medallas";
+import { leerSesion } from "@/lib/sesion";
 import { RadarHabilidades, type Habilidad } from "../components/RadarHabilidades";
 
 // TODO: GET /api/pasaporte/:jovenId → nivel, habilidades evidencias y medallas.
 export function Pasaporte() {
-  const habilidades: Habilidad[] = [];
+  const habilidades: Habilidad[] = (leerSesion()?.perfil.habilidades ?? []).map((h) => ({ nombre: h.nombre, nivel: h.nivel }));
   return (
     <>
       <PageHeader titulo="Tu pasaporte de habilidades" descripcion="Cada desafío y cada feedback de una pyme suma evidencia. Con más evidencia, subes de nivel." />
@@ -30,7 +31,7 @@ export function Pasaporte() {
             <CardTitle className="flex items-center gap-2"><RadarIcon className="size-4" /> Habilidades</CardTitle>
           </CardHeader>
           <CardContent>
-            {habilidades.length ? <RadarHabilidades datos={habilidades} /> : <EmptyState icono={RadarIcon} titulo="Sin habilidades todavía" texto="Resuelve un desafío para ver tu gráfico." />}
+            {habilidades.length ? <RadarHabilidades datos={habilidades} /> : <EmptyState icono={RadarIcon} titulo="Sin habilidades todavía" texto="Haz la entrevista en Descubrir para ver tu gráfico." />}
           </CardContent>
         </Card>
         <Card className="lg:col-span-3">

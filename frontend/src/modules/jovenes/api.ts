@@ -14,21 +14,21 @@ export type Pregunta = {
   fuente?: "fija" | "ia" | "respaldo";
 };
 
-export type HabilidadDetectada = { nombre: string; tipo: "tecnica" | "blanda"; nivel: number; evidencia: string };
+export type Habilidad = { nombre: string; tipo: "tecnica" | "blanda"; nivel: number; evidencia: string };
 export type RubroAfin = { rubro: string; afinidad: number; por_que: string };
 
-export type PerfilJoven = {
+export type Perfil = {
   resumen: string;
-  habilidades: HabilidadDetectada[];
+  habilidades: Habilidad[];
   rubros: RubroAfin[];
   palabras_clave: string[];
   roles: string[];
   a_mejorar: string[];
-  fuente?: "ia" | "respaldo";
+  fuente?: "ia" | "demo";
 };
 
 export const siguientePregunta = (respuestas: Respuesta[]) =>
   post<Pregunta>("/api/jovenes/entrevista/pregunta", { respuestas });
 
-export const analizarPerfil = (respuestas: Respuesta[]) =>
-  post<PerfilJoven>("/api/jovenes/perfil", { respuestas });
+export const generarPerfil = (respuestas: Respuesta[]) =>
+  post<Perfil>("/api/jovenes/entrevista/perfil", { respuestas });

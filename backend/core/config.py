@@ -10,8 +10,8 @@ def _bool(name: str, default: bool = False) -> bool:
 @dataclass(frozen=True)
 class Settings:
     # Proveedor de IA con API compatible con OpenAI. Por defecto DeepSeek.
-    # Para cambiar de proveedor basta con cambiar estas tres variables.
-    ia_api_key: str = os.getenv("IA_API_KEY", "")
+    # Se acepta IA_API_KEY o DEEPSEEK_API_KEY.
+    ia_api_key: str = os.getenv("IA_API_KEY") or os.getenv("DEEPSEEK_API_KEY", "")
     ia_base_url: str = os.getenv("IA_BASE_URL", "https://api.deepseek.com")
     ia_modelo: str = os.getenv("IA_MODELO", "deepseek-flash")
     # DEMO_MODE=true: la IA no se llama y se usan respuestas guardadas en data/demo/.

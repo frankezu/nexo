@@ -1,8 +1,7 @@
-"""Lógica del módulo matching.
+"""Matching explicable entre el perfil de una persona joven y las pymes del SII.
 
-Match joven -> pymes del SII (buscar_pymes). Supuesto: el SII dice a qué se dedica cada pyme, su tamaño
-y su comuna, pero NO si tiene vacantes. El match estima "pymes de rubros donde tus habilidades sirven
-y que ya contratan gente", no ofertas de empleo confirmadas.
+Puntaje de 0 a 100, con los motivos de cada punto (ver backend/README.md).
+El SII no publica vacantes: el match sugiere pymes donde tus habilidades sirven y que ya contratan.
 """
 from modules.pymes.service import cargar, normalizar, tamano
 
@@ -12,7 +11,7 @@ PESO_COMUNA = 20    # misma comuna que la persona
 PESO_TAMANO = 5     # pequeña o mediana con 5+ trabajadores: más capacidad de formar a alguien nuevo
 
 
-def buscar_pymes(perfil: dict, comuna: str | None = None, limite: int = 20) -> list[dict]:
+def buscar(perfil: dict, comuna: str | None = None, limite: int = 20) -> list[dict]:
     afinidad = {normalizar(r.get("rubro")): float(r.get("afinidad", 0.5)) for r in perfil.get("rubros", [])}
     claves = [normalizar(k) for k in perfil.get("palabras_clave", []) if len(normalizar(k)) >= 4]
     comuna_n = normalizar(comuna) if comuna else None
@@ -65,6 +64,3 @@ def buscar_pymes(perfil: dict, comuna: str | None = None, limite: int = 20) -> l
         for puntaje, p, motivos, t in elegidos
     ]
 
-
-def estado() -> dict:
-    return {"modulo": "matching", "estado": "match joven-pymes listo; vacantes-jóvenes por implementar"}

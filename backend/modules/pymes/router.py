@@ -1,4 +1,4 @@
-"""Pymes reales del SII: resumen y comunas disponibles."""
+"""Pymes: datos abiertos del SII (Región Metropolitana) y, más adelante, el perfil de cada pyme."""
 from fastapi import APIRouter
 
 from modules.pymes import service
@@ -8,8 +8,7 @@ router = APIRouter(prefix="/api/pymes", tags=["pymes"])
 
 @router.get("")
 def resumen():
-    """Cuántas pymes hay cargadas y de dónde vienen."""
-    return service.resumen()
+    return {"total": len(service.cargar()), "fuente": "SII, Estadísticas de empresas 2025"}
 
 
 @router.get("/comunas")

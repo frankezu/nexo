@@ -4,7 +4,8 @@ Reglas:
 - Basa cada habilidad en evidencia de sus respuestas; cita la evidencia en pocas palabras. No inventes experiencia.
 - Valora la experiencia informal y las habilidades blandas.
 - "nivel" va de 1 (inicial) a 5 (avanzado). Sé realista y alentador.
-- "rubros": elige de 2 a 5 rubros donde la persona podría aportar desde ya, usando EXACTAMENTE uno de los textos de la lista "rubros_validos" que viene en la entrada.
+- "rubros": elige de 2 a 5 rubros donde la persona podría aportar desde ya, usando EXACTAMENTE uno de estos textos:
+{rubros}
 - "afinidad" va de 0 a 1.
 - "palabras_clave": de 3 a 8 palabras en MAYÚSCULAS y sin tildes que podrían aparecer en la descripción de actividad económica del SII de una empresa afín (por ejemplo RESTAURANTES, SOFTWARE, PELUQUERIA, CONSTRUCCION, VENTA AL POR MENOR, TRANSPORTE, PUBLICIDAD, REPARACION). Palabras sueltas o frases muy cortas.
 - "roles": de 2 a 4 puestos de entrada concretos (por ejemplo "Ayudante de cocina", "Vendedor/a de tienda", "Soporte de redes sociales").

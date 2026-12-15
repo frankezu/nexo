@@ -1,0 +1,88 @@
+import { Link } from "react-router-dom";
+import { Building2, GraduationCap, Sparkles, UserRound } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { EmptyState } from "@/components/layout/EmptyState";
+import { leerSesion } from "@/lib/sesion";
+import { ListaPymes } from "@/modules/matching";
+
+const capital = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+
+/** Perfil generado por la IA a partir de la entrevista, y las pymes que calzan. */
+export function PerfilJoven() {
+  const sesion = leerSesion();
+  if (!sesion) {
+    return (
+      <EmptyState
+        icono={UserRound}
+        titulo="Aún no tienes perfil"
+        texto="Responde la entrevista para descubrir tus habilidades."
+        accion={<Button asChild><Link to="/joven">Empezar</Link></Button>}
+      />
+    );
+  }
+  const { perfil, comuna } = sesion;
+
+  return (
+    <div className="space-y-10">
+      <PageHeader
+        titulo="Tu perfil"
+        descripcion={perfil.resumen}
+        accion={<Button variant="outline" asChild><Link to="/joven">Hacer otra entrevista</Link></Button>}
+      />
+      {perfil.fuente === "demo" && <Badge variant="outline" className="-mt-4">Modo demo: perfil de ejemplo, sin llamar a la IA</Badge>}
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Habilidades detectadas</CardTitle>
+            <CardDescription>Cada una con la evidencia que diste.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {perfil.habilidades.map((h) => (
+              <div key={h.nombre} className="space-y-1">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="flex items-center gap-2 font-medium">
+                    {h.nombre}
+                    <Badge variant={h.tipo === "tecnica" ? "secondary" : "accent"}>{h.tipo === "tecnica" ? "técnica" : "blanda"}</Badge>
+                  </span>
+                  <span className="text-muted-foreground">{h.nivel}/5</span>
+                </div>
+                <Progress value={(h.nivel / 5) * 100} />
+                <p className="text-xs text-muted-foreground">{h.evidencia}</p>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        <div className="space-y-6">
+          <Card>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Building2 className="size-4" /> Dónde podrías partir</CardTitle></CardHeader>
+            <CardContent className="space-y-4 text-sm">
+              <div className="flex flex-wrap gap-2">{perfil.roles.map((r) => <Badge key={r} variant="secondary" className="text-sm">{r}</Badge>)}</div>
+              <ul className="space-y-1">
+                {perfil.rubros.map((r) => (
+                  <li key={r.rubro}><span className="font-medium">{capital(r.rubro)}</span><span className="text-muted-foreground"> · {r.por_que}</span></li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><CardTitle className="flex items-center gap-2"><GraduationCap className="size-4" /> Para potenciarte</CardTitle></CardHeader>
+            <CardContent>
+              <ul className="list-disc space-y-1 pl-5 text-sm">{perfil.a_mejorar.map((a) => <li key={a}>{a}</li>)}</ul>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold tracking-tight">Pymes que calzan contigo</h2>
+        <ListaPymes perfil={perfil} comuna={comuna} />
+      </section>
+    </div>
+  );
+}
