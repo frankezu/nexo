@@ -3,7 +3,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from core import ia
-from modules.pymes.service import RUBROS_SII
+from modules.pymes.service import RUBROS_SII, normalizar
 
 router = APIRouter(prefix="/api/jovenes", tags=["jovenes"])
 
@@ -109,9 +109,44 @@ def perfil(e: Entrevista):
         p = ia.pedir_json(sistema, f"Entrevista:\n{_transcripcion(e)}", temperatura=0.3)
     except ia.IAError as err:
         raise HTTPException(502, f"No se pudo analizar la entrevista: {err}")
-    p.setdefault("habilidades", [])
-    p.setdefault("rubros", [])
-    p.setdefault("palabras_clave", [])
-    p.setdefault("roles", [])
-    p.setdefault("a_mejorar", [])
+    for campo in ("habilidades", "rubros", "palabras_clave", "roles", "a_mejorar"):
+        if not isinstance(p.get(campo), list):
+            p[campo] = []
+    # El front y el matching esperan tipos exactos: se ordena lo que devuelve la IA para que nada se caiga.
+    p["habilidades"] = [_habilidad(h) for h in p["habilidades"] if isinstance(h, dict) and h.get("nombre")]
+    p["rubros"] = [_rubro(r) for r in p["rubros"] if isinstance(r, dict) and isinstance(r.get("rubro"), str)]
+    for campo in ("palabras_clave", "roles", "a_mejorar"):
+        p[campo] = [t for t in (_texto(x) for x in p[campo]) if t]
+    p["resumen"] = _texto(p.get("resumen"))
     return {**p, "fuente": "ia"}
+
+
+def _texto(x) -> str:
+    """Un texto suelto. Si la IA mandó un objeto ({"sugerencia": "..."}), se toma su primer texto."""
+    if isinstance(x, dict):
+        x = next((v for v in x.values() if isinstance(v, str)), "")
+    return x.strip() if isinstance(x, str) else ("" if x is None else str(x))
+
+
+def _habilidad(h: dict) -> dict:
+    """La IA a veces escribe "técnica" con tilde o el nivel como texto o fuera de 1 a 5: se deja como lo espera el front."""
+    tipo = normalizar(str(h.get("tipo", "")))
+    try:
+        nivel = min(5, max(1, round(float(h.get("nivel", 1)))))
+    except (TypeError, ValueError):
+        nivel = 1
+    return {
+        **h,
+        "nombre": _texto(h["nombre"]),
+        "tipo": "tecnica" if tipo.startswith(("TECN", "TECH")) else "blanda",
+        "nivel": nivel,
+        "evidencia": _texto(h.get("evidencia")),
+    }
+
+
+def _rubro(r: dict) -> dict:
+    try:
+        afinidad = min(1.0, max(0.0, float(r.get("afinidad", 0.5))))
+    except (TypeError, ValueError):
+        afinidad = 0.5
+    return {**r, "afinidad": afinidad, "por_que": _texto(r.get("por_que"))}
