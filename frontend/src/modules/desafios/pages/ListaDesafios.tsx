@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/layout/EmptyState";
 export function ListaDesafios() {
   return (
     <>
-      <PageHeader titulo="Desafíos prácticos" descripcion="Situaciones reales de pymes. La IA evalúa tu respuesta con una rúbrica y te da feedback." />
+      <PageHeader antetitulo="Tu camino · paso 3 de 5" titulo="Demuestra lo que sabes con un desafío" descripcion="Situaciones reales que proponen las pymes. La IA evalúa tu respuesta con una rúbrica y te da feedback." />
       <EmptyState
         icono={Target}
         titulo="Aún no hay desafíos"

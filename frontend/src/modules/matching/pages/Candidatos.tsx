@@ -69,7 +69,7 @@ export function Candidatos() {
     <>
       <PageHeader
         antetitulo={vacante ? vacante.titulo : vacanteId === "demo" ? "Vacante de prueba" : `Vacante ${vacanteId}`}
-        titulo="Jóvenes con match"
+        titulo="Jóvenes que calzan con esta vacante"
         descripcion="Ordenados por compatibilidad con lo que pide tu vacante, con el porqué de cada match. Sin CV ni fotos."
         accion={<Button asChild><Link to="/pyme/vacantes/nueva">Hablar con el asistente</Link></Button>}
       />

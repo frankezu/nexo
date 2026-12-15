@@ -16,8 +16,9 @@ export function PanelPyme() {
   return (
     <>
       <PageHeader
-        titulo="Panel de tu pyme"
-        descripcion="Tus vacantes y los jóvenes que hacen match."
+        antetitulo="Panel de la pyme"
+        titulo="Tus empleos y los jóvenes que calzan"
+        descripcion="Crea un empleo con el asistente IA, revisa quién hace match y suma medallas como Pyme formadora."
       />
       {/* Asistente IA: lo principal de la pyme, por eso va primero y en bloque oscuro. */}
       <section className="relative isolate mb-8 overflow-hidden border-2 border-ink bg-ink p-6 text-[#EDEBDD] shadow-[6px_6px_0_var(--pyme)] sm:p-8">

@@ -72,8 +72,8 @@ export function Derechos() {
   return (
     <>
       <PageHeader
-        antetitulo="Asistente IA"
-        titulo="Tus derechos en el trabajo"
+        antetitulo="Asistente IA · derechos laborales"
+        titulo="¿Es justo lo que te ofrecen?"
         descripcion="Contrato, sueldo mínimo, horas, descuentos y subsidios, explicados en simple y con la ley que lo dice."
         accion={burbujas.length > 1 ? <Button variant="outline" size="sm" onClick={() => setBurbujas([SALUDO])}><RotateCcw /> Empezar de nuevo</Button> : undefined}
       />
