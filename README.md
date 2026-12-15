@@ -165,3 +165,9 @@ vercel.json   Despliegue de front y back en una sola URL
 - Una rama por funcionalidad, PRs cortos y merge a `main` seguido. `main` siempre funciona y se publica solo en Vercel.
 - Primero se acuerda el contrato de la API ([`docs/api.md`](docs/api.md)) para que front y back avancen en paralelo.
 - Todo el equipo tiene que poder explicar el código, aunque se haya escrito con ayuda de IA. Cada carpeta tiene su README con qué hay, por qué y cómo se usa.
+
+## Licencia y datos
+
+El código está bajo licencia [MIT](LICENSE): se puede usar, copiar y modificar citando al equipo.
+
+Los datos de empresas vienen de la nómina pública de personas jurídicas del SII (2025) y las cifras de desempleo, del INE. Los jóvenes postulantes, las vacantes y los casos de la demo son ficticios.
