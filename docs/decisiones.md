@@ -5,8 +5,9 @@ Anota cada decisión importante en una línea: qué se decidió, por qué y qui�
 | Hora | Decisión | Por qué | Quién |
 |---|---|---|---|
 | 10:00 | Estructura del repo y carpeta de Drive | Partir ordenados | Equipo |
-| | Línea elegida: _(completar)_ | | |
+| 11:00 | Línea elegida: 2. Pymes que generan empleo | Afinidad con el Hub y el dato del 48%, más viabilidad | Equipo |
 | | Idea elegida: _(completar, ver docs/ideas.md)_ | | |
+| | Tecnologías: _(completar)_ | | |
 | | Flujo de la demo: _(completar)_ | | |
 
 ## Horario del día

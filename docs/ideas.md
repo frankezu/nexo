@@ -1,5 +1,7 @@
 # Ideas en evaluación
 
+**Línea 2 elegida:** las ideas en juego son 2A a 2D (las de línea 1 quedan como referencia).
+
 Documento completo con ventajas, desventajas y ejemplos de demo en la carpeta de Drive del equipo (01 Idea y alcance).
 
 | Idea | Línea | Resumen |

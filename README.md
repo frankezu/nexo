@@ -9,7 +9,9 @@
 - 24,4% de desocupación en jóvenes de 15 a 24 años, 2,5 veces la tasa nacional (INE, julio a septiembre 2026).
 - 48% del empleo del país está en micro, pequeñas y medianas empresas.
 
-**Línea elegida:** _(completar: 1. Acceso al primer empleo / 2. Pymes que generan empleo)_
+**Línea elegida:** 2. Pymes que generan empleo. ¿Cómo podemos fortalecer a las pymes, con más demanda y nuevas formas de producir, para que generen más y mejores oportunidades laborales para jóvenes?
+
+**Idea:** _(en definición, ver [`docs/ideas.md`](docs/ideas.md))_ · **Tecnologías:** _(por definir)_
 
 Más contexto en [`docs/desafio.md`](docs/desafio.md) y opciones en [`docs/ideas.md`](docs/ideas.md).
 
