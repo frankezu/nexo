@@ -9,6 +9,7 @@ import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
 import { useDictado } from "@/components/voz/dictado";
 import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
 import { TarjetaVacante } from "../components/TarjetaVacante";
+import { Postulantes } from "@/modules/postulantes";
 
 /** Texto con **negritas** (el asistente marca así lo importante). */
 function ConNegritas({ texto }: { texto: string }) {
@@ -211,6 +212,8 @@ export function NuevaVacante() {
                     }
                   />
                 )}
+                {/* Apenas se publica, llegan postulantes con habilidades distintas para que la pyme elija. */}
+                {b.publicada && <Postulantes vacante={b.publicada} recienPublicada={Date.now() - Date.parse(b.publicada.publicada) < 15_000} />}
               </div>
             </li>
           ))}

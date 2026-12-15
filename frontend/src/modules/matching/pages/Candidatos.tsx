@@ -13,6 +13,8 @@ import { jovenesParaVacante, type ResultadoCandidatos } from "../api";
 import { FilaMatch } from "../components/FilaMatch";
 import { perfilesGuardados } from "../registro";
 import { postulaciones, vacantePublicada } from "@/modules/vacantes/api";
+import { Postulantes } from "@/modules/postulantes";
+import { comunaLocal, guardarComunaLocal } from "@/modules/postulantes/api";
 
 // Sugerencias para empezar rápido. Cuando exista POST /api/vacantes/generar, las competencias vienen de la vacante.
 const SUGERIDAS = ["Atención al cliente", "Manejo de caja", "Puntualidad", "Orden", "Trabajo en equipo", "Redes sociales"];
@@ -28,7 +30,7 @@ export function Candidatos() {
     () => JSON.parse(sessionStorage.getItem(clave(vacanteId)) ?? "null") ?? vacantePublicada(vacanteId)?.competencias ?? [],
   );
   const [nueva, setNueva] = useState("");
-  const [comuna, setComuna] = useState("");
+  const [comuna, setComuna] = useState(comunaLocal);
   const [comunas, setComunas] = useState<string[]>([]);
   const [resultado, setResultado] = useState<ResultadoCandidatos | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -75,11 +77,18 @@ export function Candidatos() {
       />
 
       <div className="flex flex-wrap items-start gap-6">
-        {/* Columna principal: la lista de match */}
+        {/* Columna principal: quienes postularon y la lista de match */}
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
+          {competencias.length > 0 && (
+            <Postulantes
+              vacante={{ ...vacante, id: vacanteId ?? "demo", competencias }}
+              comuna={comuna}
+              inicial={6}
+            />
+          )}
           <Card className="gap-2">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg"><Users className="size-4" /> Jóvenes con match</CardTitle>
+              <CardTitle className="flex items-center gap-2 text-lg"><Users className="size-4" /> Jóvenes con perfil en NEXO</CardTitle>
               {resultado && <CardDescription>{resultado.jovenes.length} perfiles revisados.</CardDescription>}
             </CardHeader>
             <CardContent className="space-y-3">
@@ -153,7 +162,10 @@ export function Candidatos() {
                 <select
                   id="comuna-vacante"
                   value={comuna}
-                  onChange={(e) => setComuna(e.target.value)}
+                  onChange={(e) => {
+                    setComuna(e.target.value);
+                    guardarComunaLocal(e.target.value);
+                  }}
                   className="h-11 w-full border-2 border-ink bg-leche px-3 text-base outline-none focus-visible:shadow-boton"
                 >
                   <option value="">Sin comuna</option>

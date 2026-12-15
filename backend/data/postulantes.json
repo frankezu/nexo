@@ -1,0 +1,1921 @@
+[
+ {
+  "id": "pos-01",
+  "nombre": "Camila R.",
+  "edad": 19,
+  "comuna": "Puente Alto",
+  "estudios": "4° medio técnico en administración",
+  "experiencia": "Atendió el almacén de su familia los fines de semana durante dos años.",
+  "mensaje": "Me gusta atender gente y la caja no me complica. Los fines de semana los tengo completos.",
+  "habilidades": [
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Trabajo bajo presión",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Amabilidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "atencion-comercial",
+   "sistemas-pos",
+   "escucha-activa"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-02",
+  "nombre": "Matías G.",
+  "edad": 21,
+  "comuna": "Maipú",
+  "estudios": "Estudia Comunicación Audiovisual (vespertino)",
+  "experiencia": "Maneja el Instagram de la barbería de un amigo: subió de 300 a 2.000 seguidores.",
+  "mensaje": "Hago videos cortos que la gente sí ve. Si me pasas el producto, te armo el contenido.",
+  "habilidades": [
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Edición de video",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Fotografía de productos",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Marketing digital",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Comunicación escrita",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "marketing"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes"
+   ],
+   "franja": "tarde"
+  },
+  "insignias": [
+   "alfabetizacion-digital",
+   "comunicacion-efectiva",
+   "conexion-activa"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-03",
+  "nombre": "Valentina S.",
+  "edad": 18,
+  "comuna": "La Pintana",
+  "estudios": "Egresada de 4° medio",
+  "experiencia": "Voluntaria en la olla común de su barrio: cocinaba y servía para 80 personas.",
+  "mensaje": "Es mi primer trabajo, pero soy responsable y aprendo rápido. Puedo cualquier día.",
+  "habilidades": [
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Responsabilidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Cocina",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Higiene y manipulación de alimentos",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Adaptabilidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "cocina",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "mi-primer-empleo",
+   "trabajo-en-equipo",
+   "primer-paso"
+  ],
+  "primer_empleo": true
+ },
+ {
+  "id": "pos-04",
+  "nombre": "Benjamín M.",
+  "edad": 23,
+  "comuna": "San Bernardo",
+  "estudios": "Técnico en logística (incompleto)",
+  "experiencia": "Tres temporadas como peoneta y reponedor en una distribuidora de bebidas.",
+  "mensaje": "Ordeno una bodega en una tarde. Sé llevar el stock en planilla para que no se pierda nada.",
+  "habilidades": [
+   {
+    "nombre": "Control de inventario",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Reposición",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Manejo de Excel",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo bajo presión",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Carga y descarga",
+    "tipo": "tecnica",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "bodega"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "control-de-inventario",
+   "organizacion",
+   "experiencia-adquirida"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-05",
+  "nombre": "Fernanda L.",
+  "edad": 20,
+  "comuna": "Ñuñoa",
+  "estudios": "Estudia Diseño Gráfico",
+  "experiencia": "Diseñó las cartas y el logo de dos cafeterías de su barrio como trabajo freelance.",
+  "mensaje": "Te puedo dejar el local bonito en redes y en papel: afiches, carta y publicaciones.",
+  "habilidades": [
+   {
+    "nombre": "Diseño gráfico",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Fotografía de productos",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Comunicación escrita",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Orden y prolijidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Inglés",
+    "tipo": "tecnica",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "marketing",
+   "diseno"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "martes",
+    "jueves",
+    "sábado"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "alfabetizacion-digital",
+   "adaptabilidad",
+   "talento-compartido"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-06",
+  "nombre": "Diego P.",
+  "edad": 22,
+  "comuna": "Estación Central",
+  "estudios": "Estudia Ingeniería en Informática",
+  "experiencia": "Arregla computadores de vecinos y armó la planilla de ventas de la ferretería de su tío.",
+  "mensaje": "Si tu negocio tiene planillas desordenadas o una página que no funciona, eso lo arreglo yo.",
+  "habilidades": [
+   {
+    "nombre": "Programación",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Manejo de Excel",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Soporte computacional",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Resolución de problemas",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Comunicación escrita",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 2
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "tecnologia",
+   "administracion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes"
+   ],
+   "franja": "tarde"
+  },
+  "insignias": [
+   "programacion",
+   "manejo-de-excel",
+   "alfabetizacion-digital"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-07",
+  "nombre": "Javiera T.",
+  "edad": 19,
+  "comuna": "Recoleta",
+  "estudios": "4° medio, cursos online de ventas",
+  "experiencia": "Tiene un emprendimiento de ropa usada por Instagram: vende, despacha y responde mensajes.",
+  "mensaje": "Sé vender por WhatsApp y en persona. Me encanta convencer a un cliente indeciso.",
+  "habilidades": [
+   {
+    "nombre": "Ventas",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención por WhatsApp",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Fotografía de productos",
+    "tipo": "tecnica",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "ventas",
+   "marketing",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "miércoles",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "atencion-comercial",
+   "conexion-activa",
+   "nuevas-oportunidades"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-08",
+  "nombre": "Tomás V.",
+  "edad": 24,
+  "comuna": "Quilicura",
+  "estudios": "Técnico en mecánica automotriz",
+  "experiencia": "Dos años de repartidor en bicicleta y moto para apps de delivery.",
+  "mensaje": "Conozco bien el sector norte. Llego a la hora y los pedidos llegan bien.",
+  "habilidades": [
+   {
+    "nombre": "Reparto",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Planificación de rutas",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Trabajo bajo presión",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Responsabilidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "reparto"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "tarde"
+  },
+  "insignias": [
+   "permanencia-laboral",
+   "experiencia-adquirida",
+   "primer-mes"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-09",
+  "nombre": "Antonia C.",
+  "edad": 20,
+  "comuna": "La Florida",
+  "estudios": "Curso de barismo (OTEC)",
+  "experiencia": "Hizo un reemplazo de verano en una cafetería de mall: caja, café y mesas.",
+  "mensaje": "Me muevo rápido cuando hay fila y no pierdo la sonrisa. Sé preparar café de especialidad.",
+  "habilidades": [
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Preparación de café",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Higiene y manipulación de alimentos",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo bajo presión",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Amabilidad",
+    "tipo": "blanda",
+    "nivel": 5
+   }
+  ],
+  "roles": [
+   "atencion",
+   "cocina"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "atencion-comercial",
+   "primer-mes",
+   "trabajo-en-equipo"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-10",
+  "nombre": "Sebastián A.",
+  "edad": 18,
+  "comuna": "Lo Espejo",
+  "estudios": "Liceo técnico, especialidad electricidad",
+  "experiencia": "Ayuda a su abuelo en arreglos de la casa y del barrio: enchufes, llaves y muebles.",
+  "mensaje": "Quiero mi primer trabajo para seguir estudiando. Soy bueno con las manos y no me pierdo.",
+  "habilidades": [
+   {
+    "nombre": "Electricidad básica",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Reparaciones",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Resolución de problemas",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Ganas de aprender",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "mantencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "tarde"
+  },
+  "insignias": [
+   "mi-primer-empleo",
+   "primer-paso"
+  ],
+  "primer_empleo": true
+ },
+ {
+  "id": "pos-11",
+  "nombre": "Isidora F.",
+  "edad": 21,
+  "comuna": "Providencia",
+  "estudios": "Estudia Turismo, inglés avanzado",
+  "experiencia": "Guía voluntaria en el Barrio Lastarria para turistas extranjeros.",
+  "mensaje": "Atiendo en español e inglés. Si llegan turistas a tu local, conmigo se quedan.",
+  "habilidades": [
+   {
+    "nombre": "Inglés",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Comunicación oral",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Organización",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Adaptabilidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "atencion",
+   "turismo"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "comunicacion-efectiva",
+   "escucha-activa",
+   "adaptabilidad"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-12",
+  "nombre": "Joaquín H.",
+  "edad": 22,
+  "comuna": "Pudahuel",
+  "estudios": "Curso de construcción en seco (SENCE)",
+  "experiencia": "Trabajó como ayudante en obras y en la bodega de una ferretería grande.",
+  "mensaje": "Sé de herramientas y materiales: puedo orientar al cliente y dejar la bodega al día.",
+  "habilidades": [
+   {
+    "nombre": "Conocimiento de herramientas",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Control de inventario",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Carga y descarga",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 2
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "bodega",
+   "ventas"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "control-de-inventario",
+   "experiencia-adquirida"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-13",
+  "nombre": "Martina E.",
+  "edad": 19,
+  "comuna": "Peñalolén",
+  "estudios": "Curso de peluquería y estética",
+  "experiencia": "Corta el pelo y hace manicure a vecinas en su casa; agenda las horas por WhatsApp.",
+  "mensaje": "Ordeno la agenda, recibo a las clientas y me encanta que se vayan contentas.",
+  "habilidades": [
+   {
+    "nombre": "Peluquería y estética",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Manejo de agenda",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Amabilidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Higiene",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "belleza",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "atencion-comercial",
+   "primer-paso"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-14",
+  "nombre": "Nicolás B.",
+  "edad": 23,
+  "comuna": "Renca",
+  "estudios": "Técnico en gastronomía",
+  "experiencia": "Un año y medio de ayudante de cocina en una picada de Independencia.",
+  "mensaje": "En la cocina con todo lleno estoy en mi salsa. Sé de cortes, frituras y orden de la cocina.",
+  "habilidades": [
+   {
+    "nombre": "Cocina",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Higiene y manipulación de alimentos",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo bajo presión",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "cocina"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "permanencia-laboral",
+   "trabajo-en-equipo",
+   "primer-mes"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-15",
+  "nombre": "Catalina N.",
+  "edad": 20,
+  "comuna": "Santiago",
+  "estudios": "Técnico en administración de empresas",
+  "experiencia": "Hizo su práctica en una contadora: boletas, facturas y planillas de sueldos.",
+  "mensaje": "Si tienes papeles y boletas por todos lados, te los dejo ordenados y al día.",
+  "habilidades": [
+   {
+    "nombre": "Manejo de Excel",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Organización",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Comunicación escrita",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención telefónica",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Emisión de boletas y facturas",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Responsabilidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "administracion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "manejo-de-excel",
+   "organizacion",
+   "trayectoria-en-desarrollo"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-16",
+  "nombre": "Vicente O.",
+  "edad": 19,
+  "comuna": "Cerro Navia",
+  "estudios": "4° medio, aprendió edición por su cuenta",
+  "experiencia": "Tiene un canal de TikTok de recetas baratas con 15 mil seguidores.",
+  "mensaje": "Sé qué hace que un video se comparta. Puedo hacer que tu negocio aparezca en TikTok.",
+  "habilidades": [
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Edición de video",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Fotografía de productos",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Comunicación oral",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Programación",
+    "tipo": "tecnica",
+    "nivel": 2
+   }
+  ],
+  "roles": [
+   "marketing"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "tarde"
+  },
+  "insignias": [
+   "conexion-activa",
+   "alfabetizacion-digital",
+   "mi-primer-empleo"
+  ],
+  "primer_empleo": true
+ },
+ {
+  "id": "pos-17",
+  "nombre": "Florencia D.",
+  "edad": 24,
+  "comuna": "Macul",
+  "estudios": "4° medio, cursos de emprendimiento",
+  "experiencia": "Cinco años vendiendo en la feria libre con su familia: frutas, caja y proveedores.",
+  "mensaje": "Vendo, cuadro la caja y negocio con proveedores. Los días de mucha gente son los míos.",
+  "habilidades": [
+   {
+    "nombre": "Ventas",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo bajo presión",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Negociación",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "ventas",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "atencion-comercial",
+   "experiencia-adquirida",
+   "permanencia-laboral"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-18",
+  "nombre": "Agustín R.",
+  "edad": 21,
+  "comuna": "La Granja",
+  "estudios": "Curso de panadería y pastelería",
+  "experiencia": "Ayudante en la panadería del barrio en vacaciones: amasado, horno y mesón.",
+  "mensaje": "Madrugar no me cuesta. Sé de amasado, horno y atención en el mesón.",
+  "habilidades": [
+   {
+    "nombre": "Panadería y pastelería",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Higiene y manipulación de alimentos",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "cocina",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "primer-mes",
+   "trabajo-en-equipo"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-19",
+  "nombre": "Constanza M.",
+  "edad": 22,
+  "comuna": "San Miguel",
+  "estudios": "Estudia Pedagogía, dirigente scout",
+  "experiencia": "Organiza campamentos y ferias para 60 personas con su grupo scout.",
+  "mensaje": "Organizo equipos y eventos. Si viene un día peak, te armo el plan y lo saco adelante.",
+  "habilidades": [
+   {
+    "nombre": "Liderazgo",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Comunicación oral",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Organización de eventos",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Resolución de problemas",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "eventos",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "liderazgo",
+   "comunicacion-efectiva",
+   "escucha-activa"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-20",
+  "nombre": "Bastián J.",
+  "edad": 18,
+  "comuna": "El Bosque",
+  "estudios": "Recién egresado de 4° medio",
+  "experiencia": "Sin experiencia laboral; ayuda a su mamá con el negocio de sopaipillas los sábados.",
+  "mensaje": "Busco mi primera pega. Soy puntual, me adapto y hago lo que haga falta.",
+  "habilidades": [
+   {
+    "nombre": "Adaptabilidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Ganas de aprender",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Reposición",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Manejo de computador",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "atencion",
+   "bodega"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "mi-primer-empleo",
+   "primer-paso",
+   "nuevas-oportunidades"
+  ],
+  "primer_empleo": true
+ },
+ {
+  "id": "pos-21",
+  "nombre": "Emilia Q.",
+  "edad": 20,
+  "comuna": "Independencia",
+  "estudios": "Técnico en farmacia (en curso)",
+  "experiencia": "Práctica en una farmacia de barrio: mesón, caja y reposición.",
+  "mensaje": "Tengo paciencia con los clientes mayores y manejo bien el sistema de ventas.",
+  "habilidades": [
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Sistemas de punto de venta",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Responsabilidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Paciencia",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Reposición",
+    "tipo": "tecnica",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes"
+   ],
+   "franja": "tarde"
+  },
+  "insignias": [
+   "sistemas-pos",
+   "escucha-activa",
+   "primer-mes"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-22",
+  "nombre": "Lucas F.",
+  "edad": 23,
+  "comuna": "Ñuñoa",
+  "estudios": "Estudia Fotografía",
+  "experiencia": "Hace fotos de producto para tiendas online y emprendimientos de amigos.",
+  "mensaje": "Con buenas fotos tu producto se vende solo. Las edito y te las dejo listas para redes.",
+  "habilidades": [
+   {
+    "nombre": "Fotografía de productos",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Edición de fotos",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Diseño gráfico",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Comunicación escrita",
+    "tipo": "blanda",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "marketing",
+   "diseno"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "miércoles",
+    "viernes"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "alfabetizacion-digital",
+   "talento-compartido"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-23",
+  "nombre": "Josefa A.",
+  "edad": 19,
+  "comuna": "Quinta Normal",
+  "estudios": "Estudia Técnico Veterinario",
+  "experiencia": "Cuida y pasea perros de vecinos; voluntaria en un refugio de animales.",
+  "mensaje": "Me encantan los animales y tengo mucha paciencia. Soy ordenada con la limpieza.",
+  "habilidades": [
+   {
+    "nombre": "Cuidado de animales",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Limpieza y orden",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Paciencia",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Responsabilidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 2
+   }
+  ],
+  "roles": [
+   "mascotas",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "miércoles",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "primer-paso",
+   "escucha-activa"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-24",
+  "nombre": "Maximiliano S.",
+  "edad": 24,
+  "comuna": "Colina",
+  "estudios": "Técnico en logística",
+  "experiencia": "Dos años de bodeguero en un centro de distribución; coordinaba a tres peonetas.",
+  "mensaje": "Sé llevar inventario, armar despachos y coordinar a un equipo chico.",
+  "habilidades": [
+   {
+    "nombre": "Control de inventario",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Manejo de Excel",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Reparto",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Liderazgo",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Planificación",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "bodega",
+   "reparto"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "control-de-inventario",
+   "manejo-de-excel",
+   "permanencia-laboral"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-25",
+  "nombre": "Trinidad P.",
+  "edad": 21,
+  "comuna": "Lo Prado",
+  "estudios": "Técnico en marketing (en curso)",
+  "experiencia": "Trabaja medio tiempo en dos pymes: atiende una tienda y lleva las redes de una pastelería.",
+  "mensaje": "Atiendo de día y por la noche te dejo las redes al día. Sé lo que pregunta el cliente.",
+  "habilidades": [
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Comunicación escrita",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Ventas",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "marketing",
+   "atencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "tarde"
+  },
+  "insignias": [
+   "talento-compartido",
+   "atencion-comercial",
+   "conexion-activa"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-26",
+  "nombre": "Gaspar L.",
+  "edad": 20,
+  "comuna": "Huechuraba",
+  "estudios": "Liceo técnico en mecánica",
+  "experiencia": "Arregla bicicletas en un taller del barrio los fines de semana.",
+  "mensaje": "Diagnostico rápido qué tiene una bici o un aparato y explico al cliente qué le pasa.",
+  "habilidades": [
+   {
+    "nombre": "Mecánica básica",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Reparaciones",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Resolución de problemas",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "mantencion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "experiencia-adquirida",
+   "primer-paso"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-27",
+  "nombre": "Amanda V.",
+  "edad": 18,
+  "comuna": "Puente Alto",
+  "estudios": "4° medio artístico",
+  "experiencia": "Pinta murales y hace ilustraciones a pedido para cumpleaños.",
+  "mensaje": "Es mi primer trabajo. Puedo decorar la vitrina, hacer carteles y ayudar en lo que sea.",
+  "habilidades": [
+   {
+    "nombre": "Creatividad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Diseño gráfico",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Dibujo e ilustración",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Redes sociales",
+    "tipo": "tecnica",
+    "nivel": 3
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "marketing",
+   "diseno"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "mi-primer-empleo",
+   "adaptabilidad"
+  ],
+  "primer_empleo": true
+ },
+ {
+  "id": "pos-28",
+  "nombre": "Felipe C.",
+  "edad": 22,
+  "comuna": "Maipú",
+  "estudios": "Estudia Ingeniería Comercial (vespertino)",
+  "experiencia": "Garzón en banquetes y matrimonios desde los 18; también en caja de un food truck.",
+  "mensaje": "En los días de más gente es donde mejor rindo. Atiendo rápido y con buena onda.",
+  "habilidades": [
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Trabajo bajo presión",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Manejo de caja",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Comunicación oral",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "atencion",
+   "eventos"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "todo el día"
+  },
+  "insignias": [
+   "atencion-comercial",
+   "trabajo-en-equipo",
+   "permanencia-laboral"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-29",
+  "nombre": "Rocío G.",
+  "edad": 23,
+  "comuna": "La Cisterna",
+  "estudios": "Técnico en contabilidad",
+  "experiencia": "Lleva la contabilidad simple de tres emprendimientos de su familia.",
+  "mensaje": "Ordeno números: boletas, IVA y planillas. Te digo cuánto ganas de verdad cada mes.",
+  "habilidades": [
+   {
+    "nombre": "Manejo de Excel",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Contabilidad básica",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Emisión de boletas y facturas",
+    "tipo": "tecnica",
+    "nivel": 5
+   },
+   {
+    "nombre": "Organización",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Responsabilidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Atención al cliente",
+    "tipo": "blanda",
+    "nivel": 3
+   }
+  ],
+  "roles": [
+   "administracion"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "miércoles",
+    "viernes"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "manejo-de-excel",
+   "organizacion",
+   "trayectoria-en-desarrollo"
+  ],
+  "primer_empleo": false
+ },
+ {
+  "id": "pos-30",
+  "nombre": "Ignacio T.",
+  "edad": 19,
+  "comuna": "Talagante",
+  "estudios": "4° medio técnico agrícola",
+  "experiencia": "Temporero en un packing de fruta dos veranos seguidos.",
+  "mensaje": "Trabajo duro, llego temprano y me llevo bien con el equipo.",
+  "habilidades": [
+   {
+    "nombre": "Trabajo en equipo",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Carga y descarga",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Puntualidad",
+    "tipo": "blanda",
+    "nivel": 5
+   },
+   {
+    "nombre": "Reposición",
+    "tipo": "tecnica",
+    "nivel": 4
+   },
+   {
+    "nombre": "Orden",
+    "tipo": "blanda",
+    "nivel": 4
+   },
+   {
+    "nombre": "Adaptabilidad",
+    "tipo": "blanda",
+    "nivel": 4
+   }
+  ],
+  "roles": [
+   "bodega"
+  ],
+  "disponibilidad": {
+   "dias": [
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo"
+   ],
+   "franja": "mañana"
+  },
+  "insignias": [
+   "primer-paso",
+   "nuevas-oportunidades"
+  ],
+  "primer_empleo": false
+ }
+]
