@@ -1,44 +1,74 @@
-import { ArrowRight, Store, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { useCuenta } from "@/components/cuenta/CuentaContext";
+import { ArrowRight } from "lucide-react";
+import { useCuenta, type Rol } from "@/components/cuenta/CuentaContext";
+import { cn } from "@/lib/utils";
 
+const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: string; botonColor: string }[] = [
+  {
+    rol: "joven",
+    titulo: "Soy joven",
+    texto: "Responde situaciones cotidianas, descubre en qué destacas y junta medallas de cada trabajo.",
+    boton: "Descubrir mis habilidades",
+    fondo: "bg-celeste-soft",
+    botonColor: "bg-celeste text-ink",
+  },
+  {
+    rol: "pyme",
+    titulo: "Soy pyme",
+    texto: "Cuenta lo que necesitas con tus palabras. La IA arma el puesto y revisa que cumpla la ley.",
+    boton: "Crear mi primer puesto",
+    fondo: "bg-burgundy-soft",
+    botonColor: "bg-burgundy text-white",
+  },
+];
+
+const PASOS = [
+  { n: 1, t: "Descubre", d: "Situaciones cotidianas y feedback de la IA." },
+  { n: 2, t: "Conecta", d: "Match explicado con pymes del barrio." },
+  { n: 3, t: "Trabaja", d: "Contrato claro y condiciones dignas." },
+  { n: 4, t: "Sube", d: "Medallas verificadas que abren mejores trabajos." },
+];
+
+/** Portada: elegir rol. Estructura de la maqueta F1 del diseño final. */
 export function Inicio() {
   const { cambiarRol } = useCuenta();
   return (
-    <div className="space-y-12">
-      <section className="space-y-4 pt-6 text-center">
-        <Badge variant="secondary" className="mx-auto">Pymes que generan empleo</Badge>
-        <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">
-          El primer trabajo no pide CV. <span className="text-primary">Pide demostrar lo que sabes.</span>
-        </h1>
-        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-          NEXO conecta a pymes pequeñas con jóvenes de 18 a 24 años a través de desafíos prácticos evaluados con IA y un pasaporte de habilidades que crece con cada experiencia.
+    <div className="flex flex-col gap-8 sm:gap-10">
+      <section className="flex max-w-4xl flex-col items-start gap-4">
+        <span className="border-2 border-ink bg-burro px-3 py-1 text-xs font-extrabold tracking-[0.06em] uppercase">Pymes que generan empleo</span>
+        <h1 className="font-display text-[40px] leading-[44px] font-extrabold sm:text-[64px] sm:leading-[68px]">Sin experiencia no es sin talento.</h1>
+        <p className="max-w-3xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-[30px]">
+          La pyme abre su primer puesto con ayuda de la IA y en condiciones dignas. El joven gana medallas verificadas por cada trabajo que completa.
         </p>
       </section>
 
       <section className="grid gap-6 md:grid-cols-2">
-        <Card className="transition-shadow hover:shadow-md">
-          <CardHeader>
-            <div className="mb-2 w-fit rounded-lg bg-secondary p-2 text-secondary-foreground"><Store className="size-5" /></div>
-            <CardTitle className="text-xl">Soy una pyme</CardTitle>
-            <CardDescription>Cuenta qué necesitas con tus palabras. La IA arma la vacante y te muestra jóvenes que ya demostraron que pueden.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button onClick={() => cambiarRol("pyme")}>Entrar como pyme <ArrowRight /></Button>
-          </CardContent>
-        </Card>
-        <Card className="transition-shadow hover:shadow-md">
-          <CardHeader>
-            <div className="mb-2 w-fit rounded-lg bg-accent p-2 text-accent-foreground"><Sparkles className="size-5" /></div>
-            <CardTitle className="text-xl">Soy joven</CardTitle>
-            <CardDescription>Descubre tus habilidades con situaciones cotidianas, resuelve desafíos y sube de nivel tu pasaporte.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button variant="secondary" onClick={() => cambiarRol("joven")}>Entrar como joven <ArrowRight /></Button>
-          </CardContent>
-        </Card>
+        {LADOS.map((l) => (
+          <div key={l.rol} className={cn("flex flex-col items-start gap-3 border-2 border-ink p-6 shadow-dura sm:p-8", l.fondo)}>
+            <span className="text-xs font-bold tracking-[0.06em] uppercase">Entrar como</span>
+            <h2 className="font-display text-[32px] leading-9 font-extrabold sm:text-4xl">{l.titulo}</h2>
+            <p className="text-[17px] leading-[26px]">{l.texto}</p>
+            <button
+              type="button"
+              onClick={() => cambiarRol(l.rol)}
+              className={cn(
+                "mt-2 inline-flex min-h-12 items-center gap-2 border-2 border-ink px-5 text-base font-bold shadow-boton transition-[transform,box-shadow] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+                l.botonColor,
+              )}
+            >
+              {l.boton} <ArrowRight className="size-4" />
+            </button>
+          </div>
+        ))}
+      </section>
+
+      <section aria-label="Cómo funciona" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {PASOS.map((p) => (
+          <div key={p.n} className="flex flex-col gap-1 border-2 border-ink bg-white p-5">
+            <span className="font-display text-[32px] leading-9 font-extrabold text-celeste-strong">{p.n}</span>
+            <strong className="text-[17px]">{p.t}</strong>
+            <span className="text-[15px] leading-[22px] text-muted-foreground">{p.d}</span>
+          </div>
+        ))}
       </section>
     </div>
   );

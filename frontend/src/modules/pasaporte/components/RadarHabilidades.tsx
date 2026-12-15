@@ -6,8 +6,8 @@ export type Habilidad = { nombre: string; nivel: number };
 export function RadarHabilidades({ datos }: { datos: Habilidad[] }) {
   return (
     <ResponsiveContainer width="100%" height={280}>
-      <RadarChart data={datos} outerRadius="75%">
-        <PolarGrid stroke="var(--border)" />
+      <RadarChart data={datos} outerRadius="62%">
+        <PolarGrid stroke="#D9CBCE" />
         <PolarAngleAxis dataKey="nombre" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
         <PolarRadiusAxis domain={[0, 5]} tick={false} axisLine={false} />
         <Radar dataKey="nivel" stroke="var(--primary)" fill="var(--primary)" fillOpacity={0.25} />
