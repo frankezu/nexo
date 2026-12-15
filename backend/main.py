@@ -1,26 +1,28 @@
-import os
-
+"""Punto de entrada de la API de NEXO. Vercel busca la variable `app` en este archivo."""
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-import ia
-import pymes
-from routers import evaluacion, match
+from core.config import settings
+from modules import ROUTERS
 
-app = FastAPI(title="Hackatón 2026: habilidades jóvenes x pymes")
+app = FastAPI(
+    title="NEXO API",
+    description="Marketplace entre pymes y jóvenes sin CV. Datos ficticios.",
+    version="0.1.0",
+)
 
-origenes = os.getenv("CORS_ORIGINS", "*").split(",")
-app.add_middleware(CORSMiddleware, allow_origins=origenes, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-app.include_router(evaluacion.router)
-app.include_router(match.router)
 
-
-@app.get("/api/health")
+@app.get("/api/health", tags=["health"])
 def health():
-    return {
-        "status": "ok",
-        "demo_mode": ia.modo_demo(),
-        "modelo": ia.DEEPSEEK_MODEL,
-        "pymes": len(pymes.cargar()),
-    }
+    return {"status": "ok", "demo_mode": settings.demo_mode, "ia": settings.ia_disponible}
+
+
+for router in ROUTERS:
+    app.include_router(router)

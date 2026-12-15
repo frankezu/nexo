@@ -44,17 +44,19 @@ _(completar: qué modelo o técnica se usa, para qué, y por qué es el centro d
 ## Cómo ejecutarlo
 
 ```bash
-# 1. Variables de entorno
-cp .env.example .env   # y completar los valores
-
-# 2. Backend
+# Backend (FastAPI) en http://localhost:8000, docs en /docs
 cd backend
-# (completar: instalar dependencias y comando para levantar)
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 
-# 3. Frontend
+# Frontend (React + Vite) en http://localhost:5173, en otra terminal
 cd frontend
-# (completar: instalar dependencias y comando para levantar)
+npm install
+npm run dev
 ```
+
+Despliegue: un solo proyecto de Vercel desde la raíz del repo. El archivo [`vercel.json`](vercel.json) usa Vercel Services: `/api/*` va al backend y todo lo demás al frontend, con una sola URL. Detalle en [`docs/stack.md`](docs/stack.md).
 
 ## Viabilidad
 _(completar: quién lo usa, quién lo paga o sostiene y cuál sería el primer paso para implementarlo.)_
@@ -71,12 +73,25 @@ _(completar: quién lo usa, quién lo paga o sostiene y cuál sería el primer p
 
 ## Estructura del repositorio
 
+Todo es modular: cada funcionalidad es un módulo en el backend y otro en el frontend, con el mismo nombre.
+
+| Módulo | Backend `backend/modules/` | Frontend `frontend/src/modules/` |
+|---|---|---|
+| Perfil del joven y descubrimiento | `jovenes` | `jovenes` |
+| Perfil de la pyme | `pymes` | `pymes` |
+| Desafíos evaluados con IA | `desafios` | `desafios` |
+| Pasaporte de habilidades | `pasaporte` | `pasaporte` |
+| Medallas por trabajos hechos (joven y pyme) | `medallas` | `medallas` |
+| Condiciones laborales según normativa chilena | `condiciones` | `condiciones` |
+| Vacantes en lenguaje simple con IA | `vacantes` | `vacantes` |
+| Matching explicable | `matching` | `matching` |
+
 ```
-frontend/     Interfaz de usuario
-backend/      API y lógica del servidor
-ml/           Modelos, prompts y análisis de datos
-data/         Datos abiertos o ficticios, con sus fuentes
-docs/         Desafío, ideas, decisiones, contrato de API, pitch y notas
+frontend/     React + Vite + TypeScript + Tailwind + shadcn/ui
+backend/      FastAPI: core/ (config, store, IA) y modules/
+ml/           Pruebas de prompts y análisis de datos
+data/         Fuentes de datos abiertos o ficticios, documentadas
+docs/         Desafío, ideas, stack, decisiones, contrato de API, pitch y notas
 .env.example  Variables de entorno de ejemplo (copiar a .env)
 ```
 

@@ -1,7 +1,28 @@
-# Frontend: Tu Match Pyme
+# Frontend (React + Vite + TypeScript + Tailwind + shadcn/ui)
 
-React + Vite + TypeScript + Tailwind. Flujo: inicio (comuna opcional) → entrevista de 6 preguntas → perfil de habilidades + pymes afines.
+Dueño: _(nombre)_
 
-- Páginas en `src/pages/` (`Inicio`, `Evaluacion`, `Resultado`); llamadas a la API en `src/api.ts`.
-- Local: `npm install && npm run dev` (abre http://localhost:5173). `/api` se redirige al backend en `localhost:8000` (ver `vite.config.ts`).
-- Vercel: proyecto con Root Directory = `frontend`, framework Vite. Variable `VITE_API_URL` = URL del proyecto del backend (sin `/` final).
+## Correr local
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173, /api va al backend en :8000
+```
+
+## Estructura
+```
+src/lib/api.ts              Cliente HTTP (rutas /api relativas)
+src/components/ui/          Componentes shadcn/ui (button, card, badge, input, textarea, label, progress, skeleton)
+src/components/layout/      AppLayout (barra superior), PageHeader, EmptyState
+src/modules/<modulo>/       index.ts (rutas y menú) · api.ts (llamadas) · pages/ · components/
+src/modules/index.ts        Registro de módulos
+src/index.css               Colores de marca (variables CSS)
+```
+
+Módulos: `inicio`, `pymes`, `vacantes`, `matching` (lado pyme) y `jovenes`, `desafios`, `pasaporte` (lado joven). `medallas` y `condiciones` no tienen pantalla propia: exportan componentes que usan las demás.
+Para agregar uno, copiar una carpeta de `src/modules/` y sumarlo en `src/modules/index.ts`. El menú se arma solo.
+
+Más componentes de shadcn/ui: `npx shadcn@latest add dialog` (el `components.json` ya está listo).
+
+## Vercel
+Se despliega junto al backend con el `vercel.json` de la raíz, en la misma URL. No necesita variables.

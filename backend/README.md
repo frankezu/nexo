@@ -1,40 +1,39 @@
-# Backend: evaluación de habilidades + match con pymes
+# Backend (FastAPI)
 
-FastAPI. IA con DeepSeek (modelo `deepseek-flash`, API compatible con OpenAI). Contrato en `docs/api.md`.
-
-| Archivo | Qué hace |
-|---|---|
-| `main.py` | App, CORS, `/api/health` |
-| `routers/evaluacion.py` | Entrevista: siguiente pregunta (2 fijas + 4 generadas por IA) y perfil final |
-| `routers/match.py` | Cruce del perfil con las pymes, lista de comunas |
-| `pymes.py` | Carga `data/pymes.json` (recorte SII) y puntaje del match |
-| `ia.py` | Llamada a DeepSeek en modo JSON |
-| `prompts/` | Prompts de la entrevista y del perfil |
-| `data/demo/perfil.json` | Perfil de ejemplo para modo demo |
+Dueño: _(nombre)_
 
 ## Correr local
 ```bash
 cd backend
-pip install -r requirements.txt uvicorn
-export DEEPSEEK_API_KEY=...   # sin clave funciona en modo demo
-uvicorn main:app --reload --port 8000   # docs en http://localhost:8000/docs
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+Documentación interactiva en http://localhost:8000/docs
+
+## Estructura
+```
+main.py            Crea la app, CORS y registra los módulos (Vercel busca `app` aquí)
+core/config.py     Variables de entorno
+core/store.py      Almacén en memoria desde data/<coleccion>.json (sin base de datos)
+core/ia.py         Cliente de IA compartido (DeepSeek por defecto), con respaldo si falla o DEMO_MODE=true
+modules/<modulo>/  router.py (rutas) · service.py (lógica) · schemas.py (modelos) · prompt.md (si usa IA)
+data/              JSON de cada colección. pymes.json = recorte SII de la RM (copia de data/pymes.json de la raíz: Vercel solo empaqueta backend/)
 ```
 
+Módulos: `jovenes`, `pymes`, `desafios`, `pasaporte`, `medallas`, `vacantes`, `condiciones`, `matching`.
+Para agregar uno, copiar una carpeta de `modules/` y sumarlo en `modules/__init__.py`.
+
 ## Vercel
-Proyecto con Root Directory = `backend` (Vercel detecta FastAPI por `main.py` + `requirements.txt`).
-Variables de entorno (Settings > Environment Variables, nunca en el código):
-- `DEEPSEEK_API_KEY`: clave de DeepSeek.
-- `DEEPSEEK_MODEL` (opcional, por defecto `deepseek-flash`).
-- `DEMO_MODE=true` (opcional): no llama a la IA, usa preguntas de respaldo y el perfil de ejemplo.
-- `CORS_ORIGINS` (opcional): dominio del front, por defecto `*`.
+Se despliega junto al frontend con el `vercel.json` de la raíz. Variables: `IA_API_KEY` (key de DeepSeek), `DEMO_MODE`. Opcionales: `IA_BASE_URL`, `IA_MODELO`.
 
-## Puntaje del match (0 a 100)
-- Rubro SII afín según la IA: afinidad × 50.
-- Una palabra clave del perfil aparece en la actividad o subrubro de la pyme: +25.
-- Misma comuna que la persona: +20.
-- Pyme pequeña o mediana con 5 o más trabajadores: +5.
-- Máximo la mitad de la lista de un mismo rubro, para dar variedad.
-
-Supuesto: el SII dice rubro, tamaño y comuna, no vacantes. El match sugiere pymes donde tus habilidades sirven y que ya contratan, no ofertas confirmadas.
-
-`data/pymes.json` es copia de `data/pymes.json` de la raíz (recorte del SII, ver `data/README.md`): Vercel solo empaqueta lo que está dentro de `backend/`.
+## Entrevista de habilidades y match con pymes
+- `modules/jovenes`: entrevista de 6 preguntas (2 fijas + 4 que propone la IA con `prompt_pregunta.md`) y perfil con `prompt_perfil.md`. Respaldo sin IA: preguntas fijas en `service.py` y `data/demo/jovenes_perfil.json`.
+- `modules/pymes`: carga `data/pymes.json` (10.154 pymes reales del SII, RM) y lista comunas.
+- `modules/matching`: `buscar_pymes` da un puntaje de 0 a 100:
+  - rubro SII afín según la IA: afinidad × 50;
+  - una palabra clave del perfil aparece en la actividad o subrubro: +25;
+  - misma comuna: +20;
+  - pyme pequeña o mediana con 5 o más trabajadores: +5;
+  - máximo la mitad de la lista de un mismo rubro, para dar variedad.
+- Supuesto: el SII dice rubro, tamaño y comuna, no vacantes. El match sugiere pymes donde la persona puede aportar y que ya contratan, no ofertas confirmadas.

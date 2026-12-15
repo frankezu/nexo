@@ -1,2 +1,4 @@
-fastapi
-httpx
+fastapi>=0.115
+openai>=1.50
+pydantic>=2.7
+uvicorn>=0.30

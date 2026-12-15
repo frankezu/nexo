@@ -242,3 +242,10 @@ data/raw/
 .DS_Store
 .vscode/
 .idea/
+
+# El patrón lib/ de Python no aplica al frontend
+!frontend/src/lib/
+*.tsbuildinfo
+
+# Vercel
+.vercel/
