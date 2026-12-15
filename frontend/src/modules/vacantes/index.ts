@@ -5,7 +5,7 @@ import { Ofertas } from "./pages/Ofertas";
 
 export const vacantes: Modulo = {
   id: "vacantes",
-  nav: { label: "Asistente IA", to: "/pyme/vacantes/nueva", lado: "pyme" },
+  nav: { label: "Asistente IA", to: "/pyme/vacantes/nueva", lado: "pyme", destacado: true },
   rutas: [
     { path: "/pyme/vacantes/nueva", element: createElement(NuevaVacante) },
   ],

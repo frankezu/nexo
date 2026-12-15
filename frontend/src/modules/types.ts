@@ -4,5 +4,5 @@ import type { RouteObject } from "react-router-dom";
 export type Modulo = {
   id: string;
   rutas: RouteObject[];
-  nav?: { label: string; to: string; lado: "pyme" | "joven" };
+  nav?: { label: string; to: string; lado: "pyme" | "joven"; /** Se muestra resaltado en el menú (ej.: Asistente IA). */ destacado?: boolean };
 };

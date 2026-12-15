@@ -14,19 +14,19 @@
   --radius: 0rem;
 
   /* Paleta */
-  --ink: #1b1717;          /* noir black: texto, bordes y sombras */
+  --ink: #2b2426;          /* noir suavizado: texto, bordes y sombras */
   --ink-muted: #575450;
-  --espresso: #630000;     /* maroon: marca, logo, bloques oscuros */
+  --espresso: #7d2b33;     /* maroon suavizado: marca, logo, bloques oscuros */
   --surface: #edebdd;      /* cotton */
   --leche: #f8f7f1;        /* tarjetas */
   --arena: #7a7563;        /* detalles, líneas suaves, pendientes */
   --arena-soft: #d9d5c2;
-  --joven: #1b1717;        /* noir black (texto blanco encima) */
-  --joven-strong: #1b1717;
-  --joven-soft: #cdcccc;
-  --pyme: #810100;         /* cherry red */
-  --pyme-dark: #630000;
-  --pyme-soft: #ecd9d9;
+  --joven: #6b6164;        /* humo, noir pastel (texto blanco encima) */
+  --joven-strong: #4f4648;
+  --joven-soft: #e2dcdb;
+  --pyme: #b0444c;         /* cherry pastel (rosewood) */
+  --pyme-dark: #8a3a40;
+  --pyme-soft: #f3e0df;
   --logro: #d6d0b4;        /* cotton oscuro */
   --logro-soft: #efece1;
 
@@ -53,6 +53,8 @@
   --rol-soft: var(--leche);
   --rol-strong: var(--pyme);
   --rol-foreground: var(--surface);
+  /* Footer: también toma el tono del rol (maroon neutro, noir joven, cherry pyme). */
+  --pie: var(--espresso);
 }
 
 /* Joven: noir (texto blanco encima). */
@@ -63,6 +65,7 @@
   --rol-soft: var(--joven-soft);
   --rol-strong: var(--joven-strong);
   --rol-foreground: #ffffff;
+  --pie: var(--joven);
 }
 
 /* Pyme: cherry red (texto blanco). */
@@ -73,6 +76,7 @@
   --rol-soft: var(--pyme-soft);
   --rol-strong: var(--pyme);
   --rol-foreground: #ffffff;
+  --pie: var(--pyme);
 }
 
 @theme inline {

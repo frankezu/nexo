@@ -7,26 +7,10 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { cn } from "@/lib/utils";
 import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
 import { useDictado } from "@/components/voz/dictado";
+import { ConNegritas } from "@/components/chat/ConNegritas";
 import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
 import { TarjetaVacante } from "../components/TarjetaVacante";
 import { Postulantes } from "@/modules/postulantes";
-
-/** Texto con **negritas** (el asistente marca así lo importante). */
-function ConNegritas({ texto }: { texto: string }) {
-  return (
-    <>
-      {texto.split(/(\*\*.+?\*\*|_\(.+?\)_)/g).map((parte, i) =>
-        parte.startsWith("**") ? (
-          <strong key={i} className="font-bold">{parte.slice(2, -2)}</strong>
-        ) : parte.startsWith("_(") ? (
-          <span key={i} className="text-[13px] text-muted-foreground">{parte.slice(1, -1)}</span>
-        ) : (
-          parte
-        ),
-      )}
-    </>
-  );
-}
 
 /** Un mensaje del chat. Los de la IA pueden traer un borrador de vacante o la vacante ya publicada. */
 type Burbuja = Mensaje & { vacante?: Vacante | null; chequeo?: Chequeo | null; publicada?: VacantePublicada; sugerencias?: string[]; pregunta?: boolean };
