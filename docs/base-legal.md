@@ -113,6 +113,10 @@ Por ventas anuales: **micro** hasta 2.400 UF, **pequeña** hasta 25.000 UF y **m
 
 Fuente: [Ley 20.416 (Estatuto Pyme); Código del Trabajo, art. 505 bis](https://www.bcn.cl/leychile/navegar?idNorma=1010668)
 
+## La misma base para los jóvenes
+
+Cada tema tiene también su versión para la persona joven (sus derechos, descuentos, subsidio SUE para el trabajador y dónde reclamar). El joven la usa en **Mis derechos** (`/joven/derechos`, `POST /api/condiciones/asistente`): pregunta dudas o cuenta una oferta ("me ofrecen $15.000 por 8 horas el sábado") y el asistente le dice si es legal, con la ley citada. `GET /api/condiciones/temas?rol=joven` devuelve esa versión.
+
 ## Cómo decide el chatbot
 
 - Si tiene lo necesario (el problema y, para trabajos por días, qué días), **propone la vacante al tiro** con valores legales.
