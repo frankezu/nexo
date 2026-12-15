@@ -1,14 +1,22 @@
 import { useEffect, useState } from "react";
-import { Bot, Loader2 } from "lucide-react";
+import { ArrowLeft, Bot, Loader2, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
 import { generarPerfil, siguientePregunta, type Perfil, type Pregunta, type Respuesta } from "../api";
 
-/** Entrevista adaptativa: 2 preguntas fijas y el resto las genera la IA según lo respondido. */
+/** Una pregunta ya mostrada y lo que se respondió (o el borrador, si se volvió atrás antes de responder). */
+type Paso = { pregunta: Pregunta; respuesta: string };
+
+/**
+ * Entrevista adaptativa: 2 preguntas fijas y el resto las genera la IA según lo respondido.
+ * Se puede volver a cualquier respuesta y cambiarla. Si la respuesta queda igual, se recuperan las
+ * preguntas y respuestas siguientes; si cambia, las siguientes se vuelven a generar.
+ */
 export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respuestas: Respuesta[]) => void }) {
-  const [respuestas, setRespuestas] = useState<Respuesta[]>([]);
+  const [pasos, setPasos] = useState<Paso[]>([]);
+  const [siguientes, setSiguientes] = useState<Paso[]>([]);
   const [pregunta, setPregunta] = useState<Pregunta | null>(null);
   const [texto, setTexto] = useState("");
   const [cargando, setCargando] = useState(true);
@@ -40,11 +48,33 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const respuestas: Respuesta[] = pasos.map((p) => ({ pregunta: p.pregunta.pregunta ?? "", respuesta: p.respuesta }));
+
   function responder(valor: string) {
-    if (!pregunta?.pregunta || !valor.trim()) return;
-    const lista = [...respuestas, { pregunta: pregunta.pregunta, respuesta: valor.trim() }];
-    setRespuestas(lista);
-    avanzar(lista);
+    if (!pregunta?.pregunta || !valor.trim() || cargando) return;
+    const nuevos = [...pasos, { pregunta, respuesta: valor.trim() }];
+    setPasos(nuevos);
+    const [actual, proximo, ...resto] = siguientes;
+    if (actual && actual.respuesta === valor.trim() && proximo) {
+      // Misma respuesta que antes: se recupera la pregunta siguiente sin volver a llamar a la IA.
+      setSiguientes([proximo, ...resto]);
+      setPregunta(proximo.pregunta);
+      setTexto(proximo.respuesta);
+      return;
+    }
+    setSiguientes([]);
+    avanzar(nuevos.map((p) => ({ pregunta: p.pregunta.pregunta ?? "", respuesta: p.respuesta })));
+  }
+
+  /** Vuelve a la respuesta i para cambiarla. Lo posterior queda guardado por si no se cambia. */
+  function editar(i: number) {
+    if (cargando || !pregunta) return;
+    const despues = [...pasos.slice(i), { pregunta, respuesta: texto }, ...siguientes.slice(1)];
+    setSiguientes(despues);
+    setPasos(pasos.slice(0, i));
+    setPregunta(pasos[i].pregunta);
+    setTexto(pasos[i].respuesta);
+    setError(null);
   }
 
   if (analizando) {
@@ -69,15 +99,26 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
         <Progress value={((numero - 1) / total) * 100} />
       </div>
 
-      {respuestas.length > 0 && (
+      {pasos.length > 0 && (
         <ol className="space-y-2 text-sm">
-          {respuestas.map((r, i) => (
-            <li key={i} className="rounded-lg border bg-card p-3">
-              <p className="font-medium">{r.pregunta}</p>
-              <p className="mt-1 text-muted-foreground">{r.respuesta}</p>
+          {pasos.map((p, i) => (
+            <li key={i} className="group flex items-start justify-between gap-3 rounded-lg border bg-card p-3">
+              <div>
+                <p className="font-medium">{p.pregunta.pregunta}</p>
+                <p className="mt-1 text-muted-foreground">{p.respuesta}</p>
+              </div>
+              <Button variant="ghost" size="sm" disabled={cargando} onClick={() => editar(i)} aria-label={`Cambiar respuesta ${i + 1}`}>
+                <Pencil /> Cambiar
+              </Button>
             </li>
           ))}
         </ol>
+      )}
+
+      {siguientes.length > 1 && (
+        <p className="text-xs text-muted-foreground">
+          Si cambias esta respuesta, las preguntas que venían después se vuelven a generar. Si la dejas igual, recuperas lo que ya habías respondido.
+        </p>
       )}
 
       <Card>
@@ -91,8 +132,11 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
             {pregunta.tipo === "opcion" && pregunta.opciones?.length ? (
               <CardContent className="grid gap-2 sm:grid-cols-2">
                 {pregunta.opciones.map((o) => (
-                  <Button key={o} variant="outline" className="h-auto justify-start py-3 text-left whitespace-normal" onClick={() => responder(o)}>{o}</Button>
+                  <Button key={o} variant={o === texto ? "secondary" : "outline"} className="h-auto justify-start py-3 text-left whitespace-normal" onClick={() => responder(o)}>{o}</Button>
                 ))}
+                {pasos.length > 0 && (
+                  <Button variant="ghost" className="w-fit sm:col-span-2" onClick={() => editar(pasos.length - 1)}><ArrowLeft /> Anterior</Button>
+                )}
               </CardContent>
             ) : (
               <form onSubmit={(e) => { e.preventDefault(); responder(texto); }}>
@@ -112,7 +156,10 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
                     placeholder="Escribe con tus palabras, sin miedo a lo informal"
                   />
                 </CardContent>
-                <CardFooter className="justify-end pt-4"><Button disabled={!texto.trim()}>Siguiente</Button></CardFooter>
+                <CardFooter className="justify-between pt-4">
+                  {pasos.length > 0 ? <Button type="button" variant="ghost" onClick={() => editar(pasos.length - 1)}><ArrowLeft /> Anterior</Button> : <span />}
+                  <Button disabled={!texto.trim()}>Siguiente</Button>
+                </CardFooter>
               </form>
             )}
           </>
