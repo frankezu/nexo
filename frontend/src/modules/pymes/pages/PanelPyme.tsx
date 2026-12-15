@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Briefcase, Medal, Plus, Users } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarDays, Medal, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MedallaVacia } from "@/modules/medallas";
@@ -29,6 +29,15 @@ export function PanelPyme() {
           </Card>
         ))}
       </div>
+      <Card className="mb-6 border-primary/40">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <CardTitle className="flex items-center gap-2"><CalendarDays className="size-4 text-primary" /> ¿Qué días te conviene contratar?</CardTitle>
+            <CardDescription>Sube tus ventas diarias en CSV y mira en un calendario qué días se llena tu local.</CardDescription>
+          </div>
+          <Button asChild><Link to="/pyme/demanda">Ver calendario de demanda <ArrowRight /></Link></Button>
+        </CardHeader>
+      </Card>
       <Card className="mb-6">
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Medal className="size-4 text-emerald-600" /> Crecimiento de tu pyme</CardTitle>
