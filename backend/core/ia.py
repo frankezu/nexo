@@ -1,4 +1,4 @@
-"""Cliente de IA compartido por todos los módulos.
+"""Cliente de IA compartido por todos los módulos (DeepSeek por defecto, API compatible con OpenAI).
 
 Cada módulo tiene su prompt en modules/<modulo>/prompt.md y una respuesta de
 respaldo en data/demo/<modulo>.json. Si no hay API key, DEMO_MODE=true o la
@@ -37,16 +37,18 @@ def pedir_json(modulo: str, entrada: dict) -> tuple[dict, str]:
     if not settings.ia_disponible:
         return respaldo(modulo), "respaldo"
     try:
-        import anthropic
+        from openai import OpenAI
 
-        cliente = anthropic.Anthropic(api_key=settings.anthropic_api_key)
-        msg = cliente.messages.create(
-            model=settings.modelo,
-            max_tokens=1500,
-            system=_prompt(modulo),
-            messages=[{"role": "user", "content": json.dumps(entrada, ensure_ascii=False)}],
+        cliente = OpenAI(api_key=settings.ia_api_key, base_url=settings.ia_base_url)
+        resp = cliente.chat.completions.create(
+            model=settings.ia_modelo,
+            messages=[
+                {"role": "system", "content": _prompt(modulo)},
+                {"role": "user", "content": json.dumps(entrada, ensure_ascii=False)},
+            ],
+            temperature=0.3,
         )
-        texto = "".join(b.text for b in msg.content if b.type == "text")
+        texto = resp.choices[0].message.content or ""
         return _extraer_json(texto), "ia"
     except Exception as e:  # noqa: BLE001  la demo debe seguir aunque falle la IA
         log.warning("IA falló en %s: %s. Uso respaldo.", modulo, e)

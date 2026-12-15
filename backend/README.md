@@ -16,7 +16,7 @@ Documentación interactiva en http://localhost:8000/docs
 main.py            Crea la app, CORS y registra los módulos (Vercel busca `app` aquí)
 core/config.py     Variables de entorno
 core/store.py      Almacén en memoria desde data/<coleccion>.json (sin base de datos)
-core/ia.py         Cliente de Claude compartido, con respaldo si falla o DEMO_MODE=true
+core/ia.py         Cliente de IA compartido (DeepSeek por defecto), con respaldo si falla o DEMO_MODE=true
 modules/<modulo>/  router.py (rutas) · service.py (lógica) · schemas.py (modelos) · prompt.md (si usa IA)
 data/              JSON de cada colección (por ahora vacío)
 ```
@@ -25,4 +25,4 @@ Módulos: `jovenes`, `pymes`, `desafios`, `pasaporte`, `medallas`, `vacantes`, `
 Para agregar uno, copiar una carpeta de `modules/` y sumarlo en `modules/__init__.py`.
 
 ## Vercel
-Proyecto con Root Directory = `backend`. Variables: `ANTHROPIC_API_KEY`, `DEMO_MODE`, `CORS_ORIGINS` (URL del front).
+Se despliega junto al frontend con el `vercel.json` de la raíz. Variables: `IA_API_KEY` (key de DeepSeek), `DEMO_MODE`. Opcionales: `IA_BASE_URL`, `IA_MODELO`.

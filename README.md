@@ -56,7 +56,7 @@ npm install
 npm run dev
 ```
 
-Despliegue: dos proyectos de Vercel desde este repo, uno con Root Directory `backend` y otro con `frontend`. Detalle en [`docs/stack.md`](docs/stack.md).
+Despliegue: un solo proyecto de Vercel desde la raíz del repo. El archivo [`vercel.json`](vercel.json) usa Vercel Services: `/api/*` va al backend y todo lo demás al frontend, con una sola URL. Detalle en [`docs/stack.md`](docs/stack.md).
 
 ## Viabilidad
 _(completar: quién lo usa, quién lo paga o sostiene y cuál sería el primer paso para implementarlo.)_

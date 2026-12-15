@@ -9,8 +9,11 @@ def _bool(name: str, default: bool = False) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
-    anthropic_api_key: str = os.getenv("ANTHROPIC_API_KEY", "")
-    modelo: str = os.getenv("NEXO_MODELO", "claude-sonnet-5-5")
+    # Proveedor de IA con API compatible con OpenAI. Por defecto DeepSeek.
+    # Para cambiar de proveedor basta con cambiar estas tres variables.
+    ia_api_key: str = os.getenv("IA_API_KEY", "")
+    ia_base_url: str = os.getenv("IA_BASE_URL", "https://api.deepseek.com")
+    ia_modelo: str = os.getenv("IA_MODELO", "deepseek-flash")
     # DEMO_MODE=true: la IA no se llama y se usan respuestas guardadas en data/demo/.
     demo_mode: bool = _bool("DEMO_MODE")
     cors_origins: list[str] = field(
@@ -19,7 +22,7 @@ class Settings:
 
     @property
     def ia_disponible(self) -> bool:
-        return bool(self.anthropic_api_key) and not self.demo_mode
+        return bool(self.ia_api_key) and not self.demo_mode
 
 
 settings = Settings()
