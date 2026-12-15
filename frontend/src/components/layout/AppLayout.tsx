@@ -67,7 +67,7 @@ function BotonAsistente() {
 function NavRol() {
   const { rol } = useCuenta();
   return (
-    <nav className="order-3 -mx-1 flex min-w-0 basis-full items-center gap-1 overflow-x-auto px-1 pb-1 font-display text-[15px] font-bold tracking-[-0.01em] xl:gap-1.5 xl:text-base [scrollbar-width:none] sm:order-none sm:mx-0 sm:basis-auto sm:flex-1 sm:pb-0">
+    <nav className="order-3 -mx-1 flex min-w-0 basis-full items-center gap-1 overflow-x-auto px-1 pb-1 font-display text-[14px] font-extrabold tracking-[-0.01em] xl:gap-1 xl:text-[17px] [scrollbar-width:none] sm:order-none sm:mx-0 sm:basis-auto sm:flex-1 sm:pb-0">
       {rol &&
         modulos
           .filter((m) => m.nav?.lado === rol && !m.nav.destacado)
@@ -78,8 +78,8 @@ function NavRol() {
               end
               className={({ isActive }) =>
                 cn(
-                  "flex min-h-11 items-center whitespace-nowrap border-2 px-2.5 xl:px-3.5",
-                  isActive ? "border-ink bg-leche shadow-boton" : "border-transparent hover:border-ink hover:bg-leche",
+                  "flex min-h-11 items-center whitespace-nowrap border-2 px-2 xl:px-2.5",
+                  isActive ? "border-ink bg-rol text-rol-foreground shadow-boton" : "border-transparent hover:border-ink hover:bg-leche",
                 )
               }
             >
