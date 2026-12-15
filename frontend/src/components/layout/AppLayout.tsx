@@ -52,7 +52,7 @@ function BotonAsistente() {
       aria-label={m.nav!.label}
       className={({ isActive }) =>
         cn(
-          "flex min-h-11 items-center gap-1.5 whitespace-nowrap border-2 border-ink bg-rol px-3 text-[15px] font-bold text-rol-foreground shadow-boton transition-[transform,box-shadow] hover:brightness-110 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:px-3.5",
+          "flex min-h-11 items-center gap-1.5 whitespace-nowrap border-2 border-ink bg-rol px-3 text-[15px] font-bold text-rol-foreground font-display shadow-boton transition-[transform,box-shadow] hover:brightness-110 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:px-3.5",
           isActive && "underline decoration-2 underline-offset-4",
         )
       }
@@ -67,7 +67,7 @@ function BotonAsistente() {
 function NavRol() {
   const { rol } = useCuenta();
   return (
-    <nav className="order-3 -mx-1 flex min-w-0 basis-full items-center gap-1 overflow-x-auto px-1 pb-1 text-[14px] font-semibold xl:gap-1.5 xl:text-[15px] [scrollbar-width:none] sm:order-none sm:mx-0 sm:basis-auto sm:flex-1 sm:pb-0">
+    <nav className="order-3 -mx-1 flex min-w-0 basis-full items-center gap-1 overflow-x-auto px-1 pb-1 font-display text-[15px] font-bold tracking-[-0.01em] xl:gap-1.5 xl:text-base [scrollbar-width:none] sm:order-none sm:mx-0 sm:basis-auto sm:flex-1 sm:pb-0">
       {rol &&
         modulos
           .filter((m) => m.nav?.lado === rol && !m.nav.destacado)
