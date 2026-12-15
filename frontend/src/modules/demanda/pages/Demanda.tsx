@@ -18,7 +18,7 @@ const COLOR_NIVEL: Record<Nivel, string> = {
   media: "bg-secondary text-secondary-foreground",
   baja: "bg-muted text-muted-foreground",
 };
-const BARRA_NIVEL: Record<Nivel, string> = { alta: "var(--primary)", media: "oklch(0.75 0.1 275)", baja: "oklch(0.88 0.02 265)" };
+const BARRA_NIVEL: Record<Nivel, string> = { alta: "var(--primary)", media: "#89B8D4", baja: "#E4D9D3" };
 
 /** Pyme: sube su CSV de ventas y ve qué días tiene más demanda y cuándo le conviene contratar. */
 export function Demanda() {
@@ -129,7 +129,7 @@ export function Demanda() {
                   ["Costo por día", pesos(resultado.recomendacion.costo_dia)],
                   ["Costo aprox. al mes", pesos(resultado.recomendacion.costo_mes)],
                 ].map(([t, v]) => (
-                  <div key={t} className="rounded-lg bg-secondary/60 p-3">
+                  <div key={t} className="border-2 border-ink bg-burro-soft p-3">
                     <p className="text-xs text-muted-foreground">{t}</p>
                     <p className="text-lg font-bold">{v}</p>
                   </div>
@@ -142,19 +142,19 @@ export function Demanda() {
           {resultado.compartir.length > 0 && (
             <Card className="border-accent">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Handshake className="size-5 text-emerald-700" /> Puesto compartido</CardTitle>
+                <CardTitle className="flex items-center gap-2"><Handshake className="size-5 text-burgundy" /> Puesto compartido</CardTitle>
                 <CardDescription>
                   Estas pymes de {comuna || "tu zona"} tienen sus días altos en otros días. Pueden compartir a la misma persona joven: ella suma más días de trabajo y cada pyme paga solo los suyos.
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-3 md:grid-cols-2">
                 {resultado.compartir.map((s) => (
-                  <div key={s.id} className="rounded-lg border p-3 text-sm">
+                  <div key={s.id} className="border-2 border-ink bg-white p-3 text-sm">
                     <p className="font-semibold">{s.nombre}</p>
                     <p className="text-muted-foreground">Necesita: {s.dias.join(", ")}</p>
                     <p className="mt-1">
                       Juntos: <b>{[...new Set([...resultado.recomendacion.dias, ...s.dias])].length} días</b> para una persona
-                      {s.choque.length > 0 && <span className="text-amber-700"> (se cruzan el {s.choque.join(", ")}: turnos de mañana y tarde)</span>}
+                      {s.choque.length > 0 && <span className="text-burgundy"> (se cruzan el {s.choque.join(", ")}: turnos de mañana y tarde)</span>}
                     </p>
                   </div>
                 ))}

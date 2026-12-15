@@ -12,7 +12,7 @@ const reglasBase: Regla[] = [
 
 const iconos = {
   pendiente: <CircleDashed className="size-4 text-muted-foreground" />,
-  ok: <CircleCheck className="size-4 text-emerald-600" />,
+  ok: <CircleCheck className="size-4 text-burgundy" />,
   falla: <CircleX className="size-4 text-destructive" />,
 };
 

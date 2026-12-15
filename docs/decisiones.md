@@ -25,3 +25,9 @@ Anota cada decisión importante en una línea: qué se decidió, por qué y qui�
 
 **Fuera (solo si sobra tiempo):**
 - 
+
+**Diseño (15-dic, 12:55):**
+- Estilo E "Bloques rectos": esquinas rectas, borde 2px ink, sombra dura. Paleta burdeo #5E101F (pyme), celeste #89B8D4 (joven), mantequilla #EFE4AC (logros).
+- El color del rol va solo en el header y en el botón principal (`<html data-rol>`); el fondo de la página es el mismo para todos.
+- Letras: Schibsted Grotesk (títulos y logo) + Hanken Grotesk (texto). Logo: hexágono N. SVG en `frontend/public/marca/`.
+- La X de fondo (celeste + burdeo cruzados) en la esquina inferior derecha de cada pantalla. Móvil primero, quiebre en 640px.

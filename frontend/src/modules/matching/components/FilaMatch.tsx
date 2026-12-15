@@ -17,15 +17,15 @@ export function FilaMatch({ puntaje, titulo, detalle, porque, extra }: {
 }) {
   const fuerte = puntaje >= MATCH_FUERTE;
   return (
-    <li className="flex items-start gap-4 border-b py-3 last:border-b-0">
+    <li className="flex items-start gap-4 border-b border-[#E4D9D3] py-3.5 last:border-b-0">
       <span
-        className={cn("w-16 shrink-0 rounded-md py-1 text-center text-2xl font-extrabold tabular-nums", fuerte ? "bg-primary/10 text-primary" : "text-muted-foreground")}
+        className={cn("nx-pct w-[76px] shrink-0 py-0.5 text-center", fuerte ? "bg-burgundy-soft text-burgundy" : "bg-white text-muted-foreground")}
         aria-label={`${puntaje}% de match`}
       >
         {puntaje}%
       </span>
       <div className="min-w-0 space-y-1">
-        <p className="font-semibold leading-snug">{titulo}</p>
+        <p className="font-bold leading-snug">{titulo}</p>
         {detalle && <p className="text-xs text-muted-foreground">{detalle}</p>}
         <p className="text-sm text-muted-foreground">{porque}</p>
         {extra}

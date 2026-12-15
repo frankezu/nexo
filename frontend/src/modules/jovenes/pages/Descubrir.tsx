@@ -37,7 +37,7 @@ export function Descubrir() {
       ) : (
         <Card className="mx-auto max-w-xl">
           <CardHeader>
-            <div className="mb-2 w-fit rounded-lg bg-accent p-2 text-accent-foreground"><Sparkles className="size-5" /></div>
+            <div className="mb-2 w-fit border-2 border-ink bg-burro p-2"><Sparkles className="size-5" /></div>
             <CardTitle className="text-xl">6 preguntas, unos 3 minutos</CardTitle>
             <CardDescription>Cuenta lo que has hecho, aunque sea informal: ayudar en el negocio familiar, vender por redes, cuidar a alguien. Todo cuenta.</CardDescription>
           </CardHeader>

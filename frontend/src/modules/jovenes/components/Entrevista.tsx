@@ -127,7 +127,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
   if (analizando) {
     return (
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 py-24 text-center text-muted-foreground animate-in fade-in duration-500">
-        <div className="rounded-full bg-secondary p-4"><Loader2 className="size-8 animate-spin text-primary" /></div>
+        <div className="border-2 border-ink bg-rol-soft p-4"><Loader2 className="size-8 animate-spin text-primary" /></div>
         <p className="text-lg font-medium text-foreground">Listo, ya respondiste todo</p>
         <p>Estamos armando tu perfil con las habilidades que mostraste...</p>
       </div>
@@ -174,11 +174,11 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
                     type="button"
                     onClick={() => responder(o)}
                     className={cn(
-                      "group flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors hover:border-primary hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                      "group flex min-h-13 items-center gap-3 border-2 border-ink bg-white px-4 py-3 text-left text-base font-semibold shadow-boton transition-[transform,box-shadow,background-color] hover:bg-rol-soft active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
                       o === texto && "border-primary bg-secondary",
                     )}
                   >
-                    <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-md border text-xs font-medium text-muted-foreground group-hover:border-primary group-hover:text-primary", o === texto && "border-primary bg-primary text-primary-foreground group-hover:text-primary-foreground")}>
+                    <span className={cn("flex size-6 shrink-0 items-center justify-center border-2 border-ink text-xs font-bold", o === texto && "bg-primary text-primary-foreground")}>
                       {o === texto ? <Check className="size-3.5" /> : i + 1}
                     </span>
                     {o}
@@ -209,7 +209,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
             )}
 
             {recuperable && (
-              <p className="mt-4 rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
+              <p className="mt-4 border-2 border-dashed border-ink bg-white px-3 py-2 text-xs text-muted-foreground">
                 Si dejas esta respuesta igual, recuperas lo que ya habías respondido después. Si la cambias, las preguntas siguientes se vuelven a generar.
               </p>
             )}
@@ -264,8 +264,8 @@ function Pasos({ total, actual, respondidos, adelante, onIr, bloqueado }: {
               aria-current={esActual ? "step" : undefined}
               aria-label={hecho ? `Volver a la pregunta ${i + 1}` : `Pregunta ${i + 1}`}
               className={cn(
-                "block h-2 w-full rounded-full transition-all duration-300",
-                hecho ? "bg-primary hover:opacity-70" : esActual ? "bg-primary/50" : visto ? "bg-primary/25" : "bg-primary/10",
+                "block h-2.5 w-full border-2 border-ink transition-all duration-300",
+                hecho ? "bg-primary hover:opacity-70" : esActual ? "bg-primary/50" : visto ? "bg-primary/25" : "bg-white",
                 tocable && "cursor-pointer",
               )}
             />

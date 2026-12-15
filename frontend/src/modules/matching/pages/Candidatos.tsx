@@ -122,7 +122,7 @@ export function Candidatos() {
                     <li key={c}>
                       <Badge variant="secondary" className="gap-1 py-1 pr-1 text-sm">
                         {c}
-                        <button type="button" aria-label={`Quitar ${c}`} onClick={() => setCompetencias(competencias.filter((x) => x !== c))} className="rounded p-0.5 hover:bg-background">
+                        <button type="button" aria-label={`Quitar ${c}`} onClick={() => setCompetencias(competencias.filter((x) => x !== c))} className="p-0.5 hover:bg-white">
                           <X className="size-3" />
                         </button>
                       </Badge>
@@ -137,7 +137,7 @@ export function Candidatos() {
               </form>
               <div className="flex flex-wrap gap-1.5">
                 {SUGERIDAS.filter((s) => !competencias.includes(s)).map((s) => (
-                  <Button key={s} type="button" variant="ghost" size="sm" className="h-7 border border-dashed px-2 text-xs" onClick={() => agregar(s)}>
+                  <Button key={s} type="button" variant="ghost" size="sm" className="min-h-8 border-2 border-dashed border-ink px-2 text-xs" onClick={() => agregar(s)}>
                     + {s}
                   </Button>
                 ))}
@@ -148,7 +148,7 @@ export function Candidatos() {
                   id="comuna-vacante"
                   value={comuna}
                   onChange={(e) => setComuna(e.target.value)}
-                  className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="h-11 w-full border-2 border-ink bg-white px-3 text-base outline-none focus-visible:shadow-boton"
                 >
                   <option value="">Sin comuna</option>
                   {comunas.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -169,7 +169,7 @@ export function Candidatos() {
             </CardContent>
           </Card>
 
-          <Card className="gap-2 bg-foreground text-background">
+          <Card className="gap-2 bg-burgundy-dark text-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base"><Medal className="size-5" /> Pyme formadora</CardTitle>
             </CardHeader>

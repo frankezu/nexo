@@ -48,6 +48,13 @@ export function CuentaProvider({ children }: { children: ReactNode }) {
     if (deRuta && deRuta !== rol) guardar(deRuta);
   }, [pathname, rol, guardar]);
 
+  // Tono por rol: <html data-rol> cambia el header y el botón principal (ver index.css). En el inicio, neutro.
+  useEffect(() => {
+    const tono = pathname === "/" ? null : (rolDeRuta(pathname) ?? rol);
+    if (tono) document.documentElement.dataset.rol = tono;
+    else delete document.documentElement.dataset.rol;
+  }, [pathname, rol]);
+
   const cambiarRol = useCallback(
     (nuevo: Rol) => {
       guardar(nuevo);

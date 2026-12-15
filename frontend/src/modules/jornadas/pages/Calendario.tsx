@@ -14,8 +14,8 @@ const HOY = fechaISO(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate());
 const COLORES = [
   "bg-primary/15 border-primary/40 text-foreground",
   "bg-accent/40 border-accent text-foreground",
-  "bg-amber-100 border-amber-300 text-foreground",
-  "bg-sky-100 border-sky-300 text-foreground",
+  "bg-burro-soft border-ink text-foreground",
+  "bg-celeste-soft border-ink text-foreground",
 ];
 
 const ESTADO: Record<Jornada["estado"], { texto: string; variante: "default" | "secondary" | "outline" }> = {
@@ -116,7 +116,7 @@ export function Calendario() {
                 <CardContent className="space-y-3">
                   {t.por_pyme.length === 0 && <p className="text-sm text-muted-foreground">Sin jornadas este mes.</p>}
                   {t.por_pyme.map((p) => (
-                    <div key={p.pyme} className={`rounded-lg border p-3 text-sm ${color(p.pyme)}`}>
+                    <div key={p.pyme} className={`border-2 p-3 text-sm ${color(p.pyme)}`}>
                       <p className="font-semibold">{p.pyme}</p>
                       <p>{p.dias} días · {p.horas} h · <b>{pesos(p.ganado)}</b></p>
                     </div>
