@@ -31,7 +31,7 @@ export function Descubrir() {
 
   return (
     <>
-      <PageHeader titulo="Descubre tus habilidades" descripcion="Sin CV. Una conversación corta y la IA arma tu perfil con lo que ya sabes hacer." />
+      <PageHeader antetitulo="Tu camino · paso 1 de 5" titulo="Descubre en qué eres bueno" descripcion="Una entrevista corta con IA, sin CV: respondes situaciones del día a día y te arma un perfil de habilidades que ven las pymes." />
       {empezo ? (
         <Entrevista onTerminar={terminar} />
       ) : (

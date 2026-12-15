@@ -15,6 +15,10 @@ export function Footer() {
           <p className="max-w-sm text-[15px] leading-6 text-[#D6D0B4]">
             Conectamos pymes que necesitan manos con jóvenes que quieren demostrar lo que saben. El primer trabajo no pide CV.
           </p>
+          <p className="inline-flex max-w-sm items-start gap-2 border-2 border-[#EDEBDD] px-3 py-2 text-[13px] leading-5">
+            <span className="shrink-0 bg-logro px-1.5 text-[11px] font-extrabold tracking-[0.06em] text-ink uppercase">Prototipo</span>
+            <span>Esto es un prototipo de hackatón: no hay cuentas reales y los datos son abiertos o ficticios.</span>
+          </p>
         </div>
         {LADOS.map((lado) => (
           <nav key={lado} aria-label={`Enlaces para ${ROLES[lado].titulo}`} className="space-y-3 text-sm">

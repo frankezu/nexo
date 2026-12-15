@@ -9,10 +9,10 @@ type Variante = "color" | "negativo";
 
 /*
  * Logo NEXO "Eslabones": dos anillos enlazados, humo = joven y rosewood = pyme. Nexo significa
- * enlace. La palabra va en minúsculas con Nunito 900, redondeada como la X curva del fondo.
+ * enlace. La palabra va en minúsculas con Sora 600: geométrica, de trazo parejo como los anillos (Franco eligió la 7 de 8).
  */
 const COLORES: Record<Variante, { texto: string; contorno?: string }> = {
-  color: { texto: "#7D2B33" },
+  color: { texto: COLOR_PYME },
   // Sobre el footer de color: contorno cotton para que los anillos se lean.
   negativo: { texto: "#EDEBDD", contorno: "#EDEBDD" },
 };
@@ -55,7 +55,7 @@ export function Isotipo({ size = 36, variante = "color", className }: { size?: n
 /** Palabra "nexo" en la letra del logo. */
 export function Palabra({ variante = "color", className }: { variante?: Variante; className?: string }) {
   return (
-    <span className={cn("font-logo font-black leading-none tracking-[0.01em]", className)} style={{ color: COLORES[variante].texto }}>
+    <span className={cn("font-logo font-semibold leading-none tracking-[0.01em]", className)} style={{ color: COLORES[variante].texto }}>
       nexo
     </span>
   );
