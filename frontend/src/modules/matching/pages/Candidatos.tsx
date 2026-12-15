@@ -12,6 +12,7 @@ import { comunas as pedirComunas } from "@/modules/pymes/api";
 import { jovenesParaVacante, type ResultadoCandidatos } from "../api";
 import { FilaMatch } from "../components/FilaMatch";
 import { perfilesGuardados } from "../registro";
+import { postulaciones, vacantePublicada } from "@/modules/vacantes/api";
 
 // Sugerencias para empezar rápido. Cuando exista POST /api/vacantes/generar, las competencias vienen de la vacante.
 const SUGERIDAS = ["Atención al cliente", "Manejo de caja", "Puntualidad", "Orden", "Trabajo en equipo", "Redes sociales"];
@@ -23,13 +24,17 @@ function clave(vacanteId: string | undefined) {
 /** Pyme: jóvenes ordenados por compatibilidad con la vacante, con el porqué de cada match. Sin CV. */
 export function Candidatos() {
   const { vacanteId } = useParams();
-  const [competencias, setCompetencias] = useState<string[]>(() => JSON.parse(sessionStorage.getItem(clave(vacanteId)) ?? "[]"));
+  const [competencias, setCompetencias] = useState<string[]>(
+    () => JSON.parse(sessionStorage.getItem(clave(vacanteId)) ?? "null") ?? vacantePublicada(vacanteId)?.competencias ?? [],
+  );
   const [nueva, setNueva] = useState("");
   const [comuna, setComuna] = useState("");
   const [comunas, setComunas] = useState<string[]>([]);
   const [resultado, setResultado] = useState<ResultadoCandidatos | null>(null);
   const [error, setError] = useState<string | null>(null);
   const perfiles = useMemo(perfilesGuardados, []);
+  const vacante = useMemo(() => vacantePublicada(vacanteId), [vacanteId]);
+  const postularon = useMemo(() => new Set(postulaciones(vacanteId).map((p) => p.perfilId)), [vacanteId]);
 
   useEffect(() => {
     pedirComunas().then((r) => setComunas(r.comunas)).catch(() => setComunas([]));
@@ -63,10 +68,10 @@ export function Candidatos() {
   return (
     <>
       <PageHeader
-        antetitulo={vacanteId === "demo" ? "Vacante de prueba" : `Vacante ${vacanteId}`}
+        antetitulo={vacante ? vacante.titulo : vacanteId === "demo" ? "Vacante de prueba" : `Vacante ${vacanteId}`}
         titulo="Jóvenes con match"
         descripcion="Ordenados por compatibilidad con lo que pide tu vacante, con el porqué de cada match. Sin CV ni fotos."
-        accion={<Button asChild><Link to="/pyme/vacantes/nueva">Nueva vacante</Link></Button>}
+        accion={<Button asChild><Link to="/pyme/vacantes/nueva">Hablar con el asistente</Link></Button>}
       />
 
       <div className="flex flex-wrap items-start gap-6">
@@ -99,6 +104,7 @@ export function Candidatos() {
                       titulo={j.nombre + (j.rol ? ` · ${j.rol}` : "")}
                       detalle={`${j.cumple} de ${j.total} competencias${j.comuna ? ` · ${j.comuna}` : ""}`}
                       porque={j.motivos.join(". ") + "."}
+                      extra={postularon.has(j.id) ? <Badge variant="accent">Postuló</Badge> : undefined}
                     />
                   ))}
                 </ul>

@@ -56,8 +56,12 @@ def pedir_json(sistema: str, usuario: str, temperatura: float = 0.4) -> dict:
         ],
         "response_format": {"type": "json_object"},
         "temperature": temperatura,
+        "max_tokens": 1200,  # tope de gasto por llamada
         "stream": False,
     }
+    if "deepseek" in settings.ia_base_url:
+        # deepseek-flash piensa por defecto: más lento y más caro. Para la demo no hace falta.
+        cuerpo["thinking"] = {"type": "disabled"}
     try:
         r = httpx.post(
             f"{settings.ia_base_url.rstrip('/')}/chat/completions",

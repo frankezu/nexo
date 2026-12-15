@@ -1,12 +1,31 @@
-"""Vacantes en lenguaje simple generadas por IA, con chequeo de condiciones dignas."""
-from fastapi import APIRouter
+"""Asistente de la pyme: conversa sobre el negocio, propone un empleo juvenil y lo publica
+en el portal solo si pasa el chequeo de condiciones laborales."""
+from fastapi import APIRouter, HTTPException
 
 from modules.vacantes import service
+from modules.vacantes.schemas import PedidoChat, PedidoPublicar
 
 router = APIRouter(prefix="/api/vacantes", tags=["vacantes"])
 
 
+@router.post("/chat")
+def chat(pedido: PedidoChat):
+    """Responde el último mensaje de la pyme. Puede proponer una vacante (con su chequeo legal) o pedir publicarla."""
+    mensajes = [m.model_dump() for m in pedido.mensajes]
+    borrador = pedido.borrador.model_dump() if pedido.borrador else None
+    return service.conversar(mensajes, borrador)
+
+
+@router.post("")
+def publicar(pedido: PedidoPublicar):
+    """Publica la vacante en el portal. Si no cumple la normativa laboral, responde 422 con el detalle."""
+    try:
+        return service.publicar(pedido.vacante.model_dump(), pedido.pyme)
+    except service.NoCumple as e:
+        raise HTTPException(422, {"mensaje": str(e), "condiciones": e.chequeo})
+
+
 @router.get("")
-def estado():
-    """Ruta de ejemplo. Reemplazar por las rutas reales del módulo (ver docs/api.md)."""
-    return service.estado()
+def listar():
+    """Vacantes publicadas en esta instancia del backend (en memoria, se borran al reiniciar)."""
+    return {"vacantes": service.listar()}

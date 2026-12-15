@@ -1,31 +1,36 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Briefcase, CalendarDays, Medal, Plus, Users } from "lucide-react";
+import { ArrowRight, Bot, Briefcase, CalendarDays, Medal, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { MedallaVacia } from "@/modules/medallas";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
+import { perfilesGuardados } from "@/modules/matching";
+import { formatoDias, formatoPago, postulaciones, SelloLegal, vacantesPublicadas } from "@/modules/vacantes";
 
 export function PanelPyme() {
+  const vacantes = vacantesPublicadas();
+  const postulantes = postulaciones();
+  const contadores = [vacantes.length, perfilesGuardados().length, postulantes.length];
   return (
     <>
       <PageHeader
         titulo="Panel de tu pyme"
         descripcion="Tus vacantes y los jóvenes que hacen match."
-        accion={<Button asChild><Link to="/pyme/vacantes/nueva"><Plus /> Nueva vacante</Link></Button>}
+        accion={<Button asChild><Link to="/pyme/vacantes/nueva"><Bot /> Hablar con el asistente</Link></Button>}
       />
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         {[
           { t: "Vacantes activas", i: Briefcase },
           { t: "Jóvenes con match", i: Users },
-          { t: "Feedbacks dados", i: Users },
-        ].map(({ t, i: I }) => (
+          { t: "Postulaciones", i: Users },
+        ].map(({ t, i: I }, n) => (
           <Card key={t} className="gap-2 py-4">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="text-sm font-medium text-muted-foreground">{t}</CardTitle>
               <I className="size-4 text-muted-foreground" />
             </CardHeader>
-            <CardContent className="text-2xl font-bold">—</CardContent>
+            <CardContent className="text-2xl font-bold">{contadores[n] || "—"}</CardContent>
           </Card>
         ))}
       </div>
@@ -48,12 +53,35 @@ export function PanelPyme() {
           <MedallaVacia titulo="Pyme formadora" texto="Al dar feedback a varios jóvenes." />
         </CardContent>
       </Card>
-      <EmptyState
-        icono={Briefcase}
-        titulo="Aún no tienes vacantes"
-        texto="Describe lo que necesitas y la IA la arma por competencias, en lenguaje simple."
-        accion={<Button asChild variant="outline"><Link to="/pyme/vacantes/nueva">Crear la primera</Link></Button>}
-      />
+      {vacantes.length ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Briefcase className="size-4" /> Tus vacantes publicadas</CardTitle>
+            <CardDescription>Empleos que creaste con el asistente. Todos pasaron el chequeo legal.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="divide-y-2 divide-dashed divide-ink border-y-2 border-dashed border-ink">
+              {vacantes.map((v) => (
+                <li key={v.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div className="space-y-1">
+                    <p className="font-bold">{v.titulo}</p>
+                    <p className="text-sm text-muted-foreground">{formatoDias(v.dias)} · {v.horario} · {formatoPago(v)} · {postulantes.filter((p) => p.vacanteId === v.id).length} postulaciones</p>
+                    <SelloLegal />
+                  </div>
+                  <Button variant="outline" size="sm" asChild><Link to={`/pyme/vacantes/${v.id}/candidatos`}>Ver candidatos <ArrowRight /></Link></Button>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      ) : (
+        <EmptyState
+          icono={Briefcase}
+          titulo="Aún no tienes vacantes"
+          texto="Cuéntale al asistente qué le pasa a tu negocio. Si conviene sumar a alguien, arma el empleo y revisa que cumpla la ley."
+          accion={<Button asChild variant="outline"><Link to="/pyme/vacantes/nueva"><Plus /> Crear la primera</Link></Button>}
+        />
+      )}
     </>
   );
 }

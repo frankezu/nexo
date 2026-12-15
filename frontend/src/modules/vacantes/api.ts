@@ -1,4 +1,92 @@
-// Llamadas al módulo vacantes del backend (backend/modules/vacantes). Ver docs/api.md.
-import { api } from "@/lib/api";
+// Asistente de la pyme y portal de vacantes (backend/modules/vacantes y condiciones). Ver docs/api.md.
+// Sin cuentas ni base de datos: las vacantes publicadas y las postulaciones viven en este navegador,
+// así la pyme publica y el joven la ve en el mismo equipo de la demo.
+import { api, post } from "@/lib/api";
+import type { Regla } from "@/modules/condiciones";
 
-export const estado = () => api<{ modulo: string; estado: string }>("/api/vacantes");
+export type Vacante = {
+  titulo: string;
+  rol: string;
+  resumen: string;
+  motivo: string;
+  tareas: string[];
+  competencias: string[];
+  horas_semana: number;
+  dias: string[];
+  horario: string;
+  pago: number;
+  pago_unidad: "mes" | "turno";
+  tipo_contrato: string;
+  desafio: string;
+};
+
+export type Chequeo = { cumple: boolean; sello: string | null; minimo_legal: number; reglas: Regla[]; nota: string };
+
+export type Mensaje = { rol: "pyme" | "ia"; texto: string };
+
+export type RespuestaChat = {
+  respuesta: string;
+  accion: "conversar" | "proponer" | "publicar";
+  vacante: Vacante | null;
+  sugerencias: string[];
+  condiciones: Chequeo | null;
+  fuente: "ia" | "respaldo";
+};
+
+export type VacantePublicada = Vacante & { id: string; pyme: string; publicada: string; sello: string; condiciones: Chequeo };
+
+export type Postulacion = { vacanteId: string; nombre: string; perfilId: string | null; fecha: string };
+
+export const conversar = (mensajes: Mensaje[], borrador: Vacante | null) =>
+  post<RespuestaChat>("/api/vacantes/chat", { mensajes, borrador });
+
+export async function publicar(vacante: Vacante, pyme?: string): Promise<VacantePublicada> {
+  const v = await post<VacantePublicada>("/api/vacantes", { vacante, pyme });
+  const lista = vacantesPublicadas();
+  localStorage.setItem(CLAVE_VACANTES, JSON.stringify([v, ...lista]));
+  // La vista de candidatos lee las competencias de aquí.
+  sessionStorage.setItem(`nexo:vacante:${v.id}:competencias`, JSON.stringify(v.competencias));
+  return v;
+}
+
+export const validar = (v: Partial<Vacante>) => post<Chequeo>("/api/condiciones/validar", v);
+export const valoresLegales = () => api<{ ingreso_minimo: number; valor_hora_minimo: number }>("/api/condiciones");
+
+const CLAVE_VACANTES = "nexo:vacantes";
+const CLAVE_POSTULACIONES = "nexo:postulaciones";
+
+export function vacantesPublicadas(): VacantePublicada[] {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_VACANTES) ?? "[]") as VacantePublicada[];
+  } catch {
+    return [];
+  }
+}
+
+export function vacantePublicada(id: string | undefined) {
+  return vacantesPublicadas().find((v) => v.id === id) ?? null;
+}
+
+export function postulaciones(vacanteId?: string): Postulacion[] {
+  try {
+    const todas = JSON.parse(localStorage.getItem(CLAVE_POSTULACIONES) ?? "[]") as Postulacion[];
+    return vacanteId ? todas.filter((p) => p.vacanteId === vacanteId) : todas;
+  } catch {
+    return [];
+  }
+}
+
+export function postular(p: Omit<Postulacion, "fecha">) {
+  const todas = postulaciones().filter((x) => !(x.vacanteId === p.vacanteId && x.perfilId === p.perfilId));
+  localStorage.setItem(CLAVE_POSTULACIONES, JSON.stringify([...todas, { ...p, fecha: new Date().toISOString() }]));
+}
+
+export function formatoPago(v: Pick<Vacante, "pago" | "pago_unidad">) {
+  return `$${v.pago.toLocaleString("es-CL")} ${v.pago_unidad === "turno" ? "por turno" : "al mes"}`;
+}
+
+export function formatoDias(dias: string[]) {
+  return dias.length === 5 && dias[0] === "lunes" && dias[4] === "viernes"
+    ? "Lunes a viernes"
+    : dias.map((d, i) => (i === 0 ? d[0].toUpperCase() + d.slice(1) : d)).join(", ");
+}

@@ -1,69 +1,215 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, Bot, Loader2, Pencil, RotateCcw, Send, Store, Upload, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { EmptyState } from "@/components/layout/EmptyState";
-import { ChequeoCondiciones } from "@/modules/condiciones";
+import { cn } from "@/lib/utils";
+import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
+import { TarjetaVacante } from "../components/TarjetaVacante";
 
-// TODO: conectar con POST /api/vacantes/generar (IA) y mostrar la vacante y el chequeo de condiciones.
+/** Un mensaje del chat. Los de la IA pueden traer un borrador de vacante o la vacante ya publicada. */
+type Burbuja = Mensaje & { vacante?: Vacante | null; chequeo?: Chequeo | null; publicada?: VacantePublicada; sugerencias?: string[] };
+
+const SALUDO: Burbuja = {
+  rol: "ia",
+  texto: "Hola, soy el asistente de NEXO. Cuéntame qué está pasando en tu negocio y vemos juntos si conviene sumar a una persona joven.",
+  sugerencias: ["Estoy teniendo problemas de ventas, ¿qué me recomiendas?", "El sábado voy a tener mucha venta, necesito a alguien de atención al cliente"],
+};
+
+const CLAVE = "nexo:asistente";
+
+function leer(): Burbuja[] {
+  try {
+    return JSON.parse(sessionStorage.getItem(CLAVE) ?? "null") ?? [SALUDO];
+  } catch {
+    return [SALUDO];
+  }
+}
+
+/**
+ * Asistente de la pyme: la pyme cuenta su problema, la IA recomienda crear un empleo juvenil, arma la vacante,
+ * la pasa por el validador legal y, cuando la pyme dice que sí, la publica en el portal de ofertas.
+ */
 export function NuevaVacante() {
-  const [generando, setGenerando] = useState(false);
+  const [burbujas, setBurbujas] = useState<Burbuja[]>(leer);
+  const [texto, setTexto] = useState("");
+  const [pensando, setPensando] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [sinIA, setSinIA] = useState(false);
+  const fin = useRef<HTMLDivElement>(null);
+  const campo = useRef<HTMLTextAreaElement>(null);
+
+  // El borrador vigente es la última vacante propuesta que todavía no se publica.
+  const ultimaConVacante = [...burbujas].reverse().find((b) => b.vacante || b.publicada);
+  const borrador = ultimaConVacante && !ultimaConVacante.publicada ? ultimaConVacante.vacante ?? null : null;
+  const indiceBorrador = borrador ? burbujas.lastIndexOf(ultimaConVacante!) : -1;
+
+  useEffect(() => {
+    sessionStorage.setItem(CLAVE, JSON.stringify(burbujas));
+    if (burbujas.length > 1) fin.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [burbujas, pensando]);
+
+  async function publicarBorrador(lista: Burbuja[], v: Vacante) {
+    try {
+      const p = await publicar(v);
+      setBurbujas([
+        ...lista,
+        { rol: "ia", texto: "Listo, la publiqué en el portal de empleos de NEXO. Los jóvenes ya la pueden ver y postular con su pasaporte de habilidades, sin CV.", publicada: p },
+      ]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "No se pudo publicar");
+      setBurbujas(lista);
+    }
+  }
+
+  async function enviar(valor: string) {
+    const t = valor.trim();
+    if (!t || pensando) return;
+    setError(null);
+    setTexto("");
+    const lista: Burbuja[] = [...burbujas, { rol: "pyme", texto: t }];
+    setBurbujas(lista);
+    setPensando(true);
+    try {
+      const historial: Mensaje[] = lista.map(({ rol, texto }) => ({ rol, texto }));
+      const r = await conversar(historial, borrador);
+      setSinIA(r.fuente === "respaldo");
+      const nueva: Burbuja = { rol: "ia", texto: r.respuesta, sugerencias: r.sugerencias };
+      const cambio = r.vacante && JSON.stringify(r.vacante) !== JSON.stringify(borrador);
+      if (r.vacante && (r.accion === "proponer" || cambio)) {
+        nueva.vacante = r.vacante;
+        nueva.chequeo = r.condiciones;
+      }
+      const conRespuesta = [...lista, nueva];
+      setBurbujas(conRespuesta);
+      if (r.accion === "publicar" && r.vacante && r.condiciones?.cumple) await publicarBorrador(conRespuesta, r.vacante);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "No pude responder");
+    } finally {
+      setPensando(false);
+    }
+  }
+
+  async function publicarConBoton() {
+    if (!borrador || pensando) return;
+    const lista: Burbuja[] = [...burbujas, { rol: "pyme", texto: "Sí, publícala" }];
+    setBurbujas(lista);
+    setPensando(true);
+    await publicarBorrador(lista, borrador);
+    setPensando(false);
+  }
+
+  function alEnviar(e: FormEvent) {
+    e.preventDefault();
+    enviar(texto);
+  }
+
+  function alTeclear(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      enviar(texto);
+    }
+  }
+
+  function reiniciar() {
+    setBurbujas([SALUDO]);
+    setError(null);
+  }
+
+  const ultima = burbujas[burbujas.length - 1];
 
   return (
     <>
-      <PageHeader titulo="Nueva vacante" descripcion="Cuéntalo como se lo contarías a un vecino. La IA lo convierte en una vacante por competencias." />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>¿Qué necesitas?</CardTitle>
-            <CardDescription>Sin términos técnicos. Qué se hace, cuándo y cuánto pagas.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="necesidad">Descripción</Label>
-              <Textarea id="necesidad" rows={6} placeholder="Ej.: necesito a alguien que me ayude en la mañana..." />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2"><Label htmlFor="horas">Horas por semana</Label><Input id="horas" type="number" /></div>
-              <div className="space-y-2"><Label htmlFor="sueldo">Sueldo mensual (CLP)</Label><Input id="sueldo" type="number" /></div>
-            </div>
-          </CardContent>
-          <CardFooter>
-            <Button onClick={() => setGenerando((g) => !g)}><Wand2 /> Crear vacante con IA</Button>
-          </CardFooter>
-        </Card>
+      <PageHeader
+        antetitulo="Asistente con IA"
+        titulo="¿Qué le pasa a tu negocio?"
+        descripcion="Cuéntalo como se lo contarías a un vecino. Si conviene sumar a alguien, la IA arma el empleo, revisa que cumpla la ley y lo publica."
+        accion={burbujas.length > 1 ? <Button variant="outline" size="sm" onClick={reiniciar}><RotateCcw /> Empezar de nuevo</Button> : undefined}
+      />
 
-        <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Sparkles className="size-4 text-primary" /> Vacante generada</CardTitle>
-              <CardDescription>Título, tareas, habilidades que se piden y desafío práctico sugerido.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {generando ? (
-                <div className="space-y-3"><Skeleton className="h-6 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /><Skeleton className="h-4 w-1/2" /></div>
-              ) : (
-                <EmptyState icono={Sparkles} titulo="Aquí aparecerá tu vacante" texto="Completa la descripción y presiona Crear vacante con IA." />
-              )}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><ShieldCheck className="size-4 text-accent-foreground" /> Condiciones dignas</CardTitle>
-              <CardDescription>Según el Código del Trabajo y la Dirección del Trabajo. Sin esto no se publica.</CardDescription>
-            </CardHeader>
-            <CardContent><ChequeoCondiciones /></CardContent>
-            <CardFooter className="justify-end">
-              <Button variant="outline" asChild><Link to="/pyme/vacantes/demo/candidatos">Publicar y ver candidatos</Link></Button>
-            </CardFooter>
-          </Card>
-        </div>
+      <div className="mx-auto flex max-w-3xl flex-col gap-4">
+        <ol className="flex flex-col gap-4" aria-live="polite">
+          {burbujas.map((b, i) => (
+            <li key={i} className={cn("flex gap-2.5", b.rol === "pyme" && "flex-row-reverse")}>
+              <div className={cn("grid size-9 shrink-0 place-items-center border-2 border-ink", b.rol === "ia" ? "bg-logro" : "bg-pyme text-white")}>
+                {b.rol === "ia" ? <Bot className="size-5" /> : <Store className="size-5" />}
+              </div>
+              <div className={cn("flex min-w-0 flex-col gap-3", b.rol === "pyme" ? "items-end" : "flex-1")}>
+                <p className={cn("max-w-[34rem] border-2 border-ink px-4 py-3 text-[15px] leading-6 whitespace-pre-line", b.rol === "ia" ? "bg-leche" : "bg-pyme-soft")}>
+                  {b.texto}
+                </p>
+
+                {b.vacante && i === indiceBorrador && (
+                  <TarjetaVacante
+                    v={b.vacante}
+                    chequeo={b.chequeo}
+                    acciones={
+                      <>
+                        <Button onClick={publicarConBoton} disabled={!b.chequeo?.cumple || pensando}><Upload /> Sí, publícala</Button>
+                        <Button variant="outline" onClick={() => campo.current?.focus()}><Pencil /> Quiero ajustar algo</Button>
+                      </>
+                    }
+                  />
+                )}
+                {b.vacante && i !== indiceBorrador && (
+                  <p className="text-sm text-muted-foreground">Borrador anterior: {b.vacante.titulo}</p>
+                )}
+
+                {b.publicada && (
+                  <TarjetaVacante
+                    v={b.publicada}
+                    compacta
+                    chequeo={null}
+                    acciones={
+                      <>
+                        <Button asChild><Link to={`/pyme/vacantes/${b.publicada.id}/candidatos`}><Users /> Ver jóvenes con match</Link></Button>
+                        <Button variant="outline" asChild><Link to="/pyme">Ir al panel <ArrowRight /></Link></Button>
+                      </>
+                    }
+                  />
+                )}
+              </div>
+            </li>
+          ))}
+          {pensando && (
+            <li className="flex gap-2.5">
+              <div className="grid size-9 shrink-0 place-items-center border-2 border-ink bg-logro"><Bot className="size-5" /></div>
+              <p className="flex items-center gap-2 border-2 border-ink bg-leche px-4 py-3 text-[15px] text-muted-foreground">
+                <Loader2 className="size-4 animate-spin" /> Pensando...
+              </p>
+            </li>
+          )}
+        </ol>
+
+        {!pensando && ultima.rol === "ia" && !!ultima.sugerencias?.length && (
+          <div className="flex flex-wrap gap-2 pl-11">
+            {ultima.sugerencias.map((s) => (
+              <Button key={s} variant="ghost" size="sm" className="h-auto min-h-9 border-2 border-dashed border-ink py-1.5 text-left whitespace-normal" onClick={() => enviar(s)}>
+                {s}
+              </Button>
+            ))}
+          </div>
+        )}
+
+        {error && <p className="text-sm text-destructive">{error}</p>}
+
+        <form onSubmit={alEnviar} className="sticky bottom-3 z-10 flex items-end gap-2 border-2 border-ink bg-leche p-2 shadow-boton">
+          <label htmlFor="mensaje" className="sr-only">Escribe tu mensaje</label>
+          <Textarea
+            id="mensaje"
+            ref={campo}
+            rows={2}
+            value={texto}
+            onChange={(e) => setTexto(e.target.value)}
+            onKeyDown={alTeclear}
+            placeholder={borrador ? "Ej.: mejor de 10 a 18, o le pago $25.000 el día" : "Ej.: estoy vendiendo poco y no sé qué hacer"}
+            className="min-h-12 resize-none border-0 focus-visible:shadow-none"
+          />
+          <Button type="submit" size="icon" disabled={!texto.trim() || pensando} aria-label="Enviar"><Send /></Button>
+        </form>
+        <div ref={fin} />
+        {sinIA && <p className="text-center text-xs text-muted-foreground">Respondiendo sin IA (modo de respaldo).</p>}
       </div>
     </>
   );
