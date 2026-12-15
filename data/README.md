@@ -21,4 +21,6 @@ Columnas de las pymes: `rut, razon_social, tamano, tramo_ventas, trabajadores, a
 - Sence: cursos y programas de capacitación
 - datos.gob.cl: portal de datos abiertos del Estado
 
+- `backend/data/demanda/*.csv` (panadería, botillería, almacén): ventas diarias **ficticias** de junio a noviembre 2026, generadas con `data/scripts/generar_demanda_ejemplo.py` (patrón semanal + ruido + feriados). Las jornadas del calendario del joven también son ficticias (`backend/modules/jornadas/service.py`).
+
 Datos ficticios: indicar cómo se generaron (script, LLM, a mano) y guardar el script en `ml/` o `data/`.
