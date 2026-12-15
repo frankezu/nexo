@@ -13,6 +13,7 @@ INGRESO_MINIMO = 553_553
 HORAS_MAXIMAS = 42
 HORAS_PARCIAL = 28
 DIAS_MAXIMOS = 6
+HORAS_DIARIAS_MAXIMAS = 10  # art. 28 del Código del Trabajo
 # Valor hora proporcional: sueldo mensual / 30 * 7 / horas semanales (mismo cálculo que el módulo demanda).
 VALOR_HORA_MINIMO = round(INGRESO_MINIMO / 30 * 7 / HORAS_MAXIMAS)
 # Un mes tiene en promedio 30/7 semanas.
@@ -71,12 +72,14 @@ def validar(v: dict) -> dict:
     reglas.append({
         "id": "jornada",
         "texto": f"Jornada dentro del máximo legal de {HORAS_MAXIMAS} horas semanales",
-        "fuente": "Ley 21.561 (40 horas), art. 22 del Código del Trabajo",
-        "estado": "ok" if 0 < horas <= HORAS_MAXIMAS and len(dias) <= DIAS_MAXIMOS else "falla",
+        "fuente": "Ley 21.561 (40 horas), arts. 22 y 28 del Código del Trabajo",
+        "estado": "ok" if 0 < horas <= HORAS_MAXIMAS and len(dias) <= DIAS_MAXIMOS and horas_turno(v) <= HORAS_DIARIAS_MAXIMAS else "falla",
         "detalle": (
             f"{horas:g} h a la semana en {len(dias) or 'ningún'} día{'s' if len(dias) != 1 else ''}."
             + (" Es jornada parcial (hasta 28 h)." if 0 < horas <= HORAS_PARCIAL else "")
+            + (f" Supera el máximo de {HORAS_MAXIMAS} h semanales." if horas > HORAS_MAXIMAS else "")
             + (f" No puede repartirse en más de {DIAS_MAXIMOS} días." if len(dias) > DIAS_MAXIMOS else "")
+            + (f" Son {horas_turno(v):g} h al día y el máximo es {HORAS_DIARIAS_MAXIMAS}." if horas_turno(v) > HORAS_DIARIAS_MAXIMAS else "")
         ),
     })
 
@@ -100,7 +103,10 @@ def validar(v: dict) -> dict:
     })
 
     cumple = all(r["estado"] == "ok" for r in reglas)
+    from modules.condiciones.conocimiento import costo_empleador  # import tardío: conocimiento importa este módulo
+
     return {
+        "costo": costo_empleador(pago, contrato),
         "cumple": cumple,
         "sello": "Cumple con la normativa laboral" if cumple else None,
         "minimo_legal": minimo,

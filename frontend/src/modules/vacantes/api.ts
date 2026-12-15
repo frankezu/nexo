@@ -20,7 +20,8 @@ export type Vacante = {
   desafio: string;
 };
 
-export type Chequeo = { cumple: boolean; sello: string | null; minimo_legal: number; reglas: Regla[]; nota: string };
+export type Costo = { pago: number; tasa: number; cotizaciones: number; total: number };
+export type Chequeo = { cumple: boolean; sello: string | null; minimo_legal: number; reglas: Regla[]; nota: string; costo?: Costo };
 
 export type Mensaje = { rol: "pyme" | "ia"; texto: string };
 

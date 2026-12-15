@@ -10,13 +10,35 @@ import { useDictado } from "@/components/voz/dictado";
 import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
 import { TarjetaVacante } from "../components/TarjetaVacante";
 
+/** Texto con **negritas** (el asistente marca así lo importante). */
+function ConNegritas({ texto }: { texto: string }) {
+  return (
+    <>
+      {texto.split(/(\*\*.+?\*\*|_\(.+?\)_)/g).map((parte, i) =>
+        parte.startsWith("**") ? (
+          <strong key={i} className="font-bold">{parte.slice(2, -2)}</strong>
+        ) : parte.startsWith("_(") ? (
+          <span key={i} className="text-[13px] text-muted-foreground">{parte.slice(1, -1)}</span>
+        ) : (
+          parte
+        ),
+      )}
+    </>
+  );
+}
+
 /** Un mensaje del chat. Los de la IA pueden traer un borrador de vacante o la vacante ya publicada. */
-type Burbuja = Mensaje & { vacante?: Vacante | null; chequeo?: Chequeo | null; publicada?: VacantePublicada; sugerencias?: string[] };
+type Burbuja = Mensaje & { vacante?: Vacante | null; chequeo?: Chequeo | null; publicada?: VacantePublicada; sugerencias?: string[]; pregunta?: boolean };
 
 const SALUDO: Burbuja = {
   rol: "ia",
   texto: "Hola, soy el asistente de NEXO. Cuéntame qué está pasando en tu negocio y vemos juntos si conviene sumar a una persona joven.",
-  sugerencias: ["Estoy teniendo problemas de ventas, ¿qué me recomiendas?", "El sábado voy a tener mucha venta, necesito a alguien de atención al cliente"],
+  sugerencias: [
+    "Estoy teniendo problemas de ventas, ¿qué me recomiendas?",
+    "El sábado voy a tener mucha venta, necesito a alguien de atención al cliente",
+    "Necesito a alguien en atención al cliente",
+    "¿Qué contrato le hago a una persona joven?",
+  ],
 };
 
 const CLAVE = "nexo:asistente";
@@ -79,9 +101,8 @@ export function NuevaVacante() {
       const historial: Mensaje[] = lista.map(({ rol, texto }) => ({ rol, texto }));
       const r = await conversar(historial, borrador);
       setSinIA(r.fuente === "respaldo");
-      const nueva: Burbuja = { rol: "ia", texto: r.respuesta, sugerencias: r.sugerencias };
-      const cambio = r.vacante && JSON.stringify(r.vacante) !== JSON.stringify(borrador);
-      if (r.vacante && (r.accion === "proponer" || cambio)) {
+      const nueva: Burbuja = { rol: "ia", texto: r.respuesta, sugerencias: r.sugerencias, pregunta: r.accion === "conversar" || !r.condiciones?.cumple };
+      if (r.vacante && r.accion === "proponer") {
         nueva.vacante = r.vacante;
         nueva.chequeo = r.condiciones;
       }
@@ -102,6 +123,23 @@ export function NuevaVacante() {
     setPensando(true);
     await publicarBorrador(lista, borrador);
     setPensando(false);
+  }
+
+  /** "Quiero ajustar algo": el asistente pregunta qué cambiar y ofrece atajos según la vacante. */
+  function ajustar() {
+    if (!borrador || pensando) return;
+    const pago = borrador.pago_unidad === "turno" ? "Le pago $30.000 el día" : "Pago $350.000 al mes";
+    const dias = borrador.dias.length >= 4 ? "Mejor 3 días a la semana" : "Agrega el viernes";
+    setBurbujas([
+      ...burbujas,
+      { rol: "pyme", texto: "Quiero ajustar algo" },
+      {
+        rol: "ia",
+        texto: "Dale, ¿qué le cambio? Puedes pedirme **otros días**, **otro horario**, **más o menos horas** o **cambiar el pago**. Escríbelo o dímelo con el micrófono.",
+        sugerencias: [dias, "Mejor de 10 a 18", pago],
+      },
+    ]);
+    campo.current?.focus();
   }
 
   function alEnviar(e: FormEvent) {
@@ -141,7 +179,7 @@ export function NuevaVacante() {
               </div>
               <div className={cn("flex min-w-0 flex-col gap-3", b.rol === "pyme" ? "items-end" : "flex-1")}>
                 <p className={cn("max-w-[34rem] border-2 border-ink px-4 py-3 text-[15px] leading-6 whitespace-pre-line", b.rol === "ia" ? "bg-leche" : "bg-pyme-soft")}>
-                  {b.texto}
+                  {b.rol === "ia" ? <ConNegritas texto={b.texto} /> : b.texto}
                 </p>
 
                 {b.vacante && i === indiceBorrador && (
@@ -151,7 +189,7 @@ export function NuevaVacante() {
                     acciones={
                       <>
                         <Button onClick={publicarConBoton} disabled={!b.chequeo?.cumple || pensando}><Upload /> Sí, publícala</Button>
-                        <Button variant="outline" onClick={() => campo.current?.focus()}><Pencil /> Quiero ajustar algo</Button>
+                        <Button variant="outline" onClick={ajustar} disabled={pensando}><Pencil /> Quiero ajustar algo</Button>
                       </>
                     }
                   />
@@ -187,12 +225,21 @@ export function NuevaVacante() {
         </ol>
 
         {!pensando && ultima.rol === "ia" && !!ultima.sugerencias?.length && (
-          <div className="flex flex-wrap gap-2 pl-11">
-            {ultima.sugerencias.map((s) => (
-              <Button key={s} variant="ghost" size="sm" className="h-auto min-h-9 border-2 border-dashed border-ink py-1.5 text-left whitespace-normal" onClick={() => enviar(s)}>
-                {s}
-              </Button>
-            ))}
+          <div className="space-y-2 pl-11">
+            {ultima.pregunta && <p className="text-sm font-bold">Elige una opción o escríbelo con tus palabras:</p>}
+            <div className="flex flex-wrap gap-2">
+              {ultima.sugerencias.map((s) => (
+                <Button
+                  key={s}
+                  variant={ultima.pregunta ? "outline" : "ghost"}
+                  size="sm"
+                  className={cn("h-auto min-h-9 py-1.5 text-left whitespace-normal", !ultima.pregunta && "border-2 border-dashed border-ink")}
+                  onClick={() => enviar(s)}
+                >
+                  {s}
+                </Button>
+              ))}
+            </div>
           </div>
         )}
 
