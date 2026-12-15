@@ -1,4 +1,5 @@
 import { NavLink, Outlet, ScrollRestoration } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 import { modulos } from "@/modules";
 import { cn } from "@/lib/utils";
 import { CuentaProvider, useCuenta } from "@/components/cuenta/CuentaContext";
@@ -47,11 +48,16 @@ function NavRol() {
               end
               className={({ isActive }) =>
                 cn(
-                  "flex min-h-11 items-center whitespace-nowrap border-2 px-3.5",
-                  isActive ? "border-ink bg-leche shadow-boton" : "border-transparent hover:border-ink hover:bg-leche",
+                  "flex min-h-11 items-center gap-1.5 whitespace-nowrap border-2 px-3.5",
+                  m.nav!.destacado
+                    ? cn("border-ink bg-pyme font-bold text-white shadow-boton hover:brightness-110", isActive && "underline decoration-2 underline-offset-4")
+                    : isActive
+                      ? "border-ink bg-leche shadow-boton"
+                      : "border-transparent hover:border-ink hover:bg-leche",
                 )
               }
             >
+              {m.nav!.destacado && <Sparkles className="size-4" aria-hidden />}
               {m.nav!.label}
             </NavLink>
           ))}
