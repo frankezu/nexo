@@ -4,7 +4,7 @@ import { pymes } from "./pymes";
 import { demanda } from "./demanda";
 import { vacantes, ofertas } from "./vacantes";
 import { matching } from "./matching";
-import { jovenes } from "./jovenes";
+import { inicioJoven, jovenes } from "./jovenes";
 import { jornadas } from "./jornadas";
 import { desafios } from "./desafios";
 import { pasaporte } from "./pasaporte";
@@ -13,4 +13,4 @@ import { condiciones } from "./condiciones";
 import { postulantes } from "./postulantes";
 import type { Modulo } from "./types";
 
-export const modulos: Modulo[] = [inicio, pymes, demanda, vacantes, matching, jovenes, ofertas, condiciones, desafios, pasaporte, jornadas, medallas, postulantes];
+export const modulos: Modulo[] = [inicio, pymes, demanda, vacantes, matching, inicioJoven, jovenes, ofertas, condiciones, desafios, pasaporte, jornadas, medallas, postulantes];

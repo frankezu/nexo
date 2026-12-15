@@ -24,7 +24,7 @@ export function TrabajosParaTi({ limite = 3 }: { limite?: number }) {
           </>
         ) : (
           <p className="text-sm text-muted-foreground">
-            Haz la entrevista en <Link to="/joven" className="underline underline-offset-4">Descubrir</Link> y aquí aparecerán las pymes que calzan contigo.
+            Haz la entrevista en <Link to="/joven/descubrir" className="underline underline-offset-4">Descubrir</Link> y aquí aparecerán las pymes que calzan contigo.
           </p>
         )}
       </CardContent>

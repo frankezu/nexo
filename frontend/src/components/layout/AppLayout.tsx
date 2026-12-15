@@ -50,7 +50,7 @@ function NavRol() {
                 cn(
                   "flex min-h-11 items-center gap-1.5 whitespace-nowrap border-2 px-3.5",
                   m.nav!.destacado
-                    ? cn("border-ink bg-pyme font-bold text-white shadow-boton hover:brightness-110", isActive && "underline decoration-2 underline-offset-4")
+                    ? cn("border-ink bg-rol font-bold text-rol-foreground shadow-boton hover:brightness-110", isActive && "underline decoration-2 underline-offset-4")
                     : isActive
                       ? "border-ink bg-leche shadow-boton"
                       : "border-transparent hover:border-ink hover:bg-leche",
