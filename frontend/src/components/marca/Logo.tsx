@@ -11,11 +11,12 @@ type Variante = "color" | "negativo";
  * Logo NEXO "Eslabones": dos anillos enlazados, humo = joven y rosewood = pyme. Nexo significa
  * enlace. La palabra va en minúsculas con Sora 600: geométrica, de trazo parejo como los anillos (Franco eligió la 7 de 8).
  */
-const COLORES: Record<Variante, { texto: string; sombra: string; contorno?: string }> = {
-  // La palabra lleva una sombra dura gris (el color del joven), como los bloques de la página.
-  color: { texto: COLOR_PYME, sombra: COLOR_JOVEN },
+const COLORES: Record<Variante, { ne: string; xo: string; contorno?: string; filo?: string }> = {
+  // La palabra repite los anillos: "ne" en el gris del joven y "xo" en el rojo de la pyme.
+  // Anillos con borde blanco (como en el footer) y un filo ink para que se lea sobre fondos claros.
+  color: { ne: COLOR_JOVEN, xo: COLOR_PYME, contorno: "#FFFFFF", filo: "#2B2426" },
   // Sobre el footer de color: contorno cotton para que los anillos se lean.
-  negativo: { texto: "#EDEBDD", sombra: "#2B2426", contorno: "#EDEBDD" },
+  negativo: { ne: "#EDEBDD", xo: "#EDEBDD", contorno: "#EDEBDD" },
 };
 
 /** Isotipo: dos anillos enlazados. Cada uno pasa por delante del otro en un cruce. */
@@ -23,13 +24,15 @@ export function Isotipo({ size = 36, variante = "color", className }: { size?: n
   const id = useId().replace(/:/g, "");
   const c = COLORES[variante];
   const borde = c.contorno ? 3 : 0;
+  const filo = c.filo ? 2.5 : 0;
   const anillo = (cx: number, color: string) => (
     <>
+      {c.filo && <circle cx={cx} cy={50} r={22} stroke={c.filo} strokeWidth={10 + borde * 2 + filo * 2} fill="none" />}
       {c.contorno && <circle cx={cx} cy={50} r={22} stroke={c.contorno} strokeWidth={10 + borde * 2} fill="none" />}
       <circle cx={cx} cy={50} r={22} stroke={color} strokeWidth={10} fill="none" />
     </>
   );
-  const corte = 10 + borde * 2 + 7;
+  const corte = 10 + borde * 2 + filo * 2 + 5;
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden className={cn("shrink-0", className)}>
       <mask id={`ab-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
@@ -56,8 +59,9 @@ export function Isotipo({ size = 36, variante = "color", className }: { size?: n
 /** Palabra "nexo" en la letra del logo. */
 export function Palabra({ variante = "color", className }: { variante?: Variante; className?: string }) {
   return (
-    <span className={cn("font-logo font-semibold leading-none tracking-[0.01em]", className)} style={{ color: COLORES[variante].texto, textShadow: `0.06em 0.06em 0 ${COLORES[variante].sombra}` }}>
-      nexo
+    <span className={cn("font-logo font-semibold leading-none tracking-[0.01em]", className)}>
+      <span style={{ color: COLORES[variante].ne }}>ne</span>
+      <span style={{ color: COLORES[variante].xo }}>xo</span>
     </span>
   );
 }
