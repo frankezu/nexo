@@ -1,7 +1,28 @@
-# Backend
+# Backend (FastAPI)
 
 Dueño: _(nombre)_
 
-- Stack: _(completar, ej. FastAPI / Express)_
-- Cómo correr: _(completar)_
-- El contrato de la API está en `docs/api.md`. Cualquier cambio se avisa al equipo.
+## Correr local
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+Documentación interactiva en http://localhost:8000/docs
+
+## Estructura
+```
+main.py            Crea la app, CORS y registra los módulos (Vercel busca `app` aquí)
+core/config.py     Variables de entorno
+core/store.py      Almacén en memoria desde data/<coleccion>.json (sin base de datos)
+core/ia.py         Cliente de Claude compartido, con respaldo si falla o DEMO_MODE=true
+modules/<modulo>/  router.py (rutas) · service.py (lógica) · schemas.py (modelos) · prompt.md (si usa IA)
+data/              JSON de cada colección (por ahora vacío)
+```
+
+Módulos: `jovenes`, `pymes`, `desafios`, `pasaporte`, `vacantes`, `matching`.
+Para agregar uno, copiar una carpeta de `modules/` y sumarlo en `modules/__init__.py`.
+
+## Vercel
+Proyecto con Root Directory = `backend`. Variables: `ANTHROPIC_API_KEY`, `DEMO_MODE`, `CORS_ORIGINS` (URL del front).
