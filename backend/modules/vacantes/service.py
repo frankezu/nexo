@@ -12,13 +12,14 @@ import unicodedata
 import uuid
 from datetime import datetime, timezone
 
-from core import ia
+from core import ia, territorio
 from core.store import coleccion
 from modules.condiciones import conocimiento, service as condiciones
 
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 _SIN_TILDE = {"miercoles": "miércoles", "sabado": "sábado"}
 SEMANA_LABORAL = DIAS[:5]
+MODALIDADES = {"presencial": "presencial", "hibrido": "híbrido", "remoto": "remoto"}
 PREGUNTAS_APRENDER = ["¿Qué contrato le hago?", "¿Cuánto me cuesta en total?", "¿Hay subsidios para contratar jóvenes?", "¿Puedo pagarle con boleta?"]
 
 
@@ -87,6 +88,34 @@ def _horas_en(t: str) -> tuple[float, str] | None:
     return float(m.group(1)), tipo
 
 
+def _modalidad(texto) -> str:
+    """Modalidad de trabajo a partir de lo que diga la IA ("Híbrida", "teletrabajo", ...)."""
+    t = _norm(str(texto or ""))
+    if re.search(r"hibrid|mixt", t):
+        return "hibrido"
+    if re.search(r"remot|teletrabajo|a distancia|desde (la |su )?casa", t):
+        return "remoto"
+    if re.search(r"presencial|en el local", t):
+        return "presencial"
+    return ""
+
+
+def _modalidad_en(t: str) -> str:
+    """Modalidad que pide la pyme en su mensaje (normalizado), o "" si no dice nada."""
+    if re.search(r"hibrid|mixt|unos dias (desde|en) (la )?casa", t):
+        return "hibrido"
+    if re.search(r"remot|teletrabajo|a distancia|home ?office|desde (la |su )?casa", t):
+        return "remoto"
+    if re.search(r"presencial|(trabaj\w*|venga|este|estar) en el local", t):
+        return "presencial"
+    return ""
+
+
+def falta_ubicacion(v: dict) -> list[str]:
+    """Lo que le falta a la vacante para saber dónde y cómo se trabaja."""
+    return [n for n, k in (("la región", "region"), ("la comuna", "comuna"), ("la modalidad", "modalidad")) if not v.get(k)]
+
+
 AFIRMA = re.compile(
     r"^(si+|sip|ya+|dale|ok|okay|oka|listo|perfecto|de acuerdo|me parece|hagale|hágale|bacan|buena|excelente|"
     r"publica|publicala|publicalo|sube|subela|si,? publica|si,? dale|ya,? dale|si,? me parece)\b"
@@ -117,6 +146,9 @@ def _vacante_marketing() -> dict:
         "pago_unidad": "mes",
         "tipo_contrato": "part-time",
         "desafio": "Crea 3 publicaciones para Instagram de un producto del local y cuenta a qué tipo de cliente apuntan.",
+        "region": "",
+        "comuna": "",
+        "modalidad": "hibrido",
     }
 
 
@@ -140,6 +172,9 @@ def _vacante_atencion(dias: list[str], recurrente: bool) -> dict:
         "pago_unidad": "mes" if recurrente else "turno",
         "tipo_contrato": "part-time" if recurrente and horas_dia * len(dias) <= condiciones.HORAS_PARCIAL else "plazo fijo",
         "desafio": "Te muestro una situación: un cliente apurado y una fila de 5 personas. Cuéntame en 3 pasos cómo lo resolverías.",
+        "region": "",
+        "comuna": "",
+        "modalidad": "presencial",
     }
     v["pago"] = _redondear(condiciones.minimo_legal(v) * 1.08, 1000 if not recurrente else 5000)
     return v
@@ -152,8 +187,33 @@ def _resumen_pago(v: dict) -> str:
     return f"{condiciones.pesos(v.get('pago') or 0)} {unidad}"
 
 
+def _donde(v: dict) -> str:
+    """"presencial en Maipú", "remoto" o "" según lo que se sepa."""
+    modo = MODALIDADES.get(v.get("modalidad") or "", "")
+    if v.get("comuna"):
+        return f"{modo or 'trabajo'} en {v['comuna']}"
+    return modo
+
+
 def _resumen(v: dict) -> str:
-    return f"**{v['titulo']}**: {_lista(v['dias'])}, {v['horario']}, {v['horas_semana']:g} h a la semana, **{_resumen_pago(v)}**, contrato {v['tipo_contrato']}."
+    donde = _donde(v)
+    return (
+        f"**{v['titulo']}**: {donde + ', ' if donde else ''}{_lista(v['dias'])}, {v['horario']}, "
+        f"{v['horas_semana']:g} h a la semana, **{_resumen_pago(v)}**, contrato {v['tipo_contrato']}."
+    )
+
+
+def _ubicar_en_conversacion(v: dict, mensajes: list[dict]) -> None:
+    """Completa la comuna (y su región) si la pyme la dijo en algún mensaje, y la modalidad si la pidió."""
+    if not v.get("comuna"):
+        for m in reversed(mensajes):
+            if m["rol"] == "pyme":
+                region, comuna = territorio.comuna_en(m["texto"])
+                if comuna:
+                    v["region"], v["comuna"] = region, comuna
+                    break
+    ultimo = next((m["texto"] for m in reversed(mensajes) if m["rol"] == "pyme"), "")
+    v["modalidad"] = _modalidad_en(_norm(ultimo)) or v.get("modalidad") or ""
 
 
 def _opciones_falla(v: dict, chequeo: dict) -> list[str]:
@@ -244,6 +304,14 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
         if contrato:
             v["tipo_contrato"] = contrato.group(1).replace("part time", "part-time").replace("por obra", "por obra o faena")
             cambios.append(f"el contrato a {v['tipo_contrato']}")
+        modalidad = _modalidad_en(t)
+        if modalidad and modalidad != v.get("modalidad"):
+            v["modalidad"] = modalidad
+            cambios.append(f"la modalidad a {MODALIDADES[modalidad]}")
+        region, comuna = territorio.comuna_en(ultimo)
+        if comuna and comuna != v.get("comuna"):
+            v["region"], v["comuna"] = region, comuna
+            cambios.append(f"la comuna a {comuna}")
         horario = _horario_en(t)
         if horario:
             v["horario"] = horario[0]
@@ -315,6 +383,7 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
     if peak or (dias and not ventas):
         recurrente = bool(re.search(r"todos los|cada|siempre|fines de semana|lunes a viernes", t))
         v = _vacante_atencion(dias, recurrente)
+        _ubicar_en_conversacion(v, mensajes)
         pago = _pago_en(t)
         if pago:
             v["pago"] = pago
@@ -336,6 +405,7 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
 
     if ventas:
         v = _vacante_marketing()
+        _ubicar_en_conversacion(v, mensajes)
         texto = (
             "Te entiendo, pasa harto. Tres cosas que suelen ayudar: **aparecer en Google Maps** con buenas fotos, "
             "**publicar seguido en Instagram o TikTok** y hacer **promociones simples** para que vuelvan. "
@@ -390,6 +460,10 @@ def _limpiar(v: dict | None, previa: dict | None) -> dict | None:
         pago = int(crudo) if isinstance(crudo, (int, float)) else int(re.sub(r"\D", "", str(crudo)) or 0)
     except ValueError:
         horas, pago = 0, 0
+    previa = previa or {}
+    region, comuna = territorio.ubicar(v.get("comuna"), v.get("region"))
+    if not comuna and previa.get("comuna"):  # la IA no la repitió: se mantiene la que eligió la pyme
+        region, comuna = previa.get("region", ""), previa["comuna"]
     return {
         "titulo": str(v.get("titulo"))[:90],
         "rol": str(v.get("rol") or "otro"),
@@ -404,6 +478,9 @@ def _limpiar(v: dict | None, previa: dict | None) -> dict | None:
         "pago_unidad": "turno" if v.get("pago_unidad") == "turno" else "mes",
         "tipo_contrato": str(v.get("tipo_contrato") or ""),
         "desafio": str(v.get("desafio") or ""),
+        "region": region or previa.get("region", ""),
+        "comuna": comuna,
+        "modalidad": _modalidad(v.get("modalidad")) or previa.get("modalidad", ""),
     }
 
 
@@ -452,6 +529,13 @@ def conversar(mensajes: list[dict], borrador: dict | None) -> dict:
         resultado["accion"] = "proponer"
         if v:
             resultado["respuesta"] = _con_chequeo(resultado["respuesta"], v, chequeo)
+    elif resultado["accion"] in ("publicar", "proponer") and v and falta_ubicacion(v):
+        # Sin región, comuna o modalidad no se publica: la pyme las elige en la tarjeta.
+        if resultado["accion"] == "publicar":
+            resultado["accion"] = "proponer"
+            resultado["respuesta"] = f"¡Casi! Antes de publicarla, elige en la tarjeta **{_lista(falta_ubicacion(v))}**."
+        else:
+            resultado["respuesta"] += f"\n\nElige en la tarjeta **{_lista(falta_ubicacion(v))}** del trabajo para poder publicarla."
     return {**resultado, "condiciones": chequeo, "fuente": fuente}
 
 
@@ -461,7 +545,15 @@ class NoCumple(ValueError):
         self.chequeo = chequeo
 
 
+class FaltaUbicacion(ValueError):
+    """La vacante no dice en qué región y comuna está ni si es presencial, híbrida o remota."""
+
+
 def publicar(v: dict, pyme: str | None) -> dict:
+    region, comuna = territorio.ubicar(v.get("comuna"), v.get("region"))
+    v = {**v, "region": region, "comuna": comuna}
+    if falta_ubicacion(v):
+        raise FaltaUbicacion(f"Para publicar falta {_lista(falta_ubicacion(v))}.")
     chequeo = condiciones.validar(v)
     if not chequeo["cumple"]:
         raise NoCumple(chequeo)

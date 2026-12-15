@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { CalendarDays, Check, Radar as RadarIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Radar as RadarIcon, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/layout/EmptyState";
 import { ImagenInsignia, INSIGNIAS, VitrinaInsignias, estadoInsignias } from "@/modules/medallas";
 import { TrabajosParaTi } from "@/modules/matching";
 import { leerSesion } from "@/lib/sesion";
+import { desafiosResueltos } from "@/modules/desafios/registro";
 import { RadarHabilidades, type Habilidad } from "../components/RadarHabilidades";
 
 /**
@@ -46,6 +47,7 @@ export function Pasaporte() {
   const estados = estadoInsignias();
   useIrAInsignias();
   const nGanadas = [...estados.values()].filter((e) => e.estado === "ganada").length;
+  const desafios = desafiosResueltos();
 
   return (
     <>
@@ -118,6 +120,43 @@ export function Pasaporte() {
           <TrabajosParaTi />
         </div>
       </div>
+
+      {/* Evidencias: los desafíos resueltos, con su mejor puntaje y las insignias que dejaron en camino. */}
+      <Card className="mt-6">
+        <CardHeader className="flex flex-row flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div className="max-w-3xl space-y-1.5">
+            <CardTitle>Tus desafíos</CardTitle>
+            <CardDescription>Evidencia de lo que sabes hacer: situaciones reales que resolviste y la IA evaluó con una pauta.</CardDescription>
+          </div>
+          <Button variant="outline" size="sm" asChild><Link to="/joven/desafios">{desafios.length ? "Resolver otro" : "Ver desafíos"} <ArrowRight /></Link></Button>
+        </CardHeader>
+        <CardContent>
+          {desafios.length ? (
+            <ul className="divide-y-2 divide-dashed divide-arena-soft">
+              {desafios.map((d) => (
+                <li key={d.desafioId} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3 first:pt-0 last:pb-0">
+                  <div className="min-w-0 flex-[1_1_260px]">
+                    <p className="font-bold">{d.titulo}</p>
+                    <p className="text-sm text-muted-foreground">{d.pyme} · {d.area} · {new Date(d.fecha).toLocaleDateString("es-CL", { day: "numeric", month: "short" })}</p>
+                  </div>
+                  {d.insignias.length > 0 && (
+                    <ul className="flex gap-1" aria-label="Insignias en camino">
+                      {d.insignias.map((i) => <li key={i}><ImagenInsignia id={i} className="size-9" /></li>)}
+                    </ul>
+                  )}
+                  <p className="w-28 text-right text-sm">
+                    <strong className="font-display text-2xl font-extrabold">{d.puntaje}</strong>
+                    <span className="text-muted-foreground">/100</span>
+                    <span className="block text-[13px] font-semibold">{d.nivel}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState icono={Target} titulo="Aún no resuelves desafíos" texto="Son situaciones cortas de pymes de barrio. Te dan feedback y dejan tus insignias en camino." />
+          )}
+        </CardContent>
+      </Card>
 
       <Card id="insignias" className="mt-6 scroll-mt-24">
         <CardHeader className="flex flex-row flex-wrap items-end justify-between gap-x-6 gap-y-3">

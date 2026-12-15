@@ -2,6 +2,7 @@
 // (el nombre va como texto en la app). Cuatro grupos, como las hojas del diseño.
 // Sin base de datos: el estado de cada insignia se calcula con lo que guarda este navegador.
 import { leerSesion } from "@/lib/sesion";
+import { desafiosResueltos, type DesafioResuelto } from "@/modules/desafios/registro";
 import type { Perfil } from "@/modules/jovenes/api";
 import { perfilesGuardados } from "@/modules/matching/registro";
 import { postulaciones, vacantesPublicadas, type Vacante } from "@/modules/vacantes/api";
@@ -120,11 +121,16 @@ export type EstadoInsignia = { estado: "ganada" | "en-camino" | "por-ganar"; not
  * Estado de las 22 insignias para el joven de este navegador.
  * - Primer paso: hizo la entrevista.
  * - Match: según sus postulaciones.
- * - Habilidades: "en camino" si la IA la detectó en la entrevista; ganada cuando una pyme la verifique.
+ * - Habilidades: "en camino" si la IA la detectó en la entrevista o si aprobó un desafío que la muestra;
+ *   ganada cuando una pyme la verifique.
  * - Trayectoria: se ganan con trabajos terminados (todavía no hay trabajos cerrados en la demo).
  */
-export function estadoInsignias(datos?: { perfil: Perfil | null; postuladas: Pick<Vacante, "rol">[] }): Map<string, EstadoInsignia> {
-  const { perfil, postuladas } = datos ?? datosDelJoven();
+export function estadoInsignias(datos?: {
+  perfil: Perfil | null;
+  postuladas: Pick<Vacante, "rol">[];
+  desafios?: Pick<DesafioResuelto, "aprobado" | "insignias">[];
+}): Map<string, EstadoInsignia> {
+  const { perfil, postuladas, desafios = [] } = datos ?? datosDelJoven();
   const estados = new Map<string, EstadoInsignia>(INSIGNIAS.map((i) => [i.id, { estado: "por-ganar" }]));
 
   if (perfil) estados.set("primer-paso", { estado: "ganada" });
@@ -141,19 +147,27 @@ export function estadoInsignias(datos?: { perfil: Perfil | null; postuladas: Pic
     }
   }
 
+  // Un desafío aprobado es evidencia más fuerte que la entrevista: su nota reemplaza a la anterior.
+  for (const d of desafios) {
+    if (!d.aprobado) continue;
+    for (const id of d.insignias) {
+      if (estados.get(id)?.estado !== "ganada") estados.set(id, { estado: "en-camino", nota: "La demostraste en un desafío" });
+    }
+  }
+
   const grupos = new Set(INSIGNIAS.filter((i) => estados.get(i.id)?.estado === "ganada").map((i) => i.categoria)).size;
   if (grupos) estados.set("trayectoria-en-desarrollo", grupos >= 4 ? { estado: "ganada" } : { estado: "en-camino", nota: `${grupos} de 4 grupos` });
 
   return estados;
 }
 
-/** Perfil y postulaciones del joven guardados en este navegador. */
+/** Perfil, postulaciones y desafíos del joven guardados en este navegador. */
 export function datosDelJoven() {
   const yo = perfilesGuardados().at(-1) ?? null;
   const perfil = leerSesion()?.perfil ?? yo?.perfil ?? null;
   const ids = new Set(postulaciones().filter((p) => p.perfilId === (yo?.id ?? null)).map((p) => p.vacanteId));
   const postuladas = vacantesPublicadas().filter((v) => ids.has(v.id));
-  return { perfil, postuladas };
+  return { perfil, postuladas, desafios: desafiosResueltos() };
 }
 
 export const ganadas = (estados: Map<string, EstadoInsignia>) => new Set([...estados].filter(([, e]) => e.estado === "ganada").map(([id]) => id));

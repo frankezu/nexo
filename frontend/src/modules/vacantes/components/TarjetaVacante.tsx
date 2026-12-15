@@ -2,7 +2,8 @@ import { useState, type ReactNode } from "react";
 import { BadgeCheck, CalendarDays, ChevronDown, ChevronUp, Clock, FileSignature, Lightbulb, ShieldAlert, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ChequeoCondiciones } from "@/modules/condiciones";
-import { formatoDias, formatoPago, type Chequeo, type Vacante } from "../api";
+import { formatoDias, formatoPago, ubicacionCompleta, type Chequeo, type Ubicacion, type Vacante } from "../api";
+import { DatosUbicacion, EditorUbicacion } from "./Ubicacion";
 
 /** Sello que se gana una vacante cuando pasa todas las reglas del validador. */
 export function SelloLegal({ className = "" }: { className?: string }) {
@@ -23,18 +24,21 @@ function Dato({ icono, children }: { icono: ReactNode; children: ReactNode }) {
 }
 
 /**
- * Vacante en lenguaje simple. A la vista solo lo esencial (puesto, días, horario, pago, contrato y si cumple
- * la ley); el porqué, las tareas, las competencias, el desafío y el detalle legal van en "Ver más detalles".
+ * Vacante en lenguaje simple. A la vista solo lo esencial (puesto, dónde y si es presencial, híbrido o remoto,
+ * días, horario, pago, contrato y si cumple la ley); el porqué, las tareas, las competencias, el desafío y el
+ * detalle legal van en "Ver más detalles".
  * `destacado` va en una franja siempre visible antes del pie (ej.: las insignias que ganaría el joven).
+ * Con `onUbicacion` (borrador del asistente) la región, la comuna y la modalidad se eligen en la tarjeta.
  */
-export function TarjetaVacante({ v, chequeo, destacado, acciones, compacta = false, etiqueta }: { v: Vacante; chequeo?: Chequeo | null; destacado?: ReactNode; acciones?: ReactNode; compacta?: boolean; etiqueta?: string }) {
+export function TarjetaVacante({ v, chequeo, destacado, acciones, compacta = false, etiqueta, onUbicacion, bloqueada = false }: { v: Vacante; chequeo?: Chequeo | null; destacado?: ReactNode; acciones?: ReactNode; compacta?: boolean; etiqueta?: string; onUbicacion?: (u: Ubicacion) => void; bloqueada?: boolean }) {
   const [abierta, setAbierta] = useState(false);
   const fallas = chequeo?.reglas.filter((r) => r.estado === "falla") ?? [];
   return (
     <article className="border-2 border-ink bg-leche shadow-boton">
       <header className="space-y-1.5 border-b-2 border-ink bg-pyme-soft p-4">
-        <p className="nx-eyebrow">{etiqueta ?? (compacta ? "Vacante publicada" : chequeo?.cumple ? "Vacante lista para publicar" : "Borrador de vacante")}</p>
+        <p className="nx-eyebrow">{etiqueta ?? (compacta ? "Vacante publicada" : chequeo?.cumple && (!onUbicacion || ubicacionCompleta(v)) ? "Vacante lista para publicar" : "Borrador de vacante")}</p>
         <h3 className="font-display text-xl leading-6 font-extrabold">{v.titulo}</h3>
+        {!onUbicacion && <DatosUbicacion v={v} />}
         {v.resumen && <p className="text-[15px]">{v.resumen}</p>}
       </header>
       <div className="space-y-4 p-4 text-[15px]">
@@ -44,6 +48,8 @@ export function TarjetaVacante({ v, chequeo, destacado, acciones, compacta = fal
           <Dato icono={<Wallet />}><strong>{formatoPago(v)}</strong></Dato>
           <Dato icono={<FileSignature />}>Contrato {v.tipo_contrato}</Dato>
         </ul>
+
+        {onUbicacion && <EditorUbicacion v={v} onCambiar={onUbicacion} disabled={bloqueada} />}
 
         {chequeo && (chequeo.cumple ? (
           <SelloLegal />

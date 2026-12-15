@@ -19,6 +19,10 @@ class Vacante(BaseModel):
     pago_unidad: Literal["mes", "turno"] = "mes"
     tipo_contrato: str = ""
     desafio: str = ""
+    # Dónde y cómo se trabaja. Se piden antes de publicar; en el borrador pueden venir vacías.
+    region: str = Field("", max_length=60)
+    comuna: str = Field("", max_length=60)
+    modalidad: Literal["presencial", "hibrido", "remoto", ""] = ""
 
 
 class Mensaje(BaseModel):
