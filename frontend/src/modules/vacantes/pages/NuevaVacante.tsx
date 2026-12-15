@@ -11,6 +11,7 @@ import { ConNegritas } from "@/components/chat/ConNegritas";
 import { Sugerencias } from "@/components/chat/Sugerencias";
 import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
 import { TarjetaVacante } from "../components/TarjetaVacante";
+import { Postulantes } from "@/modules/postulantes";
 
 /** Un mensaje del chat. Los de la IA pueden traer un borrador de vacante o la vacante ya publicada. */
 type Burbuja = Mensaje & { vacante?: Vacante | null; chequeo?: Chequeo | null; publicada?: VacantePublicada; sugerencias?: string[]; pregunta?: boolean };
@@ -196,6 +197,8 @@ export function NuevaVacante() {
                     }
                   />
                 )}
+                {/* Apenas se publica, llegan postulantes con habilidades distintas para que la pyme elija. */}
+                {b.publicada && <Postulantes vacante={b.publicada} recienPublicada={Date.now() - Date.parse(b.publicada.publicada) < 15_000} />}
               </div>
             </li>
           ))}
