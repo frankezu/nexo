@@ -7,6 +7,8 @@ Salida en data/pymes/:
 - pymes_rm.csv        una fila por pyme (para el backend con pandas)
 - resumen_rm.json     conteos por comuna y rubro (para gráficos en el front)
 - demo_pymes.json     muestra chica de pymes para la demo (front sin backend)
+- ../pymes.json       ~10.000 pymes de todas las comunas para el backend (match habilidad→pyme),
+                      con rubro, subrubro y actividad tal como los publica el SII
 
 Uso: python data/scripts/recortar_sii.py [carpeta_raw]
 """
@@ -127,6 +129,31 @@ def main():
     (SALIDA / "demo_pymes.json").write_text(
         demo.to_json(orient="records", force_ascii=False, indent=1))
 
+    # Para el backend serverless: muestra estratificada de ~10.000 pymes (proporcional por
+    # comuna y rubro, mínimo 1 por grupo), textos del SII sin transformar para cruzar por rubro.
+    sii = out.assign(rubro_sii=p.loc[out.index, "Rubro económico"],
+                     subrubro_sii=p.loc[out.index, "Subrubro económico"],
+                     actividad_sii=p.loc[out.index, "Actividad económica"])
+    frac = 10_000 / len(sii)
+    muestra = (sii.sample(frac=1, random_state=2026)
+               .assign(_i=lambda d: d.groupby(["comuna", "rubro"]).cumcount(),
+                       _n=lambda d: d.groupby(["comuna", "rubro"])["rut"].transform("size")))
+    muestra = muestra[muestra["_i"] < (muestra["_n"] * frac).round().clip(lower=1)]
+    api = pd.DataFrame({
+        "rut": muestra["rut"].str.split("-").str[0],
+        "razon_social": muestra["razon_social"],
+        "rubro": muestra["rubro_sii"],
+        "subrubro": muestra["subrubro_sii"],
+        "actividad": muestra["actividad_sii"],
+        "codigo_actividad": muestra["codigo_actividad"],
+        "region": "XIII REGION METROPOLITANA",
+        "comuna": muestra["comuna"],
+        "tramo_ventas": muestra["tramo_ventas"],
+        "trabajadores": muestra["trabajadores"],
+    }).sort_values(["comuna", "rubro", "razon_social"])
+    (RAIZ / "pymes.json").write_text(api.to_json(orient="records", force_ascii=False))
+
+    print(f"{len(api):,} pymes en pymes.json")
     print(f"{len(out):,} pymes · {len(demo):,} en la muestra demo · {SALIDA}")
 
 
