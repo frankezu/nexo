@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ConNegritas } from "@/components/chat/ConNegritas";
+import { BotonLeer } from "@/components/voz/BotonLeer";
 import { Sugerencias } from "@/components/chat/Sugerencias";
 import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
 import { useDictado } from "@/components/voz/dictado";
@@ -89,6 +90,7 @@ export function Derechos() {
               </div>
               <p className={cn("max-w-[34rem] border-2 border-ink px-4 py-3 text-[15px] leading-6 whitespace-pre-line", b.rol === "ia" ? "bg-leche" : "bg-joven-soft")}>
                 {b.rol === "ia" ? <ConNegritas texto={b.texto} /> : b.texto}
+                  {b.rol === "ia" && <BotonLeer texto={b.texto} className="mt-2 flex w-fit" />}
               </p>
             </li>
           ))}
