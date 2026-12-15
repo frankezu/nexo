@@ -29,7 +29,7 @@ export function PanelPyme() {
           </Card>
         ))}
       </div>
-      <Card className="mb-6 bg-burgundy-soft">
+      <Card className="mb-6 bg-pyme-soft">
         <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
           <div className="space-y-1.5">
             <CardTitle className="flex items-center gap-2"><CalendarDays className="size-4 text-primary" /> ¿Qué días te conviene contratar?</CardTitle>
@@ -40,7 +40,7 @@ export function PanelPyme() {
       </Card>
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Medal className="size-4 text-burgundy" /> Crecimiento de tu pyme</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Medal className="size-4 text-pyme" /> Crecimiento de tu pyme</CardTitle>
           <CardDescription>La pyme también sube de nivel: cada joven que forma suma reconocimiento.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">

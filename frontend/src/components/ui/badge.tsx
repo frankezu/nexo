@@ -7,8 +7,8 @@ const badgeVariants = cva("inline-flex items-center gap-1 border-2 border-ink px
     variant: {
       default: "bg-primary text-primary-foreground",
       secondary: "bg-rol-soft text-ink",
-      accent: "bg-burro text-ink uppercase tracking-[0.04em]",
-      outline: "bg-white text-foreground",
+      accent: "bg-logro text-ink uppercase tracking-[0.04em]",
+      outline: "bg-leche text-foreground",
     },
   },
   defaultVariants: { variant: "default" },

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useCuenta, type Rol } from "@/components/cuenta/CuentaContext";
 import { cn } from "@/lib/utils";
+import { Isotipo } from "@/components/marca/Logo";
 
 const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: string; botonColor: string }[] = [
   {
@@ -8,16 +9,16 @@ const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: st
     titulo: "Soy joven",
     texto: "Responde situaciones cotidianas, descubre en qué destacas y junta medallas de cada trabajo.",
     boton: "Descubrir mis habilidades",
-    fondo: "bg-celeste-soft",
-    botonColor: "bg-celeste text-ink",
+    fondo: "bg-joven-soft",
+    botonColor: "bg-joven text-ink",
   },
   {
     rol: "pyme",
     titulo: "Soy pyme",
     texto: "Cuenta lo que necesitas con tus palabras. La IA arma el puesto y revisa que cumpla la ley.",
     boton: "Crear mi primer puesto",
-    fondo: "bg-burgundy-soft",
-    botonColor: "bg-burgundy text-white",
+    fondo: "bg-pyme-soft",
+    botonColor: "bg-pyme text-white",
   },
 ];
 
@@ -33,12 +34,19 @@ export function Inicio() {
   const { cambiarRol } = useCuenta();
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
-      <section className="flex max-w-4xl flex-col items-start gap-4">
-        <span className="border-2 border-ink bg-burro px-3 py-1 text-xs font-extrabold tracking-[0.06em] uppercase">Pymes que generan empleo</span>
-        <h1 className="font-display text-[40px] leading-[44px] font-extrabold sm:text-[64px] sm:leading-[68px]">Sin experiencia no es sin talento.</h1>
-        <p className="max-w-3xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-[30px]">
-          La pyme abre su primer puesto con ayuda de la IA y en condiciones dignas. El joven gana medallas verificadas por cada trabajo que completa.
-        </p>
+      {/* Portada con el logo como protagonista: el hexágono grande junto al eslogan. */}
+      <section className="flex flex-col-reverse items-start gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+        <div className="flex max-w-3xl flex-col items-start gap-4">
+          <span className="border-2 border-ink bg-logro px-3 py-1 text-xs font-extrabold tracking-[0.06em] uppercase">Pymes que generan empleo</span>
+          <h1 className="font-display text-[40px] leading-[44px] font-extrabold sm:text-[64px] sm:leading-[68px]">Sin experiencia no es sin talento.</h1>
+          <p className="max-w-3xl text-lg leading-7 text-muted-foreground sm:text-xl sm:leading-[30px]">
+            La pyme abre su primer puesto con ayuda de la IA y en condiciones dignas. El joven gana medallas verificadas por cada trabajo que completa.
+          </p>
+        </div>
+        <div className="flex items-center gap-4 md:flex-col md:gap-3" aria-hidden>
+          <Isotipo className="size-24 drop-shadow-[5px_5px_0_var(--ink)] sm:size-32 md:size-56" />
+          <span className="font-display text-4xl font-black tracking-[0.14em] text-espresso md:text-5xl">NEXO</span>
+        </div>
       </section>
 
       <section className="grid gap-6 md:grid-cols-2">
@@ -63,8 +71,8 @@ export function Inicio() {
 
       <section aria-label="Cómo funciona" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PASOS.map((p) => (
-          <div key={p.n} className="flex flex-col gap-1 border-2 border-ink bg-white p-5">
-            <span className="font-display text-[32px] leading-9 font-extrabold text-celeste-strong">{p.n}</span>
+          <div key={p.n} className="flex flex-col gap-1 border-2 border-ink bg-leche p-5">
+            <span className="font-display text-[32px] leading-9 font-extrabold text-joven-strong">{p.n}</span>
             <strong className="text-[17px]">{p.t}</strong>
             <span className="text-[15px] leading-[22px] text-muted-foreground">{p.d}</span>
           </div>

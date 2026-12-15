@@ -21,7 +21,7 @@ export function Insignia({ tipo, vacia = false, size = "md" }: { tipo: MedallaDa
       className={cn(
         "grid shrink-0 place-items-center border-2 border-ink",
         size === "md" ? "size-14" : "size-11",
-        vacia ? "border-dashed bg-white text-[#A8999C]" : tipo === "primer-trabajo" ? "bg-burgundy text-white" : "bg-burgundy-soft text-burgundy",
+        vacia ? "border-dashed bg-leche text-[#B79858]" : tipo === "primer-trabajo" ? "bg-pyme text-white" : "bg-pyme-soft text-pyme",
       )}
       aria-hidden
     >
@@ -45,12 +45,12 @@ export function Medalla({ m }: { m: MedallaData }) {
           <ul className="flex flex-wrap gap-2">{m.tags.map((t) => <li key={t} className="nx-chip">{t}</li>)}</ul>
         )}
         {m.feedback && (
-          <blockquote className="border-2 border-ink bg-white px-4 py-3">
+          <blockquote className="border-2 border-ink bg-leche px-4 py-3">
             <p className="text-[15px] leading-6">"{m.feedback.texto}"</p>
             <footer className="mt-1 text-[13px] text-muted-foreground">{m.feedback.firma}</footer>
           </blockquote>
         )}
-        <p className="text-xs font-bold tracking-[0.06em] text-burgundy uppercase">Verificada por la pyme que te contrató</p>
+        <p className="text-xs font-bold tracking-[0.06em] text-pyme uppercase">Verificada por la pyme que te contrató</p>
       </div>
     </article>
   );
@@ -59,7 +59,7 @@ export function Medalla({ m }: { m: MedallaData }) {
 /** Espacio para una medalla aún no ganada: muestra cómo se verá. */
 export function MedallaVacia({ titulo, texto }: { titulo: string; texto: string }) {
   return (
-    <div className="flex gap-4 border-2 border-dashed border-ink bg-white/60 p-4">
+    <div className="flex gap-4 border-2 border-dashed border-ink bg-leche/60 p-4">
       <Insignia tipo="competencia" vacia />
       <div className="space-y-1 text-sm">
         <p className="font-display text-base font-extrabold">{titulo}</p>

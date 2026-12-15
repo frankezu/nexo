@@ -122,7 +122,7 @@ export function Candidatos() {
                     <li key={c}>
                       <Badge variant="secondary" className="gap-1 py-1 pr-1 text-sm">
                         {c}
-                        <button type="button" aria-label={`Quitar ${c}`} onClick={() => setCompetencias(competencias.filter((x) => x !== c))} className="p-0.5 hover:bg-white">
+                        <button type="button" aria-label={`Quitar ${c}`} onClick={() => setCompetencias(competencias.filter((x) => x !== c))} className="p-0.5 hover:bg-leche">
                           <X className="size-3" />
                         </button>
                       </Badge>
@@ -148,7 +148,7 @@ export function Candidatos() {
                   id="comuna-vacante"
                   value={comuna}
                   onChange={(e) => setComuna(e.target.value)}
-                  className="h-11 w-full border-2 border-ink bg-white px-3 text-base outline-none focus-visible:shadow-boton"
+                  className="h-11 w-full border-2 border-ink bg-leche px-3 text-base outline-none focus-visible:shadow-boton"
                 >
                   <option value="">Sin comuna</option>
                   {comunas.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -169,7 +169,7 @@ export function Candidatos() {
             </CardContent>
           </Card>
 
-          <Card className="gap-2 bg-burgundy-dark text-white">
+          <Card className="gap-2 bg-pyme-dark text-white">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base"><Medal className="size-5" /> Pyme formadora</CardTitle>
             </CardHeader>
