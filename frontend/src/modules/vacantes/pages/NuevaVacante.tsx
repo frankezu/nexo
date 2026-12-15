@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
+import { ChequeoCondiciones } from "@/modules/condiciones";
 
 // TODO: conectar con POST /api/vacantes/generar (IA) y mostrar la vacante y el chequeo de condiciones.
 export function NuevaVacante() {
@@ -55,9 +56,9 @@ export function NuevaVacante() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><ShieldCheck className="size-4 text-accent-foreground" /> Condiciones dignas</CardTitle>
-              <CardDescription>Chequeo antes de publicar: sueldo según horas, horario declarado y tipo de contrato.</CardDescription>
+              <CardDescription>Según el Código del Trabajo y la Dirección del Trabajo. Sin esto no se publica.</CardDescription>
             </CardHeader>
-            <CardContent className="text-sm text-muted-foreground">Pendiente de la vacante.</CardContent>
+            <CardContent><ChequeoCondiciones /></CardContent>
             <CardFooter className="justify-end">
               <Button variant="outline" asChild><Link to="/pyme/vacantes/demo/candidatos">Publicar y ver candidatos</Link></Button>
             </CardFooter>

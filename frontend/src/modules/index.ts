@@ -6,6 +6,8 @@ import { matching } from "./matching";
 import { jovenes } from "./jovenes";
 import { desafios } from "./desafios";
 import { pasaporte } from "./pasaporte";
+import { medallas } from "./medallas";
+import { condiciones } from "./condiciones";
 import type { Modulo } from "./types";
 
-export const modulos: Modulo[] = [inicio, pymes, vacantes, matching, jovenes, desafios, pasaporte];
+export const modulos: Modulo[] = [inicio, pymes, vacantes, condiciones, matching, jovenes, desafios, pasaporte, medallas];

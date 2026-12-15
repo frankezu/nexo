@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { Briefcase, Plus, Users } from "lucide-react";
+import { Briefcase, Medal, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MedallaVacia } from "@/modules/medallas";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
 
@@ -28,6 +29,16 @@ export function PanelPyme() {
           </Card>
         ))}
       </div>
+      <Card className="mb-6">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2"><Medal className="size-4 text-emerald-600" /> Crecimiento de tu pyme</CardTitle>
+          <CardDescription>La pyme también sube de nivel: cada joven que forma suma reconocimiento.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-4 md:grid-cols-2">
+          <MedallaVacia titulo="Primer talento" texto="Se gana al dar el primer empleo a un joven en NEXO." />
+          <MedallaVacia titulo="Pyme formadora" texto="Al dar feedback a varios jóvenes." />
+        </CardContent>
+      </Card>
       <EmptyState
         icono={Briefcase}
         titulo="Aún no tienes vacantes"

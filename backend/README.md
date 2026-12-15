@@ -21,7 +21,7 @@ modules/<modulo>/  router.py (rutas) · service.py (lógica) · schemas.py (mode
 data/              JSON de cada colección (por ahora vacío)
 ```
 
-Módulos: `jovenes`, `pymes`, `desafios`, `pasaporte`, `vacantes`, `matching`.
+Módulos: `jovenes`, `pymes`, `desafios`, `pasaporte`, `medallas`, `vacantes`, `condiciones`, `matching`.
 Para agregar uno, copiar una carpeta de `modules/` y sumarlo en `modules/__init__.py`.
 
 ## Vercel

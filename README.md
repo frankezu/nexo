@@ -81,6 +81,8 @@ Todo es modular: cada funcionalidad es un módulo en el backend y otro en el fro
 | Perfil de la pyme | `pymes` | `pymes` |
 | Desafíos evaluados con IA | `desafios` | `desafios` |
 | Pasaporte de habilidades | `pasaporte` | `pasaporte` |
+| Medallas por trabajos hechos (joven y pyme) | `medallas` | `medallas` |
+| Condiciones laborales según normativa chilena | `condiciones` | `condiciones` |
 | Vacantes en lenguaje simple con IA | `vacantes` | `vacantes` |
 | Matching explicable | `matching` | `matching` |
 

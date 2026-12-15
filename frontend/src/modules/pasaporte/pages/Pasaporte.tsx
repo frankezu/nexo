@@ -1,12 +1,13 @@
-import { Award, BadgeCheck, Radar as RadarIcon } from "lucide-react";
+import { Award, Medal, Radar as RadarIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
+import { MedallaVacia } from "@/modules/medallas";
 import { RadarHabilidades, type Habilidad } from "../components/RadarHabilidades";
 
-// TODO: GET /api/pasaporte/:jovenId → nivel, habilidades y evidencias (desafíos y feedback de pymes).
+// TODO: GET /api/pasaporte/:jovenId → nivel, habilidades evidencias y medallas.
 export function Pasaporte() {
   const habilidades: Habilidad[] = [];
   return (
@@ -34,10 +35,13 @@ export function Pasaporte() {
         </Card>
         <Card className="lg:col-span-3">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><BadgeCheck className="size-4 text-accent-foreground" /> Evidencias</CardTitle>
-            <CardDescription>Desafíos aprobados y feedback de pymes donde trabajaste.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Medal className="size-4 text-emerald-600" /> Medallas</CardTitle>
+            <CardDescription>Cada trabajo hecho en NEXO te da una medalla con el detalle de lo que hiciste.</CardDescription>
           </CardHeader>
-          <CardContent><EmptyState icono={BadgeCheck} titulo="Aún no hay evidencias" /></CardContent>
+          <CardContent className="grid gap-4 md:grid-cols-2">
+            <MedallaVacia titulo="Primer trabajo" texto="Medalla verde. Se gana al completar tu primer trabajo en una pyme." />
+            <MedallaVacia titulo="Siguiente nivel" texto="Nuevas medallas al sumar trabajos y buen feedback." />
+          </CardContent>
         </Card>
       </div>
     </>

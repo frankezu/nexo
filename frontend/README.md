@@ -19,7 +19,7 @@ src/modules/index.ts        Registro de módulos
 src/index.css               Colores de marca (variables CSS)
 ```
 
-Módulos: `inicio`, `pymes`, `vacantes`, `matching` (lado pyme) y `jovenes`, `desafios`, `pasaporte` (lado joven).
+Módulos: `inicio`, `pymes`, `vacantes`, `matching` (lado pyme) y `jovenes`, `desafios`, `pasaporte` (lado joven). `medallas` y `condiciones` no tienen pantalla propia: exportan componentes que usan las demás.
 Para agregar uno, copiar una carpeta de `src/modules/` y sumarlo en `src/modules/index.ts`. El menú se arma solo.
 
 Más componentes de shadcn/ui: `npx shadcn@latest add dialog` (el `components.json` ya está listo).
