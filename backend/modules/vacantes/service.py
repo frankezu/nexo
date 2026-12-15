@@ -152,7 +152,7 @@ def _resumen_pago(v: dict) -> str:
 
 
 def _resumen(v: dict) -> str:
-    return f"{v['titulo']}: {_lista(v['dias'])}, {v['horario']}, {v['horas_semana']:g} h a la semana, {_resumen_pago(v)}, contrato {v['tipo_contrato']}."
+    return f"**{v['titulo']}**: {_lista(v['dias'])}, {v['horario']}, {v['horas_semana']:g} h a la semana, **{_resumen_pago(v)}**, contrato {v['tipo_contrato']}."
 
 
 def _con_chequeo(respuesta: str, v: dict, chequeo: dict) -> str:
@@ -161,10 +161,10 @@ def _con_chequeo(respuesta: str, v: dict, chequeo: dict) -> str:
     falla = next(r for r in chequeo["reglas"] if r["estado"] == "falla")
     if falla["id"] == "sueldo":
         return (
-            f"Ojo: así no se puede publicar. {falla['detalle']} Te propongo subirlo a "
-            f"{condiciones.pesos(_redondear(chequeo['minimo_legal']))}. ¿Lo ajusto?"
+            f"**Ojo: así no se puede publicar.** {falla['detalle']} Te propongo subirlo a "
+            f"**{condiciones.pesos(_redondear(chequeo['minimo_legal']))}**. ¿Lo ajusto?"
         )
-    return f"Ojo, falta algo para publicar: {falla['texto'].lower()}. {falla['detalle']}"
+    return f"**Ojo, falta algo para publicar:** {falla['texto'].lower()}. {falla['detalle']}"
 
 
 # ---------------------------------------------------------------- plan B (sin IA)
@@ -215,7 +215,7 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
             cambios.append(f"el pago a {_resumen_pago(v)} para que siga cumpliendo el mínimo legal")
         if cambios:
             chequeo = condiciones.validar(v)
-            texto = f"Listo, cambié {_lista(cambios)}. ¿Te parece que la publique?"
+            texto = f"Listo, cambié **{_lista(cambios)}**. ¿Te parece que la publique?"
             return {
                 "respuesta": _con_chequeo(texto, v, chequeo),
                 "accion": "proponer",
@@ -227,13 +227,13 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
             v["pago"] = _redondear(condiciones.minimo_legal(v))
             chequeo = condiciones.validar(v)
             return {
-                "respuesta": _con_chequeo(f"Listo, dejé el pago en {_resumen_pago(v)}. ¿Ahora sí la publico?", v, chequeo),
+                "respuesta": _con_chequeo(f"Listo, dejé el pago en **{_resumen_pago(v)}**. ¿Ahora sí la publico?", v, chequeo),
                 "accion": "proponer",
                 "vacante": v,
                 "sugerencias": ["Sí, publícala"],
             }
         if AFIRMA.search(t):
-            return {"respuesta": "¡Buena! La publico en el portal de NEXO.", "accion": "publicar", "vacante": v, "sugerencias": []}
+            return {"respuesta": "¡Buena! La publico en el **portal de NEXO**.", "accion": "publicar", "vacante": v, "sugerencias": []}
         if NIEGA.search(t):
             return {
                 "respuesta": "Sin problema. ¿Qué le cambio? Puedes decirme otros días, otro horario o cuánto quieres pagar.",
@@ -265,8 +265,8 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
         chequeo = condiciones.validar(v)
         cuando = ("los " + _lista(_plural(v["dias"]))) if recurrente else ("el " + _lista(v["dias"]))
         texto = (
-            f"Entonces generemos un empleo para {cuando}: una persona joven en atención al cliente que te apoye "
-            f"cuando más se llena. Así no pierdes ventas por la fila. {_resumen(v)} ¿Te parece que la publique?"
+            f"Entonces **generemos un empleo para {cuando}**: una persona joven en **atención al cliente** que te apoye "
+            f"cuando más se llena. Así **no pierdes ventas** por la fila. {_resumen(v)} ¿Te parece que la publique?"
         )
         return {
             "respuesta": _con_chequeo(texto, v, chequeo),
@@ -278,9 +278,9 @@ def _plan_b(mensajes: list[dict], borrador: dict | None) -> dict:
     if ventas:
         v = _vacante_marketing()
         texto = (
-            "Te entiendo, pasa harto. Tres cosas que suelen ayudar: aparecer en Google Maps con buenas fotos, "
-            "publicar seguido en Instagram o TikTok y hacer promociones simples para que vuelvan. "
-            "Para eso te recomiendo contratar a una persona joven de marketing digital, part-time. "
+            "Te entiendo, pasa harto. Tres cosas que suelen ayudar: **aparecer en Google Maps** con buenas fotos, "
+            "**publicar seguido en Instagram o TikTok** y hacer **promociones simples** para que vuelvan. "
+            "Para eso te recomiendo **contratar a una persona joven de marketing digital**, part-time. "
             f"Así generamos un empleo. {_resumen(v)} ¿Te parece?"
         )
         return {

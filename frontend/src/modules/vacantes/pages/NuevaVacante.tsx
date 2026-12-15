@@ -10,6 +10,15 @@ import { useDictado } from "@/components/voz/dictado";
 import { conversar, publicar, type Chequeo, type Mensaje, type Vacante, type VacantePublicada } from "../api";
 import { TarjetaVacante } from "../components/TarjetaVacante";
 
+/** Texto con **negritas** (el asistente marca así lo importante). */
+function ConNegritas({ texto }: { texto: string }) {
+  return (
+    <>
+      {texto.split(/\*\*(.+?)\*\*/g).map((parte, i) => (i % 2 ? <strong key={i} className="font-bold">{parte}</strong> : parte))}
+    </>
+  );
+}
+
 /** Un mensaje del chat. Los de la IA pueden traer un borrador de vacante o la vacante ya publicada. */
 type Burbuja = Mensaje & { vacante?: Vacante | null; chequeo?: Chequeo | null; publicada?: VacantePublicada; sugerencias?: string[] };
 
@@ -104,6 +113,23 @@ export function NuevaVacante() {
     setPensando(false);
   }
 
+  /** "Quiero ajustar algo": el asistente pregunta qué cambiar y ofrece atajos según la vacante. */
+  function ajustar() {
+    if (!borrador || pensando) return;
+    const pago = borrador.pago_unidad === "turno" ? "Le pago $30.000 el día" : "Pago $350.000 al mes";
+    const dias = borrador.dias.length >= 4 ? "Mejor 3 días a la semana" : "Agrega el viernes";
+    setBurbujas([
+      ...burbujas,
+      { rol: "pyme", texto: "Quiero ajustar algo" },
+      {
+        rol: "ia",
+        texto: "Dale, ¿qué le cambio? Puedes pedirme **otros días**, **otro horario**, **más o menos horas** o **cambiar el pago**. Escríbelo o dímelo con el micrófono.",
+        sugerencias: [dias, "Mejor de 10 a 18", pago],
+      },
+    ]);
+    campo.current?.focus();
+  }
+
   function alEnviar(e: FormEvent) {
     e.preventDefault();
     enviar(texto);
@@ -141,7 +167,7 @@ export function NuevaVacante() {
               </div>
               <div className={cn("flex min-w-0 flex-col gap-3", b.rol === "pyme" ? "items-end" : "flex-1")}>
                 <p className={cn("max-w-[34rem] border-2 border-ink px-4 py-3 text-[15px] leading-6 whitespace-pre-line", b.rol === "ia" ? "bg-leche" : "bg-pyme-soft")}>
-                  {b.texto}
+                  {b.rol === "ia" ? <ConNegritas texto={b.texto} /> : b.texto}
                 </p>
 
                 {b.vacante && i === indiceBorrador && (
@@ -151,7 +177,7 @@ export function NuevaVacante() {
                     acciones={
                       <>
                         <Button onClick={publicarConBoton} disabled={!b.chequeo?.cumple || pensando}><Upload /> Sí, publícala</Button>
-                        <Button variant="outline" onClick={() => campo.current?.focus()}><Pencil /> Quiero ajustar algo</Button>
+                        <Button variant="outline" onClick={ajustar} disabled={pensando}><Pencil /> Quiero ajustar algo</Button>
                       </>
                     }
                   />
