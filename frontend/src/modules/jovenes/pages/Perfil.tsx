@@ -79,10 +79,13 @@ export function PerfilJoven() {
         </div>
       </div>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-bold tracking-tight">Pymes que calzan contigo</h2>
-        <ListaPymes perfil={perfil} comuna={comuna} />
-      </section>
+      <Card className="gap-2">
+        <CardHeader>
+          <CardTitle className="text-xl">Pymes que calzan contigo</CardTitle>
+          <CardDescription>Ordenadas por match, con el porqué de cada una.</CardDescription>
+        </CardHeader>
+        <CardContent><ListaPymes perfil={perfil} comuna={comuna} /></CardContent>
+      </Card>
     </div>
   );
 }
