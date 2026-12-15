@@ -61,7 +61,7 @@ export function CalendarioMes({ mes, onCambiarMes, puedeAnterior = true, puedeSi
               key={i}
               title={c?.titulo}
               className={cn(
-                "flex min-h-16 flex-col rounded-md border p-1.5 text-left text-xs",
+                "flex min-h-16 min-w-0 flex-col overflow-hidden rounded-md border p-1 text-left text-[11px] sm:p-1.5 sm:text-xs",
                 c?.className ?? "bg-card text-muted-foreground",
                 fecha === hoy && "ring-2 ring-primary",
               )}

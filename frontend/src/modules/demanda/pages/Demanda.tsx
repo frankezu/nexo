@@ -5,13 +5,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { NativeSelect } from "@/components/ui/select";
+import { pesos, pesosCorto } from "@/lib/formato";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CalendarioMes } from "@/components/calendario/CalendarioMes";
 import { comunas as pedirComunas } from "@/modules/pymes/api";
 import { analizar, csvEjemplo, ejemplos as pedirEjemplos, urlEjemplo, type AnalisisDemanda, type Ejemplo, type Nivel } from "../api";
 
-const pesos = (n: number) => "$" + Math.round(n).toLocaleString("es-CL");
-const miles = (n: number) => (n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(1)}M` : `$${Math.round(n / 1000)}k`);
 
 const COLOR_NIVEL: Record<Nivel, string> = {
   alta: "bg-primary text-primary-foreground border-primary",
@@ -19,8 +19,6 @@ const COLOR_NIVEL: Record<Nivel, string> = {
   baja: "bg-muted text-muted-foreground",
 };
 const BARRA_NIVEL: Record<Nivel, string> = { alta: "var(--primary)", media: "oklch(0.75 0.1 275)", baja: "oklch(0.88 0.02 265)" };
-
-const select = "h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
 /** Pyme: sube su CSV de ventas y ve qué días tiene más demanda y cuándo le conviene contratar. */
 export function Demanda() {
@@ -99,16 +97,16 @@ export function Demanda() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="horas">Turno</Label>
-            <select id="horas" className={select} value={horas} onChange={(e) => setHoras(Number(e.target.value))}>
+            <NativeSelect id="horas" value={horas} onChange={(e) => setHoras(Number(e.target.value))}>
               {[4, 5, 6, 8].map((h) => <option key={h} value={h}>{h} horas</option>)}
-            </select>
+            </NativeSelect>
           </div>
           <div className="space-y-2">
             <Label htmlFor="comuna">Comuna</Label>
-            <select id="comuna" className={select} value={comuna} onChange={(e) => setComuna(e.target.value)}>
+            <NativeSelect id="comuna" value={comuna} onChange={(e) => setComuna(e.target.value)}>
               <option value="">Sin comuna</option>
               {comunas.map((c) => <option key={c}>{c}</option>)}
-            </select>
+            </NativeSelect>
           </div>
         </CardContent>
       </Card>
@@ -124,7 +122,7 @@ export function Demanda() {
               <CardDescription className="text-base text-foreground">{resultado.recomendacion.texto}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {[
                   ["Días a la semana", String(resultado.recomendacion.dias.length)],
                   ["Horas a la semana", `${resultado.recomendacion.horas_semana} h`],
@@ -174,7 +172,7 @@ export function Demanda() {
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={resultado.semana} margin={{ left: 0, right: 8 }}>
                     <XAxis dataKey="dia" tickFormatter={(d: string) => d.slice(0, 3)} tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={miles} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} width={48} />
+                    <YAxis tickFormatter={pesosCorto} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} axisLine={false} tickLine={false} width={48} />
                     <Tooltip formatter={(v) => pesos(Number(v))} labelFormatter={(d) => String(d)} cursor={{ fill: "var(--muted)" }} />
                     <ReferenceLine y={resultado.promedio_diario} stroke="var(--foreground)" strokeDasharray="4 4" />
                     <Bar dataKey="promedio" radius={[4, 4, 0, 0]}>
@@ -202,7 +200,7 @@ export function Demanda() {
                     puedeSiguiente={mes < resultado.hasta.slice(0, 7)}
                     celda={(f) => {
                       const d = porFecha.get(f);
-                      return d ? { className: COLOR_NIVEL[d.nivel], contenido: <span className="mt-auto">{miles(d.valor)}</span>, titulo: `${f}: ${pesos(d.valor)}` } : null;
+                      return d ? { className: COLOR_NIVEL[d.nivel], contenido: <span className="mt-auto">{pesosCorto(d.valor)}</span>, titulo: `${f}: ${pesos(d.valor)}` } : null;
                     }}
                   />
                 )}
