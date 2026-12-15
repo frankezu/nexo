@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Briefcase, Check, Send, Sparkles } from "lucide-react";
+import { Briefcase, Check, Scale, Send, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/layout/EmptyState";
@@ -44,6 +44,7 @@ export function Ofertas() {
       <PageHeader
         titulo="Ofertas para ti"
         descripcion="Empleos que crearon pymes de tu barrio. Todos revisados contra la ley laboral. Postulas con tu pasaporte de habilidades, sin CV."
+        accion={<Button variant="outline" asChild><Link to="/joven/derechos"><Scale /> ¿Dudas? Conoce tus derechos</Link></Button>}
       />
       {!vacantes.length ? (
         <EmptyState

@@ -39,6 +39,9 @@ export function useDictado(onTexto: (texto: string) => void) {
   const [escuchando, setEscuchando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const rec = useRef<Reconocedor | null>(null);
+  // Al detener se ignoran los resultados que el navegador todavía tenga en camino: si no, el texto
+  // dictado vuelve a aparecer en el cuadro justo después de enviarlo y borrarlo.
+  const activo = useRef(false);
   const alCambiar = useRef(onTexto);
   alCambiar.current = onTexto;
 
@@ -54,6 +57,7 @@ export function useDictado(onTexto: (texto: string) => void) {
     const inicio = base.trim() ? base.trimEnd() + " " : "";
     let finales = "";
     r.onresult = (e) => {
+      if (!activo.current || rec.current !== r) return;
       let parcial = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const t = e.results[i][0].transcript;
@@ -67,10 +71,13 @@ export function useDictado(onTexto: (texto: string) => void) {
       if (e.error !== "aborted") setError(ERRORES[e.error] ?? "No pude usar el micrófono.");
     };
     r.onend = () => {
+      if (rec.current !== r) return; // fin de un dictado anterior ya cancelado
+      activo.current = false;
       setEscuchando(false);
       rec.current = null;
     };
     rec.current = r;
+    activo.current = true;
     try {
       r.start();
       setEscuchando(true);
@@ -80,7 +87,11 @@ export function useDictado(onTexto: (texto: string) => void) {
   }
 
   function detener() {
-    rec.current?.stop();
+    activo.current = false;
+    const r = rec.current;
+    rec.current = null;
+    r?.abort();
+    setEscuchando(false);
   }
 
   return { soportado: !!Clase, escuchando, error, iniciar, detener };
