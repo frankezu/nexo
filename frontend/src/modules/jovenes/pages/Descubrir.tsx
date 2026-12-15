@@ -1,31 +1,62 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Compass } from "lucide-react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowRight, Loader2, MapPin, Sparkles } from "lucide-react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import { Label } from "@/components/ui/label";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { guardarSesion } from "@/lib/sesion";
+import { comunas as pedirComunas } from "@/modules/pymes/api";
+import { Entrevista } from "../components/Entrevista";
+import type { Perfil } from "../api";
 
-// TODO: preguntas de situaciones cotidianas que alimentan el perfil inicial.
+/** Descubrimiento: el joven elige su comuna y responde una entrevista adaptativa con IA. */
 export function Descubrir() {
+  const navegar = useNavigate();
+  const [comunas, setComunas] = useState<string[]>([]);
+  const [comuna, setComuna] = useState("");
+  const [empezo, setEmpezo] = useState(false);
+
+  useEffect(() => {
+    pedirComunas().then((r) => setComunas(r.comunas)).catch(() => setComunas([]));
+  }, []);
+
+  function terminar(perfil: Perfil) {
+    guardarSesion({ perfil, comuna: comuna || null });
+    navegar("/joven/perfil");
+  }
+
   return (
     <>
-      <PageHeader titulo="Descubre tus habilidades" descripcion="Sin CV. Responde cómo actuarías en situaciones de todos los días." />
-      <Card className="mx-auto max-w-2xl">
-        <CardHeader>
-          <div className="flex items-center justify-between text-sm text-muted-foreground"><span>Pregunta 1 de —</span><Compass className="size-4" /></div>
-          <Progress value={0} />
-          <CardTitle className="pt-4 text-xl">Aquí va la situación cotidiana</CardTitle>
-          <CardDescription>Elige la opción que más se parece a lo que harías.</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-3">
-          {["Opción A", "Opción B", "Opción C"].map((o) => (
-            <Button key={o} variant="outline" className="h-auto justify-start py-3 text-left">{o}</Button>
-          ))}
-        </CardContent>
-        <CardFooter className="justify-end">
-          <Button asChild><Link to="/joven/desafios">Ir a los desafíos <ArrowRight /></Link></Button>
-        </CardFooter>
-      </Card>
+      <PageHeader titulo="Descubre tus habilidades" descripcion="Sin CV. Una conversación corta y la IA arma tu perfil con lo que ya sabes hacer." />
+      {empezo ? (
+        <Entrevista onTerminar={terminar} />
+      ) : (
+        <Card className="mx-auto max-w-xl">
+          <CardHeader>
+            <div className="mb-2 w-fit rounded-lg bg-accent p-2 text-accent-foreground"><Sparkles className="size-5" /></div>
+            <CardTitle className="text-xl">6 preguntas, unos 3 minutos</CardTitle>
+            <CardDescription>Cuenta lo que has hecho, aunque sea informal: ayudar en el negocio familiar, vender por redes, cuidar a alguien. Todo cuenta.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <Label htmlFor="comuna" className="flex items-center gap-1"><MapPin className="size-4" /> ¿En qué comuna vives? (opcional)</Label>
+            <select
+              id="comuna"
+              value={comuna}
+              onChange={(e) => setComuna(e.target.value)}
+              className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              <option value="">Prefiero no decir</option>
+              {comunas.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            {!comunas.length && <p className="flex items-center gap-1 text-xs text-muted-foreground"><Loader2 className="size-3 animate-spin" /> Cargando comunas...</p>}
+          </CardContent>
+          <CardFooter className="justify-end">
+            <Button onClick={() => setEmpezo(true)}>Empezar <ArrowRight /></Button>
+          </CardFooter>
+        </Card>
+      )}
     </>
   );
 }

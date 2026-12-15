@@ -2,8 +2,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from core import ia
 from core.config import settings
 from modules import ROUTERS
+from modules.pymes.service import cargar as cargar_pymes
 
 app = FastAPI(
     title="NEXO API",
@@ -21,7 +23,12 @@ app.add_middleware(
 
 @app.get("/api/health", tags=["health"])
 def health():
-    return {"status": "ok", "demo_mode": settings.demo_mode, "ia": settings.ia_disponible}
+    return {
+        "status": "ok",
+        "demo_mode": ia.modo_demo(),
+        "modelo": settings.ia_modelo,
+        "pymes": len(cargar_pymes()),
+    }
 
 
 for router in ROUTERS:

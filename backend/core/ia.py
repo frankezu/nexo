@@ -1,55 +1,74 @@
 """Cliente de IA compartido por todos los módulos (DeepSeek por defecto, API compatible con OpenAI).
 
-Cada módulo tiene su prompt en modules/<modulo>/prompt.md y una respuesta de
-respaldo en data/demo/<modulo>.json. Si no hay API key, DEMO_MODE=true o la
-llamada falla, se devuelve el respaldo: la demo nunca se cae por la IA.
+- Los prompts viven junto a su módulo: modules/<modulo>/prompts/<nombre>.md
+- Las respuestas de respaldo (plan B de la demo) viven en data/demo/<nombre>.json
+- La clave se lee de IA_API_KEY o DEEPSEEK_API_KEY. Nunca va en el código ni al navegador.
 """
 import json
-import logging
 import re
 from pathlib import Path
 
+import httpx
+
 from core.config import settings
 
-log = logging.getLogger("nexo.ia")
-MODULES_DIR = Path(__file__).resolve().parent.parent / "modules"
-DEMO_DIR = Path(__file__).resolve().parent.parent / "data" / "demo"
+BACKEND = Path(__file__).resolve().parent.parent
+DEMO_DIR = BACKEND / "data" / "demo"
 
 
-def _prompt(modulo: str) -> str:
-    return (MODULES_DIR / modulo / "prompt.md").read_text(encoding="utf-8")
+class IAError(RuntimeError):
+    pass
 
 
-def respaldo(modulo: str) -> dict:
-    ruta = DEMO_DIR / f"{modulo}.json"
+def modo_demo() -> bool:
+    """Sin clave o con DEMO_MODE=true se usan respuestas guardadas."""
+    return not settings.ia_disponible
+
+
+def prompt(modulo: str, nombre: str) -> str:
+    return (BACKEND / "modules" / modulo / "prompts" / f"{nombre}.md").read_text(encoding="utf-8")
+
+
+def respaldo(nombre: str) -> dict:
+    ruta = DEMO_DIR / f"{nombre}.json"
     return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
 
 
 def _extraer_json(texto: str) -> dict:
-    bloque = re.search(r"\{.*\}", texto, re.S)
-    if not bloque:
-        raise ValueError("La respuesta no trae JSON")
-    return json.loads(bloque.group(0))
-
-
-def pedir_json(modulo: str, entrada: dict) -> tuple[dict, str]:
-    """Devuelve (resultado, origen). origen es 'ia' o 'respaldo'."""
-    if not settings.ia_disponible:
-        return respaldo(modulo), "respaldo"
     try:
-        from openai import OpenAI
+        return json.loads(texto)
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", texto, re.S)
+        if not m:
+            raise IAError("La IA no devolvió JSON")
+        return json.loads(m.group(0))
 
-        cliente = OpenAI(api_key=settings.ia_api_key, base_url=settings.ia_base_url)
-        resp = cliente.chat.completions.create(
-            model=settings.ia_modelo,
-            messages=[
-                {"role": "system", "content": _prompt(modulo)},
-                {"role": "user", "content": json.dumps(entrada, ensure_ascii=False)},
-            ],
-            temperature=0.3,
+
+def pedir_json(sistema: str, usuario: str, temperatura: float = 0.4) -> dict:
+    """Llama al modelo en modo JSON y devuelve su respuesta como dict. Lanza IAError si falla."""
+    if not settings.ia_api_key:
+        raise IAError("Falta IA_API_KEY")
+    cuerpo = {
+        "model": settings.ia_modelo,
+        "messages": [
+            {"role": "system", "content": sistema},
+            {"role": "user", "content": usuario},
+        ],
+        "response_format": {"type": "json_object"},
+        "temperature": temperatura,
+        "stream": False,
+    }
+    try:
+        r = httpx.post(
+            f"{settings.ia_base_url.rstrip('/')}/chat/completions",
+            json=cuerpo,
+            headers={"Authorization": f"Bearer {settings.ia_api_key}"},
+            timeout=httpx.Timeout(55.0, connect=10.0),
         )
-        texto = resp.choices[0].message.content or ""
-        return _extraer_json(texto), "ia"
-    except Exception as e:  # noqa: BLE001  la demo debe seguir aunque falle la IA
-        log.warning("IA falló en %s: %s. Uso respaldo.", modulo, e)
-        return respaldo(modulo), "respaldo"
+        r.raise_for_status()
+        contenido = r.json()["choices"][0]["message"]["content"]
+    except httpx.HTTPStatusError as e:
+        raise IAError(f"La IA respondió {e.response.status_code}") from e
+    except (httpx.HTTPError, KeyError, IndexError) as e:
+        raise IAError(f"No se pudo llamar a la IA: {e}") from e
+    return _extraer_json(contenido)
