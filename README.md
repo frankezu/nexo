@@ -152,13 +152,11 @@ vercel.json   Despliegue de front y back en una sola URL
 
 ## Equipo
 
-| Rol | Persona | Responsabilidades |
-|---|---|---|
-| Líder / producto | _(nombre)_ | Alcance, prioridades, pitch |
-| Backend | _(nombre)_ | API, integraciones, validador legal |
-| Frontend | _(nombre)_ | Interfaz y experiencia de usuario |
-| Datos / IA | _(nombre)_ | Datos del SII, prompts, matching |
-| Diseño + demo | _(nombre)_ | Marca, insignias, presentación, QA final |
+- Franco Bernal
+- Hugo Palomino
+- Paula Enríquez
+- Felipe Romero
+- Ariel Leiva
 
 ## Forma de trabajo
 
