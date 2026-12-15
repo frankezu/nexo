@@ -20,7 +20,7 @@ export function PerfilJoven() {
         icono={UserRound}
         titulo="Aún no tienes perfil"
         texto="Responde la entrevista para descubrir tus habilidades."
-        accion={<Button asChild><Link to="/joven">Empezar</Link></Button>}
+        accion={<Button asChild><Link to="/joven/descubrir">Empezar</Link></Button>}
       />
     );
   }
@@ -31,7 +31,7 @@ export function PerfilJoven() {
       <PageHeader
         titulo="Tu perfil"
         descripcion={perfil.resumen}
-        accion={<Button variant="outline" asChild><Link to="/joven">Hacer otra entrevista</Link></Button>}
+        accion={<Button variant="outline" asChild><Link to="/joven/descubrir">Hacer otra entrevista</Link></Button>}
       />
       {perfil.fuente === "demo" && <Badge variant="outline" className="-mt-4">Modo demo: perfil de ejemplo, sin llamar a la IA</Badge>}
 

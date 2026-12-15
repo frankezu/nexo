@@ -8,7 +8,7 @@ const LADOS: { rol: Rol; titulo: string; texto: string; boton: string; fondo: st
     rol: "joven",
     titulo: "Soy joven",
     texto: "Responde situaciones cotidianas, descubre en qué destacas y junta medallas de cada trabajo.",
-    boton: "Descubrir mis habilidades",
+    boton: "Empezar mi camino",
     fondo: "bg-joven-soft",
     botonColor: "bg-joven text-white",
   },
