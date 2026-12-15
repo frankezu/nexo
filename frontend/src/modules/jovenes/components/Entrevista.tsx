@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { BotonMicrofono } from "@/components/voz/BotonMicrofono";
+import { BotonLeer } from "@/components/voz/BotonLeer";
 import { useDictado } from "@/components/voz/dictado";
 import { generarPerfil, siguientePregunta, type Perfil, type Pregunta, type Respuesta } from "../api";
 
@@ -179,6 +180,7 @@ export function Entrevista({ onTerminar }: { onTerminar: (perfil: Perfil, respue
               {pregunta.fuente === "ia" && <span className="flex items-center gap-1 text-muted-foreground"><Bot className="size-4" /> Hecha por la IA según lo que contaste</span>}
             </div>
             <h2 className="text-xl font-semibold leading-snug text-balance sm:text-2xl">{pregunta.pregunta}</h2>
+            <BotonLeer texto={pregunta.pregunta ?? ""} className="mt-3" />
 
             {esOpcion ? (
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
