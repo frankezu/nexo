@@ -12,4 +12,4 @@ import { medallas } from "./medallas";
 import { condiciones } from "./condiciones";
 import type { Modulo } from "./types";
 
-export const modulos: Modulo[] = [inicio, pymes, demanda, vacantes, condiciones, matching, jovenes, ofertas, desafios, pasaporte, jornadas, medallas];
+export const modulos: Modulo[] = [inicio, pymes, demanda, vacantes, matching, jovenes, ofertas, condiciones, desafios, pasaporte, jornadas, medallas];
