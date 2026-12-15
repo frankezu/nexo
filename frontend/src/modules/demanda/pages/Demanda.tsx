@@ -82,7 +82,7 @@ export function Demanda() {
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-[1fr_auto_auto]">
           <div className="space-y-2">
-            <input ref={archivo} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => subir(e.target.files?.[0])} />
+            <input ref={archivo} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { subir(e.target.files?.[0]); e.target.value = ""; }} />
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => archivo.current?.click()}><FileUp /> Subir CSV</Button>
               {ejemplos.map((e) => (

@@ -56,7 +56,8 @@ const datosVacante = (v: VacantePublicada) => ({
   pyme: v.pyme,
   competencias: v.competencias,
   tareas: v.tareas,
-  desafio: v.desafio,
+  // Las vacantes publicadas antes de los desafíos no traen este campo.
+  desafio: v.desafio ?? "",
 });
 
 export const desafioDeOferta = (v: VacantePublicada) => post<Desafio>("/api/desafios/oferta", { vacante: datosVacante(v) });

@@ -30,7 +30,8 @@ export function AppLayout() {
         </main>
         <Footer />
         {/* Al cambiar de página se parte arriba; al volver atrás, donde se estaba. */}
-        <ScrollRestoration />
+        {/* Al entrar por URL o recargar, la clave es la ruta: así no se hereda el scroll de otra página. */}
+        <ScrollRestoration getKey={(l) => (l.key === "default" ? l.pathname : l.key)} />
       </div>
     </CuentaProvider>
   );
