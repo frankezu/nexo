@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/marca/nexo-logo-negativo.svg">
+    <img src="frontend/public/marca/nexo-logo-color.svg" alt="NEXO" width="320">
+  </picture>
+</p>
+
 # NEXO: la primera experiencia laboral, verificada por una pyme
 
 > Proyecto desarrollado para la **Hackathon 2026 de Samsung Innovation Campus Chile** (15 de diciembre de 2026, Hub Metropolitano, Santiago).
